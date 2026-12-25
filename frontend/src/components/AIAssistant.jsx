@@ -1192,13 +1192,23 @@ export default function AIAssistant() {
                     </div>
                   )}
 
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      handleSendMessage();
-                    }}
-                    className="gem-composer rounded-[28px] px-4 pt-3 pb-2.5 space-y-2"
-                  >
+                  <div className="neon-border-outer">
+                    {/* Soft border-only outer neon halo */}
+                    <div className="neon-border-ambient" aria-hidden="true">
+                      <div className="neon-beam-cw" />
+                      <div className="neon-beam-ccw" />
+                    </div>
+                    {/* Crisp 2px rotating neon border track */}
+                    <div className="neon-border-track">
+                      <div className="neon-beam-cw" aria-hidden="true" />
+                      <div className="neon-beam-ccw" aria-hidden="true" />
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          handleSendMessage();
+                        }}
+                        className="gem-composer rounded-[28px] px-4 pt-3 pb-2.5 space-y-2"
+                      >
                     <textarea
                       ref={inputRef}
                       rows={1}
@@ -1291,6 +1301,8 @@ export default function AIAssistant() {
                       </div>
                     </div>
                   </form>
+                    </div>
+                  </div>
 
                   <p className="text-center text-[11px] text-[#8E918F] mt-2.5">
                     NeuroDecide can make mistakes, so double-check important decisions. Non-clinical academic prototype.

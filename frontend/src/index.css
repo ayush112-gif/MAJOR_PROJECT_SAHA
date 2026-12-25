@@ -85,17 +85,104 @@ body {
 }
 
 .gem-composer {
+  position: relative;
+  z-index: 2;
   background: #1E1F20;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 6px 28px -8px rgba(0, 0, 0, 0.55);
-  transition: border-color 0.22s ease, box-shadow 0.24s ease, background-color 0.2s ease;
+  border-radius: 28px;
+  transition: background-color 0.2s ease;
 }
 .gem-composer:focus-within {
-  background: #232426;
-  border-color: rgba(168, 199, 250, 0.35);
-  box-shadow:
-    0 10px 36px -8px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(168, 199, 250, 0.14);
+  background: #222325;
+}
+
+/* ---- Dual Clockwise + Anti-Clockwise Neon Border (Strictly Border-Only!) ---- */
+@keyframes neon-spin-cw {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes neon-spin-ccw {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to   { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+.neon-border-outer {
+  position: relative;
+  border-radius: 30px;
+}
+
+.neon-border-ambient {
+  position: absolute;
+  inset: -1px;
+  border-radius: 31px;
+  overflow: hidden;
+  filter: blur(9px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+.neon-border-outer:focus-within .neon-border-ambient {
+  opacity: 0.85;
+  filter: blur(11px);
+}
+
+.neon-border-track {
+  position: relative;
+  padding: 2px;
+  border-radius: 30px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 1;
+}
+
+.neon-beam-cw,
+.neon-beam-ccw {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 980px;
+  height: 980px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.neon-beam-cw {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 268deg,
+    rgba(66, 133, 244, 0.15) 288deg,
+    #4285F4 316deg,
+    #38BDF8 338deg,
+    #E0F2FE 352deg,
+    transparent 360deg
+  );
+  animation: neon-spin-cw 4.6s linear infinite;
+}
+
+.neon-beam-ccw {
+  background: conic-gradient(
+    from 180deg,
+    transparent 0deg 272deg,
+    rgba(155, 114, 203, 0.15) 292deg,
+    #9B72CB 320deg,
+    #D96570 340deg,
+    #FCE7F3 353deg,
+    transparent 360deg
+  );
+  animation: neon-spin-ccw 5.8s linear infinite;
+}
+
+.neon-border-outer:focus-within .neon-beam-cw {
+  animation-duration: 3.2s;
+}
+.neon-border-outer:focus-within .neon-beam-ccw {
+  animation-duration: 4.1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-beam-cw, .neon-beam-ccw {
+    animation: none !important;
+  }
 }
 
 /* Smooth Minimal Scrollbars */
