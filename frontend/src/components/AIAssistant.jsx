@@ -41,6 +41,7 @@ import {
   SlidersHorizontal
 } from 'lucide-react';
 import RobotCharacter3D from './RobotCharacter3D';
+import { apiUrl } from '../config/api';
 import DecisionModal3D from './DecisionModal3D';
 import VoiceLiveModal from './VoiceLiveModal';
 import CommandPalette from './CommandPalette';
@@ -247,14 +248,14 @@ export default function AIAssistant() {
   const getTheme = (emotionName) => EMOTION_THEMES[emotionName] || EMOTION_THEMES.Calm_Focused;
 
   const fetchStatusAndHistory = () => {
-    fetch('/api/conversation/status')
+    fetch(apiUrl('/api/conversation/status'))
       .then((r) => r.json())
       .then((res) => {
         if (res.status === 'success' && res.data) setEngineStatus(res.data);
       })
       .catch(() => {});
 
-    fetch('/api/conversation/history?limit=12')
+    fetch(apiUrl('/api/conversation/history?limit=12'))
       .then((r) => r.json())
       .then((res) => {
         if (res.status === 'success' && Array.isArray(res.data)) {
@@ -400,7 +401,7 @@ export default function AIAssistant() {
     setLoading(true);
     const t0 = performance.now();
 
-    const endpoint = composerMode === 'analyze' ? '/api/conversation/analyze' : '/api/conversation/chat';
+    const endpoint = apiUrl(composerMode === 'analyze' ? '/api/conversation/analyze' : '/api/conversation/chat');
 
     try {
       const controller = new AbortController();

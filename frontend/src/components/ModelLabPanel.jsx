@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiUrl } from '../config/api';
 import { Award, Layers, Cpu, BarChart3, CheckCircle2 } from 'lucide-react';
 
 export default function ModelLabPanel() {
@@ -11,8 +12,8 @@ export default function ModelLabPanel() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      fetch('/api/models/comparison').then((r) => r.json()),
-      fetch('/api/models/importance').then((r) => r.json())
+      fetch(apiUrl('/api/models/comparison')).then((r) => r.json()),
+      fetch(apiUrl('/api/models/importance')).then((r) => r.json())
     ])
       .then(([compRes, impRes]) => {
         if (!active) return;

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiUrl } from '../config/api';
 import { 
   Activity, 
   BrainCircuit, 
@@ -39,9 +40,9 @@ export default function Dashboard({ setActiveTab, onSelectPreset }) {
     try {
       setLoading(true);
       const [statsRes, compRes, edaRes] = await Promise.all([
-        fetch('/api/analytics/stats').then(r => r.json()),
-        fetch('/api/models/comparison').then(r => r.json()),
-        fetch('/api/dataset/eda').then(r => r.json())
+        fetch(apiUrl('/api/analytics/stats')).then(r => r.json()),
+        fetch(apiUrl('/api/models/comparison')).then(r => r.json()),
+        fetch(apiUrl('/api/dataset/eda')).then(r => r.json())
       ]);
 
       if (statsRes.status === 'success') setStats(statsRes.data);

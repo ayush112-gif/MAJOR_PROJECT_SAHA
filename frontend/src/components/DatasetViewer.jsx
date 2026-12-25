@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiUrl } from '../config/api';
 import { 
   Database, 
   UploadCloud, 
@@ -36,7 +37,7 @@ export default function DatasetViewer() {
   const fetchEDA = async () => {
     try {
       setLoading(true);
-      const res = await fetch('/api/dataset/eda');
+      const res = await fetch(apiUrl('/api/dataset/eda'));
       const data = await res.json();
       if (data.status === 'success') {
         setEdaData(data.data);
@@ -61,7 +62,7 @@ export default function DatasetViewer() {
 
     try {
       setUploadMessage({ type: 'info', text: `Uploading and profiling ${file.name}...` });
-      const res = await fetch('/api/dataset/upload', {
+      const res = await fetch(apiUrl('/api/dataset/upload'), {
         method: 'POST',
         body: formData
       });

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { wsUrl } from '../config/api';
 import {
   X,
   Mic,
@@ -440,8 +441,7 @@ export default function VoiceLiveModal({
     };
 
     const connectWebSocket = () => {
-      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const ws = new WebSocket(`${proto}//${window.location.host}/ws/voice`);
+      const ws = new WebSocket(wsUrl('/ws/voice'));
       wsRef.current = ws;
 
       ws.onmessage = (evt) => {

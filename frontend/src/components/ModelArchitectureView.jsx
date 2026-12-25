@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { apiUrl } from '../config/api';
 import {
   Brain,
   Cpu,
@@ -49,7 +50,7 @@ export default function ModelArchitectureView() {
     const start = performance.now();
 
     try {
-      const res = await fetch('/api/conversation/chat', {
+      const res = await fetch(apiUrl('/api/conversation/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

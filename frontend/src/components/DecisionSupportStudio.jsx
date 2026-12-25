@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiUrl } from '../config/api';
 import { 
   Compass, 
   ShieldAlert, 
@@ -57,7 +58,7 @@ export default function DecisionSupportStudio({ initialEmotionData }) {
   const generateRecommendation = async () => {
     try {
       setLoading(true);
-      const res = await fetch('/api/decision-support/recommend', {
+      const res = await fetch(apiUrl('/api/decision-support/recommend'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

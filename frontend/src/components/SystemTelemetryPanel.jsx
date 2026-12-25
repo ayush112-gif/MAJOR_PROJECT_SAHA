@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiUrl } from '../config/api';
 import { Activity, Radio, Database, ArrowRight, Cpu, Volume2, Brain } from 'lucide-react';
 
 export default function SystemTelemetryPanel() {
@@ -10,9 +11,9 @@ export default function SystemTelemetryPanel() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      fetch('/api/analytics/stats').then((r) => r.json()).catch(() => null),
-      fetch('/api/voice/status').then((r) => r.json()).catch(() => null),
-      fetch('/api/conversation/status').then((r) => r.json()).catch(() => null)
+      fetch(apiUrl('/api/analytics/stats')).then((r) => r.json()).catch(() => null),
+      fetch(apiUrl('/api/voice/status')).then((r) => r.json()).catch(() => null),
+      fetch(apiUrl('/api/conversation/status')).then((r) => r.json()).catch(() => null)
     ])
       .then(([s, v, l]) => {
         if (!active) return;

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiUrl } from '../config/api';
 import { 
   History, 
   Search, 
@@ -27,8 +28,8 @@ export default function HistoryLog() {
     try {
       setLoading(true);
       const [decRes, predRes] = await Promise.all([
-        fetch('/api/analytics/decisions').then(r => r.json()),
-        fetch('/api/analytics/predictions').then(r => r.json())
+        fetch(apiUrl('/api/analytics/decisions')).then(r => r.json()),
+        fetch(apiUrl('/api/analytics/predictions')).then(r => r.json())
       ]);
 
       if (decRes.status === 'success') setDecisions(decRes.data);

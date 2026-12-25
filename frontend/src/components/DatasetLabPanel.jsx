@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { apiUrl } from '../config/api';
 import { Database, Search, BarChart2, Table2 } from 'lucide-react';
 
 export default function DatasetLabPanel() {
@@ -9,7 +10,7 @@ export default function DatasetLabPanel() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/dataset/eda')
+    fetch(apiUrl('/api/dataset/eda'))
       .then((r) => r.json())
       .then((res) => {
         if (!active) return;

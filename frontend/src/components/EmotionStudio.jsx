@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { apiUrl } from '../config/api';
 import { 
   BrainCircuit, 
   Activity, 
@@ -170,7 +171,7 @@ export default function EmotionStudio({ onSendToDecisionSupport }) {
   const runPrediction = async () => {
     try {
       setLoading(true);
-      const res = await fetch('/api/predict/emotion', {
+      const res = await fetch(apiUrl('/api/predict/emotion'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

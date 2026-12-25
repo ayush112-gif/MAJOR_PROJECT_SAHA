@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiUrl } from '../config/api';
 import {
   Activity,
   BarChart2,
@@ -33,7 +34,7 @@ export default function AnalyticsView() {
   const fetchHistory = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/conversation/history');
+      const res = await fetch(apiUrl('/api/conversation/history'));
       const data = await res.json();
       if (data.status === 'success' && data.data) {
         setHistory(data.data);
