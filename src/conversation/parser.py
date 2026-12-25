@@ -220,8 +220,11 @@ class ConversationParser:
 
         # Tier 2: INFORMATION_SEEKING (Factual inquiry about systems, records, fees, etc.)
         info_keywords = [
-            "how does it work", "how it works", "kaise kaam karta", "fees kitni", "fee structure",
-            "how much is the fee", "placement kaisa", "placement record", "what is the process",
+            "how does it work", "how it works", "how does your", "how does this",
+            "how do you work", "how is risk", "how is the risk", "what can you do",
+            "kaise kaam karta", "kaise kaam karti", "kaise kaam", "explain your",
+            "fees kitni", "fee structure", "how much is the fee",
+            "placement kaisa", "placement record", "what is the process",
             "where is", "kab hoga", "criteria kya hai", "what is the eligibility"
         ]
         if any(kw in last_msg for kw in info_keywords):
@@ -453,8 +456,10 @@ class ConversationParser:
         if intent == "DECISION_SUPPORT":
             return "Analysis ready"
 
-        # Handle greetings, physical needs, and thanks naturally first
-        if re.match(r"^(?:hi|hello|hey|hii+|yo|namaste|good morning|good evening|good afternoon|how are you|kaise ho|kya haal)[\s!?.]*$", last_msg):
+        # Handle greetings (including combined forms like "Hey! How are you doing today?"), physical needs, and thanks
+        if (
+            re.match(r"^(?:hi+|hello+|hey+|yo|namaste|good\s+(?:morning|evening|afternoon)|how\s+are\s+you|kaise\s+ho|kya\s+haal)[\s!?,.:]*(?:how\s+(?:are\s+you|r\s+u|is\s+it\s+going)(?:\s+doing)?(?:\s+today)?|kaise\s+ho|kya\s+haal(?:\s+hai)?|bro|yaar|bhai|there|bot|neurobot)?[\s!?.]*$", last_msg)
+        ):
             return self._pick_variant(self.GREETING_RESPONSES, last_msg, turn_index, prev_assistant_msgs)
 
         if any(w in last_msg for w in ["hungry", "bhook", "starving"]):
@@ -464,9 +469,16 @@ class ConversationParser:
             return self._pick_variant(self.GRATITUDE_RESPONSES, last_msg, turn_index, prev_assistant_msgs)
 
         if intent == "INFORMATION_SEEKING":
+            if any(w in last_msg for w in ["system", "neurodecide", "decision support", "risk score", "how do you work", "how does your", "how does this", "what can you do"]):
+                return (
+                    "NEURODECIDE combines 3 layers: (1) a 15-class bilingual English/Hinglish NLP classifier to detect your emotional state, "
+                    "(2) a deterministic Decision Support Engine that computes a 0–100 Cognitive Risk Score and timing recommendation from emotion, stakes, urgency, and fatigue, "
+                    "and (3) an optional Gemini 2.5 Flash layer for natural conversation & tailored checklists. "
+                    "Try sharing a real dilemma (e.g., comparing two choices) to trigger a full Decision Dossier!"
+                )
             return (
                 "I see you're looking for specific factual details rather than a decision comparison. "
-                "Note that in local offline mode I don't have live web/database lookup—add a Gemini or Groq API key in `.env` for rich answers, or tell me the exact topic you'd like explained."
+                "Tell me the exact topic or question you'd like explained and I'll break it down clearly."
             )
 
         if intent == "ACTION_GUIDANCE":

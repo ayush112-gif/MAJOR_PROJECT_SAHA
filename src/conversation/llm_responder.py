@@ -726,7 +726,9 @@ class HybridLLMResponder:
                     parts = ((resp2.json().get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
                     return "".join(p.get("text", "") for p in parts).strip() or None
             if resp.status_code in (404, 429, 503):
-                self._mark_cooldown(m, 45.0 if resp.status_code == 503 else 180.0)
+                # Keep transient 429/503 cooldown short so Gemini recovers quickly after brief spikes
+                wait_s = 180.0 if resp.status_code == 404 else (15.0 if resp.status_code == 503 else 25.0)
+                self._mark_cooldown(m, wait_s)
                 continue
             if resp.status_code not in (400, 500):
                 break
