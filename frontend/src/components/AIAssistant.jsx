@@ -41,7 +41,7 @@ import {
   SlidersHorizontal
 } from 'lucide-react';
 import RobotCharacter3D from './RobotCharacter3D';
-import { apiUrl } from '../config/api';
+import { apiUrl, API_BASE_URL } from '../config/api';
 import DecisionModal3D from './DecisionModal3D';
 import VoiceLiveModal from './VoiceLiveModal';
 import CommandPalette from './CommandPalette';
@@ -94,6 +94,21 @@ const PRESET_DILEMMAS = [
     icon: Users
   }
 ];
+
+function renderRichText(text) {
+  if (!text || typeof text !== 'string') return text;
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={i} className="font-semibold text-[#F4F5F7]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <React.Fragment key={i}>{part}</React.Fragment>;
+  });
+}
 
 function getRiskColor(level) {
   switch ((level || '').toLowerCase()) {
@@ -586,7 +601,7 @@ export default function AIAssistant() {
   ];
 
   return (
-    <div className="flex flex-col h-full w-full canvas-dot-grid overflow-hidden relative">
+    <div className="flex flex-col h-full w-full canvas-dot-grid film-grain overflow-hidden relative">
       <div className="flex flex-1 min-h-0 w-full overflow-hidden relative">
       {/* Command Palette (Ctrl/Cmd + K) */}
       <CommandPalette
@@ -631,14 +646,17 @@ export default function AIAssistant() {
         {/* Brand Wordmark */}
         <div className="h-[52px] px-4 flex items-center justify-between border-b border-[#212630] flex-shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-6 h-6 rounded-[6px] bg-[#E5A93C] flex items-center justify-center flex-shrink-0 shadow-[0_0_16px_rgba(229,169,60,0.3)]">
-              <Sparkles className="w-3.5 h-3.5 text-[#0B0C0E]" />
+            <div className="relative w-7 h-7 rounded-[8px] bg-gradient-to-br from-[#1C2028] to-[#0E1015] border border-[#E5A93C]/45 flex items-center justify-center flex-shrink-0 shadow-[0_0_20px_rgba(229,169,60,0.18),inset_0_1px_0_rgba(255,255,255,0.12)]">
+              <Sparkles className="w-3.5 h-3.5 text-[#E5A93C]" />
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#2DD4BF] border-[1.5px] border-[#0F1115]" />
             </div>
             <div className="flex items-baseline gap-1.5 min-w-0">
-              <span className="font-bold text-[13px] tracking-[0.04em] text-[#ECEEF2] truncate">
+              <span className="font-bold text-[12.5px] tracking-[0.06em] text-[#F3F4F6] truncate">
                 NEURODECIDE
               </span>
-              <span className="text-[9px] font-mono text-[#5C6370]">v1.0</span>
+              <span className="text-[9px] font-mono px-1 py-0.5 rounded bg-[#171B22] border border-[#242934] text-[#E5A93C]/90">
+                MK-IV
+              </span>
             </div>
           </div>
           <button
@@ -689,15 +707,22 @@ export default function AIAssistant() {
                   <button
                     key={nav.id}
                     onClick={() => setActiveView(nav.id)}
-                    className={`w-full px-2.5 py-1.5 rounded-lg text-left transition-colors flex items-center gap-2.5 text-xs font-medium border ${
+                    className={`relative w-full px-2.5 py-1.5 rounded-lg text-left transition-all flex items-center gap-2.5 text-xs font-medium border ${
                       active
-                        ? 'bg-[#191D25] border-[#2E3543] text-[#ECEEF2]'
+                        ? 'bg-[#181C24] border-[#2C3340] text-[#F3F4F6] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]'
                         : 'border-transparent text-[#9299A6] hover:bg-[#151921] hover:text-[#ECEEF2]'
                     }`}
                   >
+                    {active && (
+                      <span className="absolute left-0 top-1.5 bottom-1.5 w-[2px] rounded-full bg-[#E5A93C]" />
+                    )}
                     <Icon className={`w-3.5 h-3.5 flex-shrink-0 ${active ? 'text-[#E5A93C]' : 'text-[#5C6370]'}`} />
                     <span className="truncate flex-1">{nav.label}</span>
-                    {active && <span className="w-1.5 h-1.5 rounded-full bg-[#E5A93C]" />}
+                    {nav.id === 'telemetry' && (
+                      <span className="text-[8.5px] font-mono px-1 rounded bg-[#2DD4BF]/10 text-[#2DD4BF] border border-[#2DD4BF]/25">
+                        LIVE
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -876,8 +901,12 @@ export default function AIAssistant() {
 
             <button
               onClick={openVoiceLive}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#E5A93C] hover:bg-[#EEB74F] text-[#0B0C0E] text-[11px] font-semibold transition-colors shadow-[0_0_20px_rgba(229,169,60,0.18)]"
+              className="group relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-gradient-to-b from-[#EEB84E] to-[#DDA02F] hover:from-[#F4C462] hover:to-[#E5A93C] text-[#0B0C0E] text-[11px] font-semibold transition-all shadow-[0_0_24px_rgba(229,169,60,0.22),inset_0_1px_0_rgba(255,255,255,0.45)] active:scale-[0.98]"
             >
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0B0C0E] opacity-50" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#0B0C0E]" />
+              </span>
               <AudioLines className="w-3.5 h-3.5" />
               <span>Live Voice</span>
             </button>
@@ -891,6 +920,28 @@ export default function AIAssistant() {
             </button>
           </div>
         </header>
+
+        {/* Compact Mobile View Switcher (visible < md) */}
+        <nav className="md:hidden flex items-center gap-1.5 px-3 py-2 border-b border-[#212630] bg-[#0D0F13]/95 overflow-x-auto flex-shrink-0">
+          {navItems.map((nav) => {
+            const Icon = nav.icon;
+            const active = activeView === nav.id;
+            return (
+              <button
+                key={nav.id}
+                onClick={() => setActiveView(nav.id)}
+                className={`px-2.5 py-1 rounded-md text-[11px] font-medium flex items-center gap-1.5 whitespace-nowrap border transition-colors ${
+                  active
+                    ? 'bg-[#191D25] border-[#E5A93C]/40 text-[#ECEEF2]'
+                    : 'bg-[#12151B] border-[#212630] text-[#9299A6]'
+                }`}
+              >
+                <Icon className={`w-3 h-3 ${active ? 'text-[#E5A93C]' : 'text-[#5C6370]'}`} />
+                <span>{nav.label}</span>
+              </button>
+            );
+          })}
+        </nav>
 
         {/* Body Split: Active View (Workspace | Models & XAI | Dataset EDA | Telemetry) */}
         {activeView === 'models' ? (
@@ -918,16 +969,21 @@ export default function AIAssistant() {
                     />
                   </div>
 
-                  <div className="text-center space-y-2 max-w-xl">
-                    <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#14171D] border border-[#232730] text-[10px] font-mono uppercase tracking-[0.1em] text-[#E5A93C]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF]" />
-                      Affective Computing · Explainable DSS
+                  <div className="text-center space-y-2.5 max-w-xl">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#13161C]/90 border border-[#262C38] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] text-[10px] font-mono uppercase tracking-[0.11em] text-[#E5A93C]">
+                      <span className="relative flex h-1.5 w-1.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2DD4BF] opacity-70" />
+                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#2DD4BF]" />
+                      </span>
+                      <span>
+                        Affective Intelligence · {engineStatus.llm_enabled ? `${String(engineStatus.model || engineStatus.provider).replace('models/', '')}` : 'Explainable DSS'}
+                      </span>
                     </div>
-                    <h1 className="text-2xl sm:text-[32px] font-semibold tracking-[-0.025em] text-[#ECEEF2] leading-tight">
+                    <h1 className="text-[28px] sm:text-[38px] font-semibold tracking-[-0.032em] hero-headline-gradient leading-[1.12]">
                       Think clearly under pressure.
                     </h1>
-                    <p className="text-[13.5px] text-[#9299A6] leading-relaxed">
-                      Type or speak in <span className="text-[#ECEEF2] font-medium">English or Hinglish</span>. Real-time emotion recognition runs on every turn; structured decision dossiers trigger only on genuine trade-offs.
+                    <p className="text-[13.5px] sm:text-[14px] text-[#9299A6] leading-relaxed max-w-lg mx-auto">
+                      Type or speak live in <span className="text-[#ECEEF2] font-medium">English or Hinglish</span>. Real-time emotion recognition runs on every turn; structured decision dossiers trigger only on genuine trade-offs.
                     </p>
                   </div>
 
@@ -940,7 +996,7 @@ export default function AIAssistant() {
                           key={idx}
                           onMouseMove={handleSpotlightMove}
                           onClick={() => handleSendMessage(preset.text)}
-                          className="spotlight-card rounded-xl p-4 text-left flex flex-col gap-1.5 group"
+                          className="spotlight-card hairline-top rounded-xl p-4 text-left flex flex-col gap-1.5 group"
                         >
                           <div className="flex items-center justify-between relative z-10">
                             <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.08em] text-[#E5A93C]">
@@ -961,6 +1017,29 @@ export default function AIAssistant() {
                         </button>
                       );
                     })}
+                  </div>
+
+                  {/* Flagship Benchmark Proof Strip */}
+                  <div className="w-full max-w-2xl grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                    {[
+                      { val: '98.67%', label: 'RF-Tuned Acc', action: () => setActiveView('models') },
+                      { val: '15', label: 'Affect Classes', action: () => setActiveView('dataset') },
+                      { val: 'WS Live', label: 'Neural Voice', action: openVoiceLive },
+                      { val: '0–100', label: 'Risk Scoring', action: () => setActiveView('telemetry') }
+                    ].map((stat) => (
+                      <button
+                        key={stat.label}
+                        onClick={stat.action}
+                        className="rounded-lg bg-[#101318]/80 hover:bg-[#151921] border border-[#1E232D] hover:border-[#2E3543] px-3 py-2 text-left transition-colors group"
+                      >
+                        <div className="text-[13px] font-mono-num font-semibold text-[#ECEEF2] group-hover:text-[#E5A93C] transition-colors">
+                          {stat.val}
+                        </div>
+                        <div className="text-[9.5px] font-mono uppercase tracking-[0.07em] text-[#5C6370]">
+                          {stat.label}
+                        </div>
+                      </button>
+                    ))}
                   </div>
                 </div>
               ) : (
@@ -1072,13 +1151,15 @@ export default function AIAssistant() {
                           )}
 
                           <div
-                            className={`rounded-xl px-4 py-3 text-[13.5px] leading-[1.62] whitespace-pre-wrap ${
+                            className={`rounded-xl px-4 py-3 text-[13.5px] leading-[1.64] whitespace-pre-wrap shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] ${
                               isUser
-                                ? 'bg-[#1D222B] border border-[#323947] text-[#ECEEF2]'
-                                : 'bg-[#12151B] border border-[#212630] text-[#D8DCE3]'
+                                ? 'bg-[#1C212A] border border-[#323947] text-[#F2F3F5]'
+                                : 'bg-[#12151B] border border-[#222732] text-[#D8DCE3]'
                             }`}
                           >
-                            {isUser ? msg.content : (msg.displayContent !== undefined && msg.displayContent !== '' ? msg.displayContent : msg.content)}
+                            {isUser
+                              ? msg.content
+                              : renderRichText(msg.displayContent !== undefined && msg.displayContent !== '' ? msg.displayContent : msg.content)}
                             {!isUser && msg.streaming && (
                               <span className="inline-block w-1.5 h-3.5 bg-[#E5A93C] ml-1 align-middle animate-pulse" />
                             )}
@@ -1101,7 +1182,7 @@ export default function AIAssistant() {
                           </div>
 
                           {/* Action micro-bar (Copy / Retry / Feedback) like Claude & ChatGPT */}
-                          <div className="flex items-center gap-2 px-1 text-[10px] font-mono text-[#5C6370] opacity-0 group-hover:opacity-100 transition-opacity">
+                          <div className="flex items-center gap-2 px-1 text-[10px] font-mono text-[#5C6370] opacity-65 group-hover:opacity-100 transition-opacity">
                             {msg.time && <span>{msg.time}</span>}
                             {!isUser && (
                               <>
@@ -1173,7 +1254,7 @@ export default function AIAssistant() {
                                     : 'bg-[#2A303C]'
                                 }`}
                               />
-                              <span className={done ? 'text-[#2DD4BF]' : active ? 'text-[#ECEEF2]' : 'text-[#5C6370]'}>
+                              <span className={done ? 'text-[#2DD4BF]' : active ? 'shimmer-text font-medium' : 'text-[#5C6370]'}>
                                 {stepLabel}
                               </span>
                             </div>
@@ -1222,7 +1303,11 @@ export default function AIAssistant() {
                     e.preventDefault();
                     handleSendMessage();
                   }}
-                  className="bg-[#12151B] border border-[#262B36] focus-within:border-[#E5A93C]/55 focus-within:ring-2 focus-within:ring-[#E5A93C]/10 rounded-xl p-2 shadow-[0_14px_40px_rgba(0,0,0,0.55)] transition-all space-y-2"
+                  className={`hairline-top bg-[#12151B]/95 backdrop-blur-md rounded-2xl p-2 shadow-[0_18px_48px_rgba(0,0,0,0.62)] transition-all space-y-2 border ${
+                    composerMode === 'analyze'
+                      ? 'border-[#E5A93C]/50 ring-2 ring-[#E5A93C]/12'
+                      : 'border-[#272D39] focus-within:border-[#E5A93C]/50 focus-within:ring-2 focus-within:ring-[#E5A93C]/10'
+                  }`}
                 >
                   <textarea
                     ref={inputRef}
@@ -1281,6 +1366,11 @@ export default function AIAssistant() {
 
                     {/* Right Action Controls */}
                     <div className="flex items-center gap-1.5">
+                      {input.trim() && (
+                        <span className="hidden sm:inline text-[9.5px] font-mono-num text-[#5C6370] px-1">
+                          {input.trim().split(/\s+/).length}w
+                        </span>
+                      )}
                       <button
                         type="button"
                         onClick={toggleListening}
@@ -1543,7 +1633,7 @@ export default function AIAssistant() {
         <div className="flex items-center gap-3 overflow-hidden">
           <span className="inline-flex items-center gap-1.5 text-[#9299A6]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF]" />
-            API :8000
+            {API_BASE_URL ? 'Render API' : 'Local :8000'}
           </span>
           <span className="hidden sm:inline-flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
@@ -1551,7 +1641,9 @@ export default function AIAssistant() {
           </span>
           <span className={`inline-flex items-center gap-1.5 ${statusMeta.text}`}>
             <span className={`w-1.5 h-1.5 rounded-full ${statusMeta.dot}`} />
-            {statusMeta.label}
+            {engineStatus.llm_enabled && engineStatus.model
+              ? String(engineStatus.model).replace('models/', '')
+              : statusMeta.label}
           </span>
         </div>
         <div className="flex items-center gap-3 flex-shrink-0">

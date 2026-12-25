@@ -39,7 +39,7 @@ export default function SystemTelemetryPanel() {
     { label: 'WebSocket', sub: 'WS /ws/voice', icon: Activity, color: '#E5A93C' },
     { label: 'Backend STT', sub: 'speech_recognition', icon: Volume2, color: '#6E9ECF' },
     { label: 'Affect ML', sub: '15-Class TF-IDF+LogReg', icon: Brain, color: '#E5A93C' },
-    { label: 'DSS + LLM', sub: llm?.llm_enabled ? `Hybrid ${llm.provider}` : 'Local Engine', icon: Cpu, color: '#2DD4BF' },
+    { label: 'DSS + LLM', sub: llm?.llm_enabled ? (llm.model || `Hybrid ${llm.provider}`).replace('models/', '') : 'Local Engine', icon: Cpu, color: '#2DD4BF' },
     { label: 'Neural TTS', sub: voice?.default_voice || 'edge-tts', icon: Volume2, color: '#10B981' }
   ];
 

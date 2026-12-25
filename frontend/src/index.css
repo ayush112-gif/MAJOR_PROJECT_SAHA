@@ -53,9 +53,58 @@ body {
 .canvas-dot-grid {
   background-color: var(--bg-canvas);
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    radial-gradient(ellipse 60% 35% at 50% -10%, rgba(229, 169, 60, 0.065), transparent 70%);
-  background-size: 24px 24px, 100% 100%;
+    radial-gradient(rgba(255, 255, 255, 0.042) 1px, transparent 1px),
+    radial-gradient(ellipse 68% 42% at 50% -12%, rgba(229, 169, 60, 0.075), transparent 68%),
+    radial-gradient(ellipse 46% 32% at 88% 12%, rgba(45, 212, 191, 0.045), transparent 65%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+}
+
+/* Subtle Flagship Film-Grain Surface (Linear / Stripe Dark Craft) */
+.film-grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Metallic Hero Headline Gradient */
+.hero-headline-gradient {
+  background: linear-gradient(180deg, #FFFFFF 0%, #ECEEF2 52%, #9EA6B5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Razor-sharp Specular Top Hairline */
+.hairline-top {
+  position: relative;
+}
+.hairline-top::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), rgba(229, 169, 60, 0.28), rgba(255, 255, 255, 0.16), transparent);
+}
+
+/* Subtle Shimmer for Active Pipeline Reasoning Step */
+@keyframes nb-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #9299A6 0%, #ECEEF2 45%, #E5A93C 55%, #9299A6 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: nb-shimmer 2.1s linear infinite;
 }
 
 /* Tactile Precision Panel */
