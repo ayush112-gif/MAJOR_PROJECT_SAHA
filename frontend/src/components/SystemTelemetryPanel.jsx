@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { apiUrl } from '../config/api';
+import { handleMorphTilt, resetMorphTilt, useScrollProgress, useScrollReveal } from '../hooks/useMotion';
 import { Activity, Radio, Database, ArrowRight, Cpu, Volume2, Brain } from 'lucide-react';
 
 export default function SystemTelemetryPanel() {
@@ -7,6 +8,9 @@ export default function SystemTelemetryPanel() {
   const [voice, setVoice] = useState(null);
   const [llm, setLlm] = useState(null);
   const [loading, setLoading] = useState(true);
+  const scrollRef = useRef(null);
+  const scrollPct = useScrollProgress(scrollRef, loading ? 'l' : 'r');
+  useScrollReveal(scrollRef, !loading);
 
   useEffect(() => {
     let active = true;
@@ -47,7 +51,10 @@ export default function SystemTelemetryPanel() {
   const emoDist = stats?.emotion_distribution || {};
 
   return (
-    <div className="h-full overflow-y-auto px-5 sm:px-8 py-6">
+    <div ref={scrollRef} className="relative h-full overflow-y-auto px-5 sm:px-8 py-6 scroll-smooth">
+      <div className="sticky top-0 -mx-5 sm:-mx-8 -mt-6 mb-5 h-[2px] z-30 pointer-events-none bg-transparent">
+        <div className="scroll-progress-line h-full" style={{ width: `${scrollPct}%` }} />
+      </div>
       <div className="max-w-6xl mx-auto space-y-6">
         <div className="border-b border-[#212630] pb-4">
           <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#2DD4BF] flex items-center gap-1.5">
@@ -70,16 +77,22 @@ export default function SystemTelemetryPanel() {
             { label: 'Avg Risk Index', value: `${stats?.average_risk_score ?? 0}`, sub: '0–100 scale' },
             { label: 'Voice Engine', value: voice?.tts_available ? 'Online' : 'Fallback', sub: voice?.tts_engine || 'browser' }
           ].map((k, i) => (
-            <div key={i} className="rounded-xl bg-[#12151B] border border-[#212630] p-4 space-y-1">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#5C6370]">{k.label}</span>
-              <div className="text-2xl font-semibold font-mono-num text-[#ECEEF2]">{k.value}</div>
-              <div className="text-[11px] font-mono text-[#5C6370]">{k.sub}</div>
+            <div
+              key={i}
+              onMouseMove={(e) => handleMorphTilt(e, 7)}
+              onMouseLeave={resetMorphTilt}
+              className="morph-card scroll-reveal rounded-2xl p-4 space-y-1"
+              style={{ transitionDelay: `${i * 75}ms` }}
+            >
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#788192] relative z-10">{k.label}</span>
+              <div className="text-2xl font-semibold font-mono-num text-[#F3F4F6] relative z-10">{k.value}</div>
+              <div className="text-[11px] font-mono text-[#6B7384] relative z-10">{k.sub}</div>
             </div>
           ))}
         </div>
 
         {/* Live Voice Frame Pipeline Architecture */}
-        <div className="rounded-xl bg-[#12151B] border border-[#212630] p-5 space-y-4">
+        <div className="morph-panel scroll-reveal rounded-2xl p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2]">
               Pipecat-Inspired Bidirectional Voice Frame Pipeline
@@ -93,15 +106,22 @@ export default function SystemTelemetryPanel() {
               const Icon = s.icon;
               return (
                 <React.Fragment key={s.label}>
-                  <div className="flex-1 min-w-[130px] rounded-lg bg-[#0F1115] border border-[#262B36] p-3 space-y-1">
-                    <div className="flex items-center gap-2">
+                  <div
+                    onMouseMove={(e) => handleMorphTilt(e, 8)}
+                    onMouseLeave={resetMorphTilt}
+                    className="morph-card flex-1 min-w-[130px] rounded-xl p-3 space-y-1 cursor-default"
+                  >
+                    <div className="flex items-center gap-2 relative z-10">
                       <Icon className="w-3.5 h-3.5" style={{ color: s.color }} />
-                      <span className="text-xs font-semibold text-[#ECEEF2]">{s.label}</span>
+                      <span className="text-xs font-semibold text-[#F3F4F6]">{s.label}</span>
                     </div>
-                    <div className="text-[10px] font-mono text-[#5C6370] truncate">{s.sub}</div>
+                    <div className="text-[10px] font-mono text-[#788192] truncate relative z-10">{s.sub}</div>
                   </div>
                   {idx < pipelineStages.length - 1 && (
-                    <ArrowRight className="w-3.5 h-3.5 text-[#3A4150] hidden lg:block flex-shrink-0" />
+                    <div className="hidden lg:flex items-center flex-shrink-0 gap-0.5">
+                      <span className="w-4 h-[2px] rounded-full pipeline-flow-dot" />
+                      <ArrowRight className="w-3 h-3 text-[#2DD4BF]/80" />
+                    </div>
                   )}
                 </React.Fragment>
               );
@@ -111,7 +131,7 @@ export default function SystemTelemetryPanel() {
 
         {/* Bottom Distributions */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="rounded-xl bg-[#12151B] border border-[#212630] p-4 space-y-3">
+          <div className="morph-panel scroll-reveal rounded-2xl p-4 space-y-3">
             <span className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2] flex items-center gap-2">
               <Database className="w-3.5 h-3.5 text-[#E5A93C]" />
               Logged Risk Level Distribution
@@ -130,7 +150,7 @@ export default function SystemTelemetryPanel() {
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#12151B] border border-[#212630] p-4 space-y-3">
+          <div className="morph-panel scroll-reveal rounded-2xl p-4 space-y-3">
             <span className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2]">
               Active Neural Voices & Engine Config
             </span>

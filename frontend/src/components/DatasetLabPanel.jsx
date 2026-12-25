@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { apiUrl } from '../config/api';
+import { handleMorphTilt, resetMorphTilt, useScrollProgress, useScrollReveal } from '../hooks/useMotion';
 import { Database, Search, BarChart2, Table2 } from 'lucide-react';
 
 export default function DatasetLabPanel() {
@@ -7,6 +8,9 @@ export default function DatasetLabPanel() {
   const [selectedFeature, setSelectedFeature] = useState('heart_rate_bpm');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
+  const scrollRef = useRef(null);
+  const scrollPct = useScrollProgress(scrollRef, loading ? 'l' : 'r');
+  useScrollReveal(scrollRef, !loading);
 
   useEffect(() => {
     let active = true;
@@ -20,7 +24,7 @@ export default function DatasetLabPanel() {
           if (keys.length > 0) setSelectedFeature(keys[0]);
         }
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => active && setLoading(false));
     return () => { active = false; };
   }, []);
@@ -55,7 +59,10 @@ export default function DatasetLabPanel() {
   const cols = ['participant_id', 'heart_rate_bpm', 'hrv_sdnn_ms', 'skin_conductance_microsiemens', 'facial_valence_score', 'typing_speed_wpm', 'work_duration_hours', 'target_emotion'];
 
   return (
-    <div className="h-full overflow-y-auto px-5 sm:px-8 py-6">
+    <div ref={scrollRef} className="relative h-full overflow-y-auto px-5 sm:px-8 py-6 scroll-smooth">
+      <div className="sticky top-0 -mx-5 sm:-mx-8 -mt-6 mb-5 h-[2px] z-30 pointer-events-none bg-transparent">
+        <div className="scroll-progress-line h-full" style={{ width: `${scrollPct}%` }} />
+      </div>
       <div className="max-w-6xl mx-auto space-y-6">
         <div className="border-b border-[#212630] pb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -83,17 +90,23 @@ export default function DatasetLabPanel() {
             { label: 'Missing Values', value: ov.total_missing_values ?? 0, sub: 'Zero-null verified' },
             { label: 'Duplicate Rows', value: ov.duplicate_rows ?? 0, sub: `${ov.duplicate_percentage ?? 0}% ratio` }
           ].map((k, i) => (
-            <div key={i} className="rounded-xl bg-[#12151B] border border-[#212630] p-4 space-y-1">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#5C6370]">{k.label}</span>
-              <div className="text-2xl font-semibold font-mono-num text-[#ECEEF2]">{k.value}</div>
-              <div className="text-[11px] font-mono text-[#5C6370]">{k.sub}</div>
+            <div
+              key={i}
+              onMouseMove={(e) => handleMorphTilt(e, 7)}
+              onMouseLeave={resetMorphTilt}
+              className="morph-card scroll-reveal rounded-2xl p-4 space-y-1"
+              style={{ transitionDelay: `${i * 75}ms` }}
+            >
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#788192] relative z-10">{k.label}</span>
+              <div className="text-2xl font-semibold font-mono-num text-[#F3F4F6] relative z-10">{k.value}</div>
+              <div className="text-[11px] font-mono text-[#6B7384] relative z-10">{k.sub}</div>
             </div>
           ))}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Interactive Feature Histogram */}
-          <div className="rounded-xl bg-[#12151B] border border-[#212630] p-4 space-y-3">
+          <div className="morph-panel scroll-reveal rounded-2xl p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2] flex items-center gap-2">
                 <BarChart2 className="w-3.5 h-3.5 text-[#E5A93C]" />
@@ -115,7 +128,7 @@ export default function DatasetLabPanel() {
                     {b.count}
                   </span>
                   <div
-                    className="w-full rounded-t bg-[#E5A93C]/75 hover:bg-[#E5A93C] transition-all"
+                    className="w-full rounded-t-md bg-gradient-to-t from-[#E5A93C]/50 to-[#F4C462] group-hover:to-[#FFFFFF] group-hover:scale-y-105 origin-bottom transition-all duration-200 shadow-[0_0_14px_rgba(229,169,60,0.2)]"
                     style={{ height: `${Math.max(4, (b.count / maxHistCount) * 85)}%` }}
                     title={`${b.bin}: ${b.count}`}
                   />
@@ -132,7 +145,7 @@ export default function DatasetLabPanel() {
           </div>
 
           {/* Class Distribution */}
-          <div className="rounded-xl bg-[#12151B] border border-[#212630] p-4 space-y-3">
+          <div className="morph-panel scroll-reveal rounded-2xl p-4 space-y-3" style={{ transitionDelay: '100ms' }}>
             <span className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2]">
               Target Emotion Class Balance (6 Classes)
             </span>
@@ -147,7 +160,7 @@ export default function DatasetLabPanel() {
                     </div>
                     <div className="h-2 rounded-full bg-[#1C2029] overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#2DD4BF]"
+                        className="bar-grow h-full rounded-full bg-gradient-to-r from-[#0D9488] to-[#2DD4BF] shadow-[0_0_10px_rgba(45,212,191,0.3)]"
                         style={{ width: `${Math.max(4, parseFloat(pct) * 3)}%` }}
                       />
                     </div>
@@ -159,7 +172,7 @@ export default function DatasetLabPanel() {
         </div>
 
         {/* Sample Records Table */}
-        <div className="rounded-xl bg-[#12151B] border border-[#212630] overflow-hidden">
+        <div className="morph-panel scroll-reveal rounded-2xl overflow-hidden">
           <div className="px-4 py-3 border-b border-[#212630] flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2] flex items-center gap-2">
               <Table2 className="w-3.5 h-3.5 text-[#2DD4BF]" />
@@ -185,7 +198,7 @@ export default function DatasetLabPanel() {
               </thead>
               <tbody className="divide-y divide-[#1C2029]">
                 {filteredRows.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-[#171B22] text-[#9299A6]">
+                  <tr key={idx} className="glass-row text-[#9299A6]">
                     {cols.map((c) => (
                       <td key={c} className={`py-2 px-3 whitespace-nowrap ${c === 'target_emotion' ? 'text-[#E5A93C] font-medium' : ''}`}>
                         {row[c]}

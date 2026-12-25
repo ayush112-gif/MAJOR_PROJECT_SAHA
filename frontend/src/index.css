@@ -107,6 +107,263 @@ body {
   animation: nb-shimmer 2.1s linear infinite;
 }
 
+/* =========================================================
+   SPATIAL LIQUID GLASSMORPHISM & MOTION SYSTEM
+   ========================================================= */
+
+/* Living volumetric aurora orbs drifting behind frosted glass */
+@keyframes aurora-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(60px, 42px, 0) scale(1.12); }
+  66% { transform: translate3d(-40px, 24px, 0) scale(0.94); }
+}
+@keyframes aurora-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  40% { transform: translate3d(-72px, -38px, 0) scale(1.16); }
+  75% { transform: translate3d(38px, -20px, 0) scale(0.92); }
+}
+@keyframes aurora-drift-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.42; }
+  50% { transform: translate3d(30px, -50px, 0) scale(1.2); opacity: 0.62; }
+}
+.aurora-orb-1 {
+  animation: aurora-drift-1 22s ease-in-out infinite;
+  will-change: transform;
+}
+.aurora-orb-2 {
+  animation: aurora-drift-2 26s ease-in-out infinite;
+  will-change: transform;
+}
+.aurora-orb-3 {
+  animation: aurora-drift-3 19s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Frosted Liquid Glass Surfaces */
+.morph-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 26, 35, 0.62) 0%,
+    rgba(14, 17, 23, 0.48) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.02),
+    0 20px 44px -18px rgba(0, 0, 0, 0.72);
+}
+
+.morph-glass-chrome {
+  background: rgba(12, 14, 19, 0.66);
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+}
+
+/* 3D Perspective Tilt + Luminous Glass Spotlight Card */
+.morph-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(25, 29, 40, 0.64) 0%,
+    rgba(15, 18, 24, 0.52) 100%
+  );
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 14px 36px -16px rgba(0, 0, 0, 0.68);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.26s ease,
+    box-shadow 0.3s ease,
+    background-color 0.26s ease;
+  will-change: transform;
+}
+
+.morph-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(229, 169, 60, 0.16),
+    rgba(45, 212, 191, 0.08) 38%,
+    transparent 68%
+  );
+}
+
+.morph-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    transparent 28%,
+    transparent 74%,
+    rgba(45, 212, 191, 0.12) 100%
+  );
+}
+
+.morph-card:hover {
+  border-color: rgba(229, 169, 60, 0.42);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 24px 52px -18px rgba(0, 0, 0, 0.8),
+    0 0 28px -6px rgba(229, 169, 60, 0.22);
+}
+
+.morph-card:hover::before,
+.morph-card:hover::after {
+  opacity: 1;
+}
+
+/* Hover-lifting panel (for larger tables & charts) */
+.morph-panel {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(22, 26, 35, 0.62) 0%,
+    rgba(13, 16, 22, 0.5) 100%
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 20px 48px -20px rgba(0, 0, 0, 0.72);
+  transition: border-color 0.28s ease, box-shadow 0.3s ease;
+}
+
+.morph-panel:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.13),
+    0 26px 56px -20px rgba(0, 0, 0, 0.78);
+}
+
+/* Diagonal Specular Sweep Button */
+.specular-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.26s ease, filter 0.2s ease;
+}
+.specular-btn::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 65%;
+  height: 140%;
+  transform: skewX(-24deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.42),
+    transparent
+  );
+  transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.specular-btn:hover {
+  transform: translateY(-1.5px);
+}
+.specular-btn:hover::after {
+  left: 160%;
+}
+.specular-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Smooth Scroll-Reveal Optical De-blur */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  filter: blur(5px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Confusion Matrix Cell Pop */
+.matrix-cell {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.matrix-cell:hover {
+  transform: scale(1.13);
+  z-index: 10;
+  position: relative;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 14px rgba(45, 212, 191, 0.35);
+}
+
+/* Animated Glowing Bar Fill */
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.bar-grow {
+  transform-origin: left center;
+  animation: bar-grow 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Animated Pipeline Connector Flow */
+@keyframes flow-pulse {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.pipeline-flow-dot {
+  background: linear-gradient(90deg, rgba(229, 169, 60, 0.2), #2DD4BF, rgba(229, 169, 60, 0.2));
+  background-size: 200% 100%;
+  animation: flow-pulse 2.2s linear infinite;
+}
+
+/* Subtle Scroll Progress Gradient Bar */
+.scroll-progress-line {
+  background: linear-gradient(90deg, #E5A93C 0%, #2DD4BF 65%, #6E9ECF 100%);
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.55);
+  transition: width 0.08s linear;
+}
+
+/* Interactive Table Row Elevation */
+.glass-row {
+  transition: background-color 0.18s ease, box-shadow 0.2s ease, transform 0.18s ease;
+}
+.glass-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 2px 0 0 0 #E5A93C;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb-1, .aurora-orb-2, .aurora-orb-3, .nb-float, .nb-shadow-breathe, .nb-spin-slow, .nb-spin-rev {
+    animation: none !important;
+  }
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
 /* Tactile Precision Panel */
 .eng-panel {
   background: var(--bg-surface);

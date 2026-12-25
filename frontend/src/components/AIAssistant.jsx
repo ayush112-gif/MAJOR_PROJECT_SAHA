@@ -42,6 +42,7 @@ import {
 } from 'lucide-react';
 import RobotCharacter3D from './RobotCharacter3D';
 import { apiUrl, API_BASE_URL } from '../config/api';
+import { handleMorphTilt, resetMorphTilt, useScrollProgress } from '../hooks/useMotion';
 import DecisionModal3D from './DecisionModal3D';
 import VoiceLiveModal from './VoiceLiveModal';
 import CommandPalette from './CommandPalette';
@@ -201,9 +202,11 @@ export default function AIAssistant() {
   });
 
   const messagesEndRef = useRef(null);
+  const chatScrollRef = useRef(null);
   const recognitionRef = useRef(null);
   const inputRef = useRef(null);
   const streamTimerRef = useRef(null);
+  const scrollProgress = useScrollProgress(chatScrollRef, `${activeView}-${messages.length}`);
 
   const showToast = (text) => {
     setToastMsg(text);
@@ -602,7 +605,23 @@ export default function AIAssistant() {
 
   return (
     <div className="flex flex-col h-full w-full canvas-dot-grid film-grain overflow-hidden relative">
-      <div className="flex flex-1 min-h-0 w-full overflow-hidden relative">
+      {/* Living Volumetric Aurora Orbs refracting behind frosted glass panels */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div
+          className="aurora-orb-1 absolute -top-28 -left-24 w-[460px] h-[460px] rounded-full blur-[125px] opacity-[0.26]"
+          style={{ background: 'radial-gradient(circle, #E5A93C 0%, rgba(229,169,60,0.08) 55%, transparent 75%)' }}
+        />
+        <div
+          className="aurora-orb-2 absolute top-[18%] -right-28 w-[520px] h-[520px] rounded-full blur-[135px] opacity-[0.24]"
+          style={{ background: 'radial-gradient(circle, #2DD4BF 0%, rgba(45,212,191,0.08) 55%, transparent 75%)' }}
+        />
+        <div
+          className="aurora-orb-3 absolute -bottom-32 left-[34%] w-[440px] h-[440px] rounded-full blur-[130px] opacity-[0.2]"
+          style={{ background: 'radial-gradient(circle, #6E9ECF 0%, rgba(110,158,207,0.06) 55%, transparent 75%)' }}
+        />
+      </div>
+
+      <div className="flex flex-1 min-h-0 w-full overflow-hidden relative z-10">
       {/* Command Palette (Ctrl/Cmd + K) */}
       <CommandPalette
         isOpen={isPaletteOpen}
@@ -641,7 +660,7 @@ export default function AIAssistant() {
       <aside
         className={`${
           sidebarOpen ? 'w-[264px] translate-x-0' : 'w-0 -translate-x-full border-r-0'
-        } hidden md:flex flex-col flex-shrink-0 h-full bg-[#0F1115] border-r border-[#212630] transition-all duration-300 overflow-hidden`}
+        } hidden md:flex flex-col flex-shrink-0 h-full morph-glass-chrome border-r border-white/[0.08] transition-all duration-300 overflow-hidden`}
       >
         {/* Brand Wordmark */}
         <div className="h-[52px] px-4 flex items-center justify-between border-b border-[#212630] flex-shrink-0">
@@ -832,8 +851,15 @@ export default function AIAssistant() {
 
       {/* ==================== MAIN WORKSPACE ==================== */}
       <div className="flex-1 flex flex-col min-w-0 h-full">
-        {/* Precision 52px Top Telemetry Bar */}
-        <header className="h-[52px] px-4 sm:px-5 border-b border-[#212630] bg-[#0B0C0E]/92 backdrop-blur-md flex items-center justify-between gap-3 flex-shrink-0 z-20">
+        {/* Precision 52px Top Frosted Glass Telemetry Bar */}
+        <header className="relative h-[52px] px-4 sm:px-5 border-b border-white/[0.08] morph-glass-chrome flex items-center justify-between gap-3 flex-shrink-0 z-20">
+          {/* Scroll-Linked Luminous Progress Bar */}
+          {activeView === 'workspace' && scrollProgress > 0 && (
+            <div
+              className="scroll-progress-line absolute bottom-0 left-0 h-[2px] pointer-events-none"
+              style={{ width: `${scrollProgress}%` }}
+            />
+          )}
           <div className="flex items-center gap-2.5 min-w-0">
             {!sidebarOpen && (
               <button
@@ -901,7 +927,7 @@ export default function AIAssistant() {
 
             <button
               onClick={openVoiceLive}
-              className="group relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-gradient-to-b from-[#EEB84E] to-[#DDA02F] hover:from-[#F4C462] hover:to-[#E5A93C] text-[#0B0C0E] text-[11px] font-semibold transition-all shadow-[0_0_24px_rgba(229,169,60,0.22),inset_0_1px_0_rgba(255,255,255,0.45)] active:scale-[0.98]"
+              className="specular-btn group relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-gradient-to-b from-[#EEB84E] to-[#DDA02F] hover:from-[#F4C462] hover:to-[#E5A93C] text-[#0B0C0E] text-[11px] font-semibold shadow-[0_0_24px_rgba(229,169,60,0.28),inset_0_1px_0_rgba(255,255,255,0.48)]"
             >
               <span className="relative flex h-1.5 w-1.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0B0C0E] opacity-50" />
@@ -953,7 +979,7 @@ export default function AIAssistant() {
         ) : (
         <div className="flex-1 flex min-h-0 overflow-hidden">
           <div className="flex-1 flex flex-col min-w-0 relative">
-            <div className="flex-1 overflow-y-auto px-4 sm:px-6 relative z-10">
+            <div ref={chatScrollRef} className="flex-1 overflow-y-auto px-4 sm:px-6 relative z-10 scroll-smooth">
               {messages.length === 0 ? (
                 /* ---- HAND-CRAFTED WELCOME HERO ---- */
                 <div className="max-w-3xl mx-auto min-h-full flex flex-col items-center justify-center py-8 gap-6">
@@ -994,9 +1020,10 @@ export default function AIAssistant() {
                       return (
                         <button
                           key={idx}
-                          onMouseMove={handleSpotlightMove}
+                          onMouseMove={(e) => handleMorphTilt(e, 5.5)}
+                          onMouseLeave={resetMorphTilt}
                           onClick={() => handleSendMessage(preset.text)}
-                          className="spotlight-card hairline-top rounded-xl p-4 text-left flex flex-col gap-1.5 group"
+                          className="morph-card rounded-2xl p-4 text-left flex flex-col gap-1.5 group cursor-pointer"
                         >
                           <div className="flex items-center justify-between relative z-10">
                             <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.08em] text-[#E5A93C]">
@@ -1029,13 +1056,15 @@ export default function AIAssistant() {
                     ].map((stat) => (
                       <button
                         key={stat.label}
+                        onMouseMove={(e) => handleMorphTilt(e, 8)}
+                        onMouseLeave={resetMorphTilt}
                         onClick={stat.action}
-                        className="rounded-lg bg-[#101318]/80 hover:bg-[#151921] border border-[#1E232D] hover:border-[#2E3543] px-3 py-2 text-left transition-colors group"
+                        className="morph-card rounded-xl px-3.5 py-2.5 text-left group cursor-pointer"
                       >
-                        <div className="text-[13px] font-mono-num font-semibold text-[#ECEEF2] group-hover:text-[#E5A93C] transition-colors">
+                        <div className="text-[14px] font-mono-num font-semibold text-[#F3F4F6] group-hover:text-[#E5A93C] transition-colors relative z-10">
                           {stat.val}
                         </div>
-                        <div className="text-[9.5px] font-mono uppercase tracking-[0.07em] text-[#5C6370]">
+                        <div className="text-[9.5px] font-mono uppercase tracking-[0.07em] text-[#788192] relative z-10">
                           {stat.label}
                         </div>
                       </button>
@@ -1303,10 +1332,10 @@ export default function AIAssistant() {
                     e.preventDefault();
                     handleSendMessage();
                   }}
-                  className={`hairline-top bg-[#12151B]/95 backdrop-blur-md rounded-2xl p-2 shadow-[0_18px_48px_rgba(0,0,0,0.62)] transition-all space-y-2 border ${
+                  className={`morph-glass hairline-top rounded-2xl p-2 transition-all space-y-2 ${
                     composerMode === 'analyze'
-                      ? 'border-[#E5A93C]/50 ring-2 ring-[#E5A93C]/12'
-                      : 'border-[#272D39] focus-within:border-[#E5A93C]/50 focus-within:ring-2 focus-within:ring-[#E5A93C]/10'
+                      ? '!border-[#E5A93C]/55 ring-2 ring-[#E5A93C]/15'
+                      : 'focus-within:!border-[#E5A93C]/55 focus-within:ring-2 focus-within:ring-[#E5A93C]/12'
                   }`}
                 >
                   <textarea
@@ -1395,7 +1424,7 @@ export default function AIAssistant() {
                       <button
                         type="submit"
                         disabled={!input.trim() || loading}
-                        className="px-3 py-1.5 rounded-lg bg-[#E5A93C] hover:bg-[#EEB74F] disabled:bg-[#1B1F27] disabled:text-[#5C6370] text-[#0B0C0E] text-xs font-semibold transition-colors flex items-center gap-1.5"
+                        className="specular-btn px-3.5 py-1.5 rounded-lg bg-gradient-to-b from-[#EEB84E] to-[#DDA02F] disabled:bg-none disabled:bg-[#1B1F27] disabled:text-[#5C6370] text-[#0B0C0E] text-xs font-semibold flex items-center gap-1.5 shadow-[0_4px_16px_rgba(229,169,60,0.25)] disabled:shadow-none"
                       >
                         <span>Send</span>
                         <Send className="w-3 h-3" />
@@ -1416,7 +1445,7 @@ export default function AIAssistant() {
 
           {/* ==================== RIGHT PRECISION DECISION INSPECTOR ==================== */}
           {analysisResult && inspectorOpen && (
-            <aside className="hidden xl:flex flex-col w-[356px] flex-shrink-0 h-full bg-[#0F1115] border-l border-[#212630] overflow-hidden">
+            <aside className="hidden xl:flex flex-col w-[356px] flex-shrink-0 h-full morph-glass-chrome border-l border-white/[0.08] overflow-hidden">
               <div className="h-[52px] px-3 border-b border-[#212630] flex items-center justify-between flex-shrink-0 gap-2">
                 {/* Claude Artifacts Style Preview / JSON Toggle */}
                 <div className="flex items-center rounded-md bg-[#14171D] border border-[#232730] p-0.5 text-[10px] font-mono">
@@ -1628,8 +1657,8 @@ export default function AIAssistant() {
       </div>
       </div>
 
-      {/* Precision VS-Code / Linear Style Bottom Status Bar */}
-      <footer className="h-[26px] px-3 sm:px-4 bg-[#0D0F13] border-t border-[#212630] flex items-center justify-between text-[10px] font-mono text-[#5C6370] flex-shrink-0 z-30">
+      {/* Precision VS-Code / Linear Style Frosted Bottom Status Bar */}
+      <footer className="h-[26px] px-3 sm:px-4 morph-glass-chrome border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-[#788192] flex-shrink-0 z-30">
         <div className="flex items-center gap-3 overflow-hidden">
           <span className="inline-flex items-center gap-1.5 text-[#9299A6]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF]" />

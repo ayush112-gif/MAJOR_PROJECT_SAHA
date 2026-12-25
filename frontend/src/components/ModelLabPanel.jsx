@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { apiUrl } from '../config/api';
+import { handleMorphTilt, resetMorphTilt, useScrollProgress, useScrollReveal } from '../hooks/useMotion';
 import { Award, Layers, Cpu, BarChart3, CheckCircle2 } from 'lucide-react';
 
 export default function ModelLabPanel() {
@@ -8,6 +9,9 @@ export default function ModelLabPanel() {
   const [selectedModel, setSelectedModel] = useState(null);
   const [loading, setLoading] = useState(true);
   const [normView, setNormView] = useState(false);
+  const scrollRef = useRef(null);
+  const scrollPct = useScrollProgress(scrollRef, loading ? 'l' : 'r');
+  useScrollReveal(scrollRef, !loading);
 
   useEffect(() => {
     let active = true;
@@ -52,7 +56,10 @@ export default function ModelLabPanel() {
   const shortLabel = (l) => (l || '').split('_')[0];
 
   return (
-    <div className="h-full overflow-y-auto px-5 sm:px-8 py-6">
+    <div ref={scrollRef} className="relative h-full overflow-y-auto px-5 sm:px-8 py-6 scroll-smooth">
+      <div className="sticky top-0 -mx-5 sm:-mx-8 -mt-6 mb-5 h-[2px] z-30 pointer-events-none bg-transparent">
+        <div className="scroll-progress-line h-full" style={{ width: `${scrollPct}%` }} />
+      </div>
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Header */}
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#212630] pb-4">
@@ -86,20 +93,26 @@ export default function ModelLabPanel() {
               { label: '5-Fold CV Mean', value: champion.cv_f1_macro_mean ? champion.cv_f1_macro_mean.toFixed(4) : 'N/A', sub: 'Stratified CV (f1_macro)', accent: '#10B981' },
               { label: 'ROC-AUC (OvR)', value: champion.roc_auc_macro ? champion.roc_auc_macro.toFixed(4) : 'N/A', sub: `${results.length} models compared`, accent: '#6E9ECF' }
             ].map((kpi, i) => (
-              <div key={i} className="rounded-xl bg-[#12151B] border border-[#212630] p-4 space-y-1">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#5C6370]">{kpi.label}</span>
-                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: kpi.accent }} />
+              <div
+                key={i}
+                onMouseMove={(e) => handleMorphTilt(e, 7)}
+                onMouseLeave={resetMorphTilt}
+                className="morph-card scroll-reveal rounded-2xl p-4 space-y-1 cursor-default"
+                style={{ transitionDelay: `${i * 75}ms` }}
+              >
+                <div className="flex items-center justify-between relative z-10">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#788192]">{kpi.label}</span>
+                  <span className="w-2 h-2 rounded-full shadow-lg" style={{ backgroundColor: kpi.accent, boxShadow: `0 0 12px ${kpi.accent}` }} />
                 </div>
-                <div className="text-2xl font-semibold font-mono-num text-[#ECEEF2]">{kpi.value}</div>
-                <div className="text-[11px] font-mono text-[#5C6370]">{kpi.sub}</div>
+                <div className="text-2xl font-semibold font-mono-num text-[#F3F4F6] relative z-10">{kpi.value}</div>
+                <div className="text-[11px] font-mono text-[#6B7384] relative z-10">{kpi.sub}</div>
               </div>
             ))}
           </div>
         )}
 
         {/* Leaderboard Table */}
-        <div className="rounded-xl bg-[#12151B] border border-[#212630] overflow-hidden">
+        <div className="morph-panel scroll-reveal rounded-2xl overflow-hidden">
           <div className="px-4 py-3 border-b border-[#212630] flex items-center justify-between">
             <span className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2] flex items-center gap-2">
               <Cpu className="w-3.5 h-3.5 text-[#E5A93C]" />
@@ -128,8 +141,8 @@ export default function ModelLabPanel() {
                     <tr
                       key={m.model_name}
                       onClick={() => setSelectedModel(m)}
-                      className={`cursor-pointer transition-colors ${
-                        isSel ? 'bg-[#E5A93C]/8 text-[#ECEEF2]' : 'hover:bg-[#171B22] text-[#9299A6]'
+                      className={`glass-row cursor-pointer ${
+                        isSel ? 'bg-[#E5A93C]/10 text-[#ECEEF2] shadow-[inset_2px_0_0_0_#E5A93C]' : 'text-[#9299A6]'
                       }`}
                     >
                       <td className="py-2.5 px-4 text-[#5C6370]">#{idx + 1}</td>
@@ -158,7 +171,7 @@ export default function ModelLabPanel() {
         {/* Bottom 2-col: Confusion Matrix Heatmap + Global Feature Importance */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Confusion Matrix */}
-          <div className="rounded-xl bg-[#12151B] border border-[#212630] p-4 space-y-3">
+          <div className="morph-panel scroll-reveal rounded-2xl p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h3 className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2]">
@@ -208,7 +221,7 @@ export default function ModelLabPanel() {
                           return (
                             <td
                               key={cIdx}
-                              className="h-9 rounded text-center font-semibold border border-[#212630]/60"
+                              className="matrix-cell h-9 rounded-md text-center font-semibold border border-white/[0.06] cursor-default"
                               style={{ backgroundColor: bg, color: val > 0 ? '#ECEEF2' : '#404652' }}
                             >
                               {normView ? `${Math.round(val * 100)}%` : val}
@@ -236,7 +249,7 @@ export default function ModelLabPanel() {
           </div>
 
           {/* Global Feature Importance */}
-          <div className="rounded-xl bg-[#12151B] border border-[#212630] p-4 space-y-3">
+          <div className="morph-panel scroll-reveal rounded-2xl p-4 space-y-3" style={{ transitionDelay: '100ms' }}>
             <div>
               <h3 className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2] flex items-center gap-2">
                 <BarChart3 className="w-3.5 h-3.5 text-[#2DD4BF]" />
@@ -261,10 +274,13 @@ export default function ModelLabPanel() {
                     </div>
                     <div className="h-1.5 rounded-full bg-[#1C2029] overflow-hidden">
                       <div
-                        className="h-full rounded-full transition-all duration-500"
+                        className="bar-grow h-full rounded-full"
                         style={{
                           width: `${widthPct}%`,
-                          backgroundColor: idx < 3 ? '#E5A93C' : '#2DD4BF'
+                          background: idx < 3
+                            ? 'linear-gradient(90deg, #DDA02F, #F4C462)'
+                            : 'linear-gradient(90deg, #0D9488, #2DD4BF)',
+                          boxShadow: idx < 3 ? '0 0 10px rgba(229,169,60,0.4)' : '0 0 8px rgba(45,212,191,0.3)'
                         }}
                       />
                     </div>
