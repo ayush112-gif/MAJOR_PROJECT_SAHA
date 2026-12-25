@@ -207,11 +207,11 @@ export default function VoiceLiveModal({
       try {
         currentAudioRef.current.pause();
         currentAudioRef.current.src = '';
-      } catch {}
+      } catch { }
       currentAudioRef.current = null;
     }
     if (window.speechSynthesis) {
-      try { window.speechSynthesis.cancel(); } catch {}
+      try { window.speechSynthesis.cancel(); } catch { }
     }
     simulatedEnergyRef.current = 0;
   }, []);
@@ -262,7 +262,7 @@ export default function VoiceLiveModal({
     if (audioBase64) {
       try {
         if (window.speechSynthesis) {
-          try { window.speechSynthesis.cancel(); } catch {}
+          try { window.speechSynthesis.cancel(); } catch { }
         }
         const audio = new Audio(`data:${audioMime};base64,${audioBase64}`);
         currentAudioRef.current = audio;
@@ -271,7 +271,7 @@ export default function VoiceLiveModal({
         if (audioCtxRef.current && analyserRef.current) {
           try {
             if (audioCtxRef.current.state === 'suspended') {
-              audioCtxRef.current.resume().catch(() => {});
+              audioCtxRef.current.resume().catch(() => { });
             }
             const srcNode = audioCtxRef.current.createMediaElementSource(audio);
             srcNode.connect(analyserRef.current);
@@ -286,7 +286,7 @@ export default function VoiceLiveModal({
         const triggerFallback = () => {
           if (settled || usedFallback) return;
           usedFallback = true;
-          try { audio.pause(); audio.src = ''; } catch {}
+          try { audio.pause(); audio.src = ''; } catch { }
           speakBrowserFallback(replyText, finish);
         };
 
@@ -294,7 +294,7 @@ export default function VoiceLiveModal({
         audio.onerror = triggerFallback;
         audio.play().catch(triggerFallback);
         return;
-      } catch {}
+      } catch { }
     }
 
     speakBrowserFallback(replyText, finish);
@@ -493,7 +493,7 @@ export default function VoiceLiveModal({
             setErrorMsg(data.detail || 'Voice stream error.');
             resumeListening();
           }
-        } catch {}
+        } catch { }
       };
 
       ws.onclose = () => {
@@ -514,15 +514,15 @@ export default function VoiceLiveModal({
       stopSpeaking();
       resetCaptureBuffer();
       if (processorNodeRef.current) {
-        try { processorNodeRef.current.disconnect(); } catch {}
+        try { processorNodeRef.current.disconnect(); } catch { }
         processorNodeRef.current = null;
       }
       if (silentGainRef.current) {
-        try { silentGainRef.current.disconnect(); } catch {}
+        try { silentGainRef.current.disconnect(); } catch { }
         silentGainRef.current = null;
       }
       if (wsRef.current) {
-        try { wsRef.current.close(); } catch {}
+        try { wsRef.current.close(); } catch { }
         wsRef.current = null;
       }
       if (micStreamRef.current) {
@@ -530,7 +530,7 @@ export default function VoiceLiveModal({
         micStreamRef.current = null;
       }
       if (audioCtxRef.current) {
-        try { audioCtxRef.current.close(); } catch {}
+        try { audioCtxRef.current.close(); } catch { }
         audioCtxRef.current = null;
       }
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
@@ -650,8 +650,8 @@ export default function VoiceLiveModal({
         state === 'speaking'
           ? Math.sin(t * 5.2) * (3 + smoothLow * 5)
           : state === 'listening' && speechActiveRef.current
-          ? Math.sin(t * 3.8) * 3.5
-          : Math.sin(t * 1.6) * 4;
+            ? Math.sin(t * 3.8) * 3.5
+            : Math.sin(t * 1.6) * 4;
       const orbX = cx + px * 11;
       const orbY = cy + py * 9 + nodY;
       const baseRadius = 104 + smoothLevel * 28 + (state === 'listening' && speechActiveRef.current ? 6 : 0);
@@ -732,8 +732,8 @@ export default function VoiceLiveModal({
           state === 'thinking' || state === 'transcribing'
             ? (Math.sin(t * 5 + i * 0.45) * 0.5 + 0.5) * 11
             : state === 'speaking'
-            ? Math.abs(Math.sin(t * 9 + i * 0.55)) * (8 + smoothMid * 22)
-            : (Math.sin(t * 2.2 + i * 0.35) * 0.5 + 0.5) * 4;
+              ? Math.abs(Math.sin(t * 9 + i * 0.55)) * (8 + smoothMid * 22)
+              : (Math.sin(t * 2.2 + i * 0.35) * 0.5 + 0.5) * 4;
         const len = 3 + Math.max(audioBar, idleBreath);
         const x1 = Math.cos(a) * barBaseR;
         const y1 = Math.sin(a) * barBaseR;
@@ -774,8 +774,8 @@ export default function VoiceLiveModal({
         state === 'thinking' || state === 'transcribing'
           ? 4.4
           : state === 'speaking'
-          ? 5.6
-          : 2.1;
+            ? 5.6
+            : 2.1;
       const wobbleAmp = 4.5 + smoothLevel * (state === 'speaking' ? 22 : 16);
 
       const orbGrad = ctx.createLinearGradient(
@@ -861,10 +861,10 @@ export default function VoiceLiveModal({
         state === 'listening' && speechActiveRef.current
           ? '#67E8F9'
           : state === 'speaking'
-          ? '#FFFFFF'
-          : isHappy
-          ? '#A7F3D0'
-          : '#E0F2FE';
+            ? '#FFFFFF'
+            : isHappy
+              ? '#A7F3D0'
+              : '#E0F2FE';
 
       ctx.save();
       ctx.shadowBlur = state === 'listening' && speechActiveRef.current ? 22 : 16;
@@ -1060,33 +1060,35 @@ export default function VoiceLiveModal({
     error: 'Voice Error'
   }[voiceState] || 'Live Voice';
 
+  const isLiveActive = voiceState === 'speaking' || voiceState === 'thinking' || speechActive;
+
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-[#030407]/95 backdrop-blur-3xl p-6 sm:p-10 animate-message select-none">
+    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-[#131314]/[0.97] backdrop-blur-3xl p-5 sm:p-8 animate-message select-none overflow-y-auto">
+      {/* Soft ambient volumetric glow matching Gemini Live + current emotion */}
       <div
-        className="pointer-events-none absolute inset-0 transition-all duration-1000 opacity-30"
+        className="pointer-events-none fixed inset-0 transition-all duration-1000 opacity-30"
         style={{
-          background: `radial-gradient(circle at 50% 45%, ${theme?.color || '#8B5CF6'}55 0%, rgba(3,4,7,0) 60%)`
+          background: `radial-gradient(circle at 50% 42%, ${theme?.color || '#4285F4'}42 0%, rgba(155,114,203,0.16) 28%, rgba(19,19,20,0) 62%)`
         }}
       />
 
-      {/* TOP BAR */}
+      {/* TOP BAR (Clean Gemini Live Style) */}
       <div className="relative z-10 w-full max-w-4xl flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-[11px] font-mono text-white">
-            <Radio className={`w-3.5 h-3.5 ${wsConnected ? 'text-emerald-400 animate-pulse' : 'text-amber-400'}`} />
-            <span>{wsConnected ? 'WS LIVE • WAV STT' : 'CONNECTING'}</span>
-            <span className="text-slate-500">•</span>
-            <Volume2 className="w-3 h-3 text-cyan-300" />
-            <span className="text-cyan-200">{ttsMode === 'neural' ? 'edge-tts Neural' : 'Browser Voice'}</span>
+        <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1E1F20] border border-white/[0.08] text-[12px] text-[#E3E3E3]">
+            <Radio className={`w-3.5 h-3.5 ${wsConnected ? 'text-[#6DD58C] animate-pulse' : 'text-[#FDD663]'}`} />
+            <span className="font-medium">{wsConnected ? 'Live Voice' : 'Connecting'}</span>
+            <span className="text-[#5F6368]">·</span>
+            <Volume2 className="w-3.5 h-3.5 text-[#A8C7FA]" />
+            <span className="text-[#C4C7C5] text-[11.5px]">{ttsMode === 'neural' ? 'Neural Audio' : 'Browser Voice'}</span>
           </div>
 
           {activeEmotion?.detected_emotion && (
             <span
-              className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold border"
+              className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[11.5px] font-medium"
               style={{
-                backgroundColor: `${theme?.color || '#8B5CF6'}20`,
-                borderColor: `${theme?.color || '#8B5CF6'}60`,
-                color: theme?.color || '#8B5CF6'
+                backgroundColor: `${theme?.color || '#A8C7FA'}1E`,
+                color: theme?.color || '#A8C7FA'
               }}
             >
               <Sparkles className="w-3 h-3" />
@@ -1095,7 +1097,7 @@ export default function VoiceLiveModal({
           )}
 
           {latencyMs !== null && (
-            <span className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-mono text-slate-400">
+            <span className="px-2.5 py-1 rounded-full bg-[#1E1F20] text-[11px] font-mono-num text-[#8E918F]">
               {(latencyMs / 1000).toFixed(1)}s
             </span>
           )}
@@ -1108,15 +1110,15 @@ export default function VoiceLiveModal({
                 onClose();
                 onOpenDecisionModal?.();
               }}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-purple-600/30 hover:bg-purple-600/50 border border-purple-500/50 text-purple-200 text-xs font-mono font-bold transition-all"
+              className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#004A77] hover:bg-[#005B94] text-[#C2E7FF] text-[12.5px] font-medium transition-colors"
             >
-              <Zap className="w-3.5 h-3.5 text-yellow-300 fill-current" />
+              <Zap className="w-3.5 h-3.5" />
               <span>Open Dossier</span>
             </button>
           )}
           <button
             onClick={onClose}
-            className="p-2 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/15 text-slate-300 hover:text-white transition-all"
+            className="w-10 h-10 rounded-full bg-[#1E1F20] hover:bg-[#282A2C] text-[#C4C7C5] hover:text-[#E3E3E3] flex items-center justify-center transition-colors"
             title="Exit Live Voice"
           >
             <X className="w-5 h-5" />
@@ -1124,8 +1126,8 @@ export default function VoiceLiveModal({
         </div>
       </div>
 
-      {/* CENTER: AUDIO-REACTIVE ORB */}
-      <div className="relative z-10 flex flex-col items-center justify-center flex-1 w-full max-w-3xl gap-5">
+      {/* CENTER: AUDIO-REACTIVE ORB WITH COUNTER-ROTATING NEON RINGS */}
+      <div className="relative z-10 flex flex-col items-center justify-center flex-1 w-full max-w-3xl gap-5 my-4">
         <div
           onClick={() => {
             tapRipplesRef.current.push({ start: performance.now() });
@@ -1133,40 +1135,61 @@ export default function VoiceLiveModal({
             else if (speechActive) flushAudioTurn();
             else handleToggleMute();
           }}
-          className="relative flex items-center justify-center cursor-pointer group"
+          className={`orb-neon-ring-shell relative flex items-center justify-center cursor-pointer group ${
+            isLiveActive ? 'orb-neon-active' : ''
+          }`}
           title={
             voiceState === 'speaking'
               ? 'Tap to interrupt'
               : speechActive
-              ? 'Tap to send speech now'
-              : 'Tap to mute / unmute'
+                ? 'Tap to send speech now'
+                : 'Tap to mute / unmute'
           }
         >
-          <canvas
-            ref={canvasRef}
-            width={460}
-            height={460}
-            className="w-[310px] h-[310px] sm:w-[400px] sm:h-[400px] transition-transform duration-300 group-hover:scale-[1.03] active:scale-[0.98]"
-          />
+          {/* Soft rotating neon halo behind orb */}
+          <div className="orb-neon-glow" aria-hidden="true" />
+          {/* Inner clockwise neon comet ring */}
+          <div className="orb-neon-cw" aria-hidden="true" />
+          {/* Outer anti-clockwise neon comet ring */}
+          <div className="orb-neon-ccw" aria-hidden="true" />
+
+          <div className="relative z-10 rounded-full overflow-hidden bg-[#131314]/45 backdrop-blur-md">
+            <canvas
+              ref={canvasRef}
+              width={460}
+              height={460}
+              className="w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] transition-transform duration-300 group-hover:scale-[1.03] active:scale-[0.98]"
+            />
+          </div>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap justify-center">
-          <div className="px-4 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-mono tracking-wider text-slate-200">
-            {stateLabel}
+        {/* Status Pill + Action Chips */}
+        <div className="flex items-center gap-2 flex-wrap justify-center pt-1">
+          <div className="px-4 py-1.5 rounded-full bg-[#1E1F20] border border-white/[0.08] text-[12.5px] font-medium text-[#E3E3E3] flex items-center gap-2">
+            <span
+              className={`w-2 h-2 rounded-full ${
+                voiceState === 'muted'
+                  ? 'bg-[#FDD663]'
+                  : isLiveActive
+                  ? 'bg-[#A8C7FA] animate-ping'
+                  : 'bg-[#6DD58C]'
+              }`}
+            />
+            <span>{stateLabel}</span>
           </div>
           {voiceState === 'listening' && speechActive && (
             <button
               onClick={flushAudioTurn}
-              className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#E5A93C] text-[#0B0C0E] text-xs font-mono font-bold shadow-lg hover:bg-[#EEB74F] transition-all"
+              className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#A8C7FA] hover:bg-[#C2E7FF] text-[#062E6F] text-[12px] font-semibold shadow-lg transition-colors"
             >
-              <Send className="w-3 h-3" />
+              <Send className="w-3.5 h-3.5" />
               <span>Done Speaking</span>
             </button>
           )}
           {interviewStep >= 1 && interviewStep <= 4 && interviewPhase !== 'decision_delivered' && (
             <button
               onClick={handleSkipToDecision}
-              className="px-3.5 py-1.5 rounded-full bg-[#171B22] hover:bg-[#232833] border border-[#E5A93C]/40 text-[#E5A93C] text-[11px] font-mono transition-colors"
+              className="px-3.5 py-1.5 rounded-full bg-[#1E1F20] hover:bg-[#282A2C] border border-[#A8C7FA]/35 text-[#A8C7FA] text-[11.5px] font-medium transition-colors"
             >
               Skip → Analyze Now
             </button>
@@ -1174,14 +1197,14 @@ export default function VoiceLiveModal({
           {(interviewPhase === 'decision_delivered' || interviewPhase === 'done') && (
             <button
               onClick={handleRestartInterview}
-              className="px-3.5 py-1.5 rounded-full bg-[#171B22] hover:bg-[#232833] border border-[#2DD4BF]/40 text-[#2DD4BF] text-[11px] font-mono transition-colors"
+              className="px-3.5 py-1.5 rounded-full bg-[#1E1F20] hover:bg-[#282A2C] border border-[#6DD58C]/40 text-[#6DD58C] text-[11.5px] font-medium transition-colors"
             >
               New Check-In
             </button>
           )}
         </div>
 
-        {/* Guided 5-Step Affective Interview Progress Bar */}
+        {/* Clean Gemini Stepper Pills */}
         <div className="flex items-center gap-1.5 flex-wrap justify-center">
           {INTERVIEW_STEPS.map((s) => {
             const done = interviewStep > s.step || interviewPhase === 'decision_delivered';
@@ -1189,52 +1212,65 @@ export default function VoiceLiveModal({
             return (
               <div
                 key={s.step}
-                className={`flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-mono border transition-colors ${
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${
                   active
-                    ? 'bg-[#E5A93C]/15 border-[#E5A93C]/50 text-[#E5A93C] font-semibold'
+                    ? 'bg-[#004A77] text-[#C2E7FF]'
                     : done
-                    ? 'bg-[#2DD4BF]/12 border-[#2DD4BF]/35 text-[#2DD4BF]'
-                    : 'bg-[#12151B] border-[#212630] text-[#5C6370]'
-                }`}
+                    ? 'bg-[#6DD58C]/15 text-[#6DD58C]'
+                    : 'bg-[#1E1F20] text-[#8E918F]'
+                  }`}
               >
-                <span className={`w-1.5 h-1.5 rounded-full ${active ? 'bg-[#E5A93C] animate-pulse' : done ? 'bg-[#2DD4BF]' : 'bg-[#2E3543]'}`} />
+                <span className={`w-1.5 h-1.5 rounded-full ${active ? 'bg-[#A8C7FA] animate-pulse' : done ? 'bg-[#6DD58C]' : 'bg-[#5F6368]'}`} />
                 {s.label}
               </div>
             );
           })}
         </div>
 
-        <div className="w-full text-center space-y-3 min-h-[96px] px-4">
-          {errorMsg ? (
-            <p className="text-sm text-rose-400 font-mono">{errorMsg}</p>
-          ) : (
-            <>
-              {liveTranscript && (
-                <p className="text-base sm:text-lg font-semibold text-white/95 leading-snug">
-                  “{liveTranscript}”
-                </p>
-              )}
-              {lastReply && (
-                <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-2xl mx-auto">
-                  {lastReply}
-                </p>
-              )}
-            </>
-          )}
+        {/* LIVE CAPTION CARD WITH MOVING CLOCKWISE + ANTI-CLOCKWISE NEON BORDER */}
+        <div className="w-full max-w-2xl px-2">
+          <div className="neon-border-outer">
+            <div className="neon-border-ambient" aria-hidden="true">
+              <div className="neon-beam-cw" />
+              <div className="neon-beam-ccw" />
+            </div>
+            <div className="neon-border-track">
+              <div className="neon-beam-cw" aria-hidden="true" />
+              <div className="neon-beam-ccw" aria-hidden="true" />
+              <div className="gem-composer rounded-[28px] px-6 py-4 text-center space-y-2 min-h-[82px] flex flex-col items-center justify-center">
+                {errorMsg ? (
+                  <p className="text-sm text-[#F28B82] font-mono">{errorMsg}</p>
+                ) : (
+                  <>
+                    {liveTranscript && (
+                      <p className="text-[15px] sm:text-[16px] font-medium text-[#E3E3E3] leading-snug">
+                        “{liveTranscript}”
+                      </p>
+                    )}
+                    {lastReply && (
+                      <p className="text-[13.5px] sm:text-[14.5px] text-[#C4C7C5] leading-relaxed">
+                        {lastReply}
+                      </p>
+                    )}
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* BOTTOM DOCK */}
-      <div className="relative z-10 w-full max-w-2xl flex flex-col items-center gap-4">
-        <div className="flex flex-wrap items-center justify-center gap-2">
+      {/* BOTTOM DOCK (Voice Chips + Clean Controls Capsule) */}
+      <div className="relative z-10 w-full max-w-2xl flex flex-col items-center gap-3.5">
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
           {VOICE_OPTIONS.map((v) => (
             <button
               key={v.id}
               onClick={() => handleVoiceChange(v.id)}
-              className={`px-3 py-1 rounded-full text-[11px] font-mono border transition-all ${
+              className={`px-3.5 py-1.5 rounded-full text-[11.5px] font-medium transition-colors ${
                 selectedVoice === v.id
-                  ? 'bg-purple-600/30 border-purple-400/60 text-purple-200'
-                  : 'bg-white/[0.04] border-white/10 text-slate-400 hover:text-white'
+                  ? 'bg-[#004A77] text-[#C2E7FF]'
+                  : 'bg-[#1E1F20] text-[#C4C7C5] hover:bg-[#282A2C] hover:text-[#E3E3E3]'
               }`}
             >
               {v.label}
@@ -1242,35 +1278,35 @@ export default function VoiceLiveModal({
           ))}
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 px-4 py-2.5 rounded-full bg-[#1E1F20] border border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
           <button
             onClick={handleToggleMute}
-            className={`w-14 h-14 rounded-full flex items-center justify-center border transition-all shadow-xl ${
+            className={`w-12 h-12 rounded-full flex items-center justify-center transition-all ${
               isMuted
-                ? 'bg-amber-500/20 border-amber-400/60 text-amber-300'
-                : 'bg-white/[0.08] hover:bg-white/15 border-white/20 text-white'
+                ? 'bg-[#FDD663]/20 text-[#FDD663] ring-1 ring-[#FDD663]/50'
+                : 'bg-[#282A2C] hover:bg-[#333537] text-[#E3E3E3]'
             }`}
             title={isMuted ? 'Unmute Mic' : 'Mute Mic'}
           >
-            {isMuted ? <MicOff className="w-6 h-6" /> : <Mic className="w-6 h-6" />}
+            {isMuted ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
           </button>
 
           {voiceState === 'speaking' && (
             <button
               onClick={handleInterrupt}
-              className="w-14 h-14 rounded-full flex items-center justify-center bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-200 transition-all shadow-xl"
+              className="w-12 h-12 rounded-full flex items-center justify-center bg-[#004A77] hover:bg-[#005B94] text-[#C2E7FF] transition-all"
               title="Stop & Interrupt"
             >
-              <Square className="w-5 h-5 fill-current" />
+              <Square className="w-4 h-4 fill-current" />
             </button>
           )}
 
           <button
             onClick={onClose}
-            className="w-14 h-14 rounded-full flex items-center justify-center bg-rose-600 hover:bg-rose-500 text-white border border-rose-400/60 transition-all shadow-xl shadow-rose-600/40"
+            className="w-12 h-12 rounded-full flex items-center justify-center bg-[#F28B82] hover:bg-[#F6AEA9] text-[#131314] transition-all shadow-lg shadow-[#F28B82]/25"
             title="End Voice-to-Voice"
           >
-            <X className="w-6 h-6" />
+            <X className="w-5 h-5" />
           </button>
         </div>
       </div>
