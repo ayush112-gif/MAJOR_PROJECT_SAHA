@@ -50,23 +50,23 @@ import ModelLabPanel from './ModelLabPanel';
 import DatasetLabPanel from './DatasetLabPanel';
 import SystemTelemetryPanel from './SystemTelemetryPanel';
 
-// Refined classic instrument-panel emotion accents (warm, legible, never garish neon)
+// Calm Material You / Gemini dark emotion accents
 const EMOTION_THEMES = {
-  Calm_Focused: { color: '#2DD4BF', label: 'Calm & Focused', glow: 'rgba(45, 212, 191, 0.30)' },
-  High_Stress: { color: '#F05D5E', label: 'High Stress', glow: 'rgba(240, 93, 94, 0.30)' },
-  Fatigued_Burnout: { color: '#E5A93C', label: 'Fatigued & Burnout', glow: 'rgba(229, 169, 60, 0.30)' },
-  Frustrated_Angry: { color: '#E86A58', label: 'Frustrated & Angry', glow: 'rgba(232, 106, 88, 0.30)' },
-  Anxious_Uncertain: { color: '#C9A25B', label: 'Anxious & Uncertain', glow: 'rgba(201, 162, 91, 0.30)' },
-  Sad_Demotivated: { color: '#6E9ECF', label: 'Sad & Demotivated', glow: 'rgba(110, 158, 207, 0.30)' },
-  Overwhelmed_Chaos: { color: '#E27D8B', label: 'Overwhelmed', glow: 'rgba(226, 125, 139, 0.30)' },
-  Hopeful_Confident: { color: '#45B88E', label: 'Hopeful & Confident', glow: 'rgba(69, 184, 142, 0.30)' },
-  Guilty_Regretful: { color: '#D9945A', label: 'Guilty & Regretful', glow: 'rgba(217, 148, 90, 0.30)' },
-  Bored_Unmotivated: { color: '#8A94A6', label: 'Bored & Unmotivated', glow: 'rgba(138, 148, 166, 0.25)' },
-  Lonely_Isolated: { color: '#8C9ED8', label: 'Lonely & Isolated', glow: 'rgba(140, 158, 216, 0.30)' },
-  Jealous_Insecure: { color: '#D4B26A', label: 'Insecure', glow: 'rgba(212, 178, 106, 0.30)' },
-  Relieved_Grateful: { color: '#7BB661', label: 'Relieved & Grateful', glow: 'rgba(123, 182, 97, 0.30)' },
-  Curious_Experimental: { color: '#58B4D1', label: 'Curious', glow: 'rgba(88, 180, 209, 0.30)' },
-  Enthusiastic_Joyful: { color: '#39C5A9', label: 'Joyful & Energized', glow: 'rgba(57, 197, 169, 0.30)' }
+  Calm_Focused: { color: '#A8C7FA', label: 'Calm & Focused', glow: 'rgba(168, 199, 250, 0.28)' },
+  High_Stress: { color: '#F28B82', label: 'High Stress', glow: 'rgba(242, 139, 130, 0.28)' },
+  Fatigued_Burnout: { color: '#FDD663', label: 'Fatigued & Burnout', glow: 'rgba(253, 214, 99, 0.26)' },
+  Frustrated_Angry: { color: '#FF8A65', label: 'Frustrated & Angry', glow: 'rgba(255, 138, 101, 0.26)' },
+  Anxious_Uncertain: { color: '#D7AEFB', label: 'Anxious & Uncertain', glow: 'rgba(215, 174, 251, 0.26)' },
+  Sad_Demotivated: { color: '#8AB4F8', label: 'Sad & Demotivated', glow: 'rgba(138, 180, 248, 0.26)' },
+  Overwhelmed_Chaos: { color: '#F6AEA9', label: 'Overwhelmed', glow: 'rgba(246, 174, 169, 0.26)' },
+  Hopeful_Confident: { color: '#81C995', label: 'Hopeful & Confident', glow: 'rgba(129, 201, 149, 0.26)' },
+  Guilty_Regretful: { color: '#FCAD70', label: 'Guilty & Regretful', glow: 'rgba(252, 173, 112, 0.26)' },
+  Bored_Unmotivated: { color: '#9AA0A6', label: 'Bored & Unmotivated', glow: 'rgba(154, 160, 166, 0.22)' },
+  Lonely_Isolated: { color: '#B39DDB', label: 'Lonely & Isolated', glow: 'rgba(179, 157, 219, 0.26)' },
+  Jealous_Insecure: { color: '#FDE293', label: 'Insecure', glow: 'rgba(253, 226, 147, 0.24)' },
+  Relieved_Grateful: { color: '#6DD58C', label: 'Relieved & Grateful', glow: 'rgba(109, 213, 140, 0.26)' },
+  Curious_Experimental: { color: '#78D9EC', label: 'Curious', glow: 'rgba(120, 217, 236, 0.26)' },
+  Enthusiastic_Joyful: { color: '#7FCFB6', label: 'Joyful & Energized', glow: 'rgba(127, 207, 182, 0.26)' }
 };
 
 const PRESET_DILEMMAS = [
@@ -111,15 +111,39 @@ function renderRichText(text) {
   });
 }
 
+// Signature 4-Point Gemini Sparkle Mark
+function GeminiSpark({ className = 'w-5 h-5', spinning = false, idSuffix = 'main' }) {
+  const gradId = `gem-spark-${idSuffix}`;
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      className={`${className} ${spinning ? 'gem-spark-thinking' : ''} flex-shrink-0`}
+      fill="none"
+    >
+      <defs>
+        <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#4285F4" />
+          <stop offset="50%" stopColor="#9B72CB" />
+          <stop offset="100%" stopColor="#D96570" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M16 1.5C16 10.2 21.8 16 30.5 16C21.8 16 16 21.8 16 30.5C16 21.8 10.2 16 1.5 16C10.2 16 16 10.2 16 1.5Z"
+        fill={`url(#${gradId})`}
+      />
+    </svg>
+  );
+}
+
 function getRiskColor(level) {
   switch ((level || '').toLowerCase()) {
     case 'critical':
     case 'high':
-      return '#F05D5E';
+      return '#F28B82';
     case 'medium':
-      return '#E5A93C';
+      return '#FDD663';
     default:
-      return '#2DD4BF';
+      return '#6DD58C';
   }
 }
 
@@ -151,7 +175,7 @@ function TickedRiskGauge({ score = 0, color = '#2DD4BF' }) {
               y1={y1}
               x2={x2}
               y2={y2}
-              stroke={isActive ? color : '#262B36'}
+              stroke={isActive ? color : '#333537'}
               strokeWidth={isActive ? 2.6 : 1.8}
               strokeLinecap="round"
             />
@@ -491,7 +515,7 @@ export default function AIAssistant() {
           content:
             err?.name === 'AbortError'
               ? 'Request timed out. Please retry — fallback models respond immediately.'
-              : 'Unable to reach the backend at http://127.0.0.1:8000. Please verify the server is running.',
+              : 'Unable to reach the backend service right now. Please try again in a moment.',
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         }
       ]);
@@ -597,31 +621,18 @@ export default function AIAssistant() {
     : { dot: 'bg-[#9299A6]', text: 'text-[#9299A6]', label: 'LOCAL ML' };
 
   const navItems = [
-    { id: 'workspace', label: 'Workspace', icon: MessageSquare },
+    { id: 'workspace', label: 'Chat', icon: MessageSquare },
     { id: 'models', label: 'Models & XAI', icon: Layers },
     { id: 'dataset', label: 'Dataset EDA', icon: Database },
     { id: 'telemetry', label: 'Telemetry', icon: Activity }
   ];
 
-  return (
-    <div className="flex flex-col h-full w-full canvas-dot-grid film-grain overflow-hidden relative">
-      {/* Living Volumetric Aurora Orbs refracting behind frosted glass panels */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-        <div
-          className="aurora-orb-1 absolute -top-28 -left-24 w-[460px] h-[460px] rounded-full blur-[125px] opacity-[0.26]"
-          style={{ background: 'radial-gradient(circle, #E5A93C 0%, rgba(229,169,60,0.08) 55%, transparent 75%)' }}
-        />
-        <div
-          className="aurora-orb-2 absolute top-[18%] -right-28 w-[520px] h-[520px] rounded-full blur-[135px] opacity-[0.24]"
-          style={{ background: 'radial-gradient(circle, #2DD4BF 0%, rgba(45,212,191,0.08) 55%, transparent 75%)' }}
-        />
-        <div
-          className="aurora-orb-3 absolute -bottom-32 left-[34%] w-[440px] h-[440px] rounded-full blur-[130px] opacity-[0.2]"
-          style={{ background: 'radial-gradient(circle, #6E9ECF 0%, rgba(110,158,207,0.06) 55%, transparent 75%)' }}
-        />
-      </div>
+  const activeModelShort = engineStatus.llm_enabled
+    ? String(engineStatus.model || engineStatus.provider).replace('models/', '')
+    : 'Local ML';
 
-      <div className="flex flex-1 min-h-0 w-full overflow-hidden relative z-10">
+  return (
+    <div className="flex h-full w-full bg-[#131314] text-[#E3E3E3] overflow-hidden relative">
       {/* Command Palette (Ctrl/Cmd + K) */}
       <CommandPalette
         isOpen={isPaletteOpen}
@@ -656,239 +667,176 @@ export default function AIAssistant() {
         currentTheme={currentTheme}
       />
 
-      {/* ==================== LEFT ARCHITECTURAL SIDEBAR ==================== */}
+      {/* ==================== GEMINI LEFT SIDEBAR (#1E1F20) ==================== */}
       <aside
         className={`${
-          sidebarOpen ? 'w-[264px] translate-x-0' : 'w-0 -translate-x-full border-r-0'
-        } hidden md:flex flex-col flex-shrink-0 h-full morph-glass-chrome border-r border-white/[0.08] transition-all duration-300 overflow-hidden`}
+          sidebarOpen ? 'w-[280px] px-3' : 'w-0 px-0'
+        } hidden md:flex flex-col flex-shrink-0 h-full bg-[#1E1F20] transition-all duration-300 ease-out overflow-hidden`}
       >
-        {/* Brand Wordmark */}
-        <div className="h-[52px] px-4 flex items-center justify-between border-b border-[#212630] flex-shrink-0">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="relative w-7 h-7 rounded-[8px] bg-gradient-to-br from-[#1C2028] to-[#0E1015] border border-[#E5A93C]/45 flex items-center justify-center flex-shrink-0 shadow-[0_0_20px_rgba(229,169,60,0.18),inset_0_1px_0_rgba(255,255,255,0.12)]">
-              <Sparkles className="w-3.5 h-3.5 text-[#E5A93C]" />
-              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#2DD4BF] border-[1.5px] border-[#0F1115]" />
-            </div>
-            <div className="flex items-baseline gap-1.5 min-w-0">
-              <span className="font-bold text-[12.5px] tracking-[0.06em] text-[#F3F4F6] truncate">
-                NEURODECIDE
-              </span>
-              <span className="text-[9px] font-mono px-1 py-0.5 rounded bg-[#171B22] border border-[#242934] text-[#E5A93C]/90">
-                MK-IV
-              </span>
-            </div>
-          </div>
+        {/* Top Row: Menu Collapse */}
+        <div className="h-[60px] flex items-center justify-between px-1.5 flex-shrink-0">
           <button
             onClick={() => setSidebarOpen(false)}
-            className="p-1 rounded-md text-[#5C6370] hover:text-[#ECEEF2] hover:bg-[#1A1E26] transition-colors"
-            title="Collapse sidebar (Ctrl+B)"
+            className="w-10 h-10 rounded-full flex items-center justify-center text-[#C4C7C5] hover:bg-[#282A2C] hover:text-[#E3E3E3] transition-colors"
+            title="Collapse menu (Ctrl+B)"
           >
-            <PanelLeftClose className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* Primary Action + Quick Command Trigger */}
-        <div className="p-3 space-y-2 flex-shrink-0">
-          <button
-            onClick={handleNewSession}
-            className="w-full h-8 px-2.5 rounded-lg bg-[#171B22] hover:bg-[#1E232D] border border-[#2A303C] text-[#ECEEF2] text-xs font-medium flex items-center justify-between transition-colors"
-          >
-            <span className="flex items-center gap-2">
-              <Plus className="w-3.5 h-3.5 text-[#E5A93C]" />
-              New Session
-            </span>
-            <kbd className="kbd-key">N</kbd>
+            <PanelLeftClose className="w-[18px] h-[18px]" />
           </button>
           <button
             onClick={() => setIsPaletteOpen(true)}
-            className="w-full h-8 px-2.5 rounded-lg bg-[#12151B] hover:bg-[#171B22] border border-[#212630] text-[#9299A6] hover:text-[#ECEEF2] text-xs flex items-center justify-between transition-colors"
+            className="w-10 h-10 rounded-full flex items-center justify-center text-[#C4C7C5] hover:bg-[#282A2C] hover:text-[#E3E3E3] transition-colors"
+            title="Search & commands (Ctrl+K)"
           >
-            <span className="flex items-center gap-2">
-              <Command className="w-3.5 h-3.5 text-[#5C6370]" />
-              Quick Command…
-            </span>
-            <kbd className="kbd-key">⌘K</kbd>
+            <Search className="w-[18px] h-[18px]" />
           </button>
         </div>
 
-        {/* Scrollable Nav, Scenarios & Searchable History */}
-        <div className="flex-1 overflow-y-auto px-3 pb-3 space-y-5">
-          {/* Multi-View Navigation Rail */}
-          <div>
-            <div className="px-2 mb-1.5 text-[10px] font-mono uppercase tracking-[0.08em] text-[#5C6370]">
-              Navigation
-            </div>
-            <div className="space-y-0.5">
-              {navItems.map((nav) => {
-                const Icon = nav.icon;
-                const active = activeView === nav.id;
-                return (
-                  <button
-                    key={nav.id}
-                    onClick={() => setActiveView(nav.id)}
-                    className={`relative w-full px-2.5 py-1.5 rounded-lg text-left transition-all flex items-center gap-2.5 text-xs font-medium border ${
-                      active
-                        ? 'bg-[#181C24] border-[#2C3340] text-[#F3F4F6] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]'
-                        : 'border-transparent text-[#9299A6] hover:bg-[#151921] hover:text-[#ECEEF2]'
-                    }`}
-                  >
-                    {active && (
-                      <span className="absolute left-0 top-1.5 bottom-1.5 w-[2px] rounded-full bg-[#E5A93C]" />
-                    )}
-                    <Icon className={`w-3.5 h-3.5 flex-shrink-0 ${active ? 'text-[#E5A93C]' : 'text-[#5C6370]'}`} />
-                    <span className="truncate flex-1">{nav.label}</span>
-                    {nav.id === 'telemetry' && (
-                      <span className="text-[8.5px] font-mono px-1 rounded bg-[#2DD4BF]/10 text-[#2DD4BF] border border-[#2DD4BF]/25">
-                        LIVE
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+        {/* Iconic Gemini New Chat Pill */}
+        <div className="mt-1 mb-5 flex-shrink-0">
+          <button
+            onClick={handleNewSession}
+            className="inline-flex items-center gap-3 h-11 px-4 rounded-full bg-[#282A2C] hover:bg-[#333537] text-[#E3E3E3] text-[13.5px] font-medium transition-colors"
+          >
+            <Plus className="w-[18px] h-[18px] text-[#C4C7C5]" />
+            <span>New chat</span>
+          </button>
+        </div>
+
+        {/* Scrollable Navigation + Recent Chats */}
+        <div className="flex-1 overflow-y-auto space-y-6 pr-0.5">
+          {/* Material You Navigation Pills */}
+          <div className="space-y-1">
+            {navItems.map((nav) => {
+              const Icon = nav.icon;
+              const active = activeView === nav.id;
+              return (
+                <button
+                  key={nav.id}
+                  onClick={() => setActiveView(nav.id)}
+                  className={`w-full h-10 px-3.5 rounded-full text-left flex items-center gap-3 text-[13.5px] font-medium transition-colors ${
+                    active
+                      ? 'bg-[#004A77] text-[#C2E7FF]'
+                      : 'text-[#C4C7C5] hover:bg-[#282A2C] hover:text-[#E3E3E3]'
+                  }`}
+                >
+                  <Icon className="w-[17px] h-[17px] flex-shrink-0" />
+                  <span className="truncate">{nav.label}</span>
+                </button>
+              );
+            })}
           </div>
 
-          <div>
-            <div className="px-2 mb-1.5 flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#5C6370]">
-                Scenarios
-              </span>
-              <span className="text-[9px] font-mono text-[#5C6370]">1–4</span>
-            </div>
-            <div className="space-y-0.5">
-              {PRESET_DILEMMAS.map((preset, idx) => {
-                const Icon = preset.icon;
-                return (
-                  <button
-                    key={idx}
-                    onClick={() => handleSendMessage(preset.text)}
-                    disabled={loading}
-                    className="w-full px-2 py-1.5 rounded-lg text-left hover:bg-[#161A22] text-[#9299A6] hover:text-[#ECEEF2] transition-colors flex items-center gap-2.5 group disabled:opacity-50"
-                  >
-                    <Icon className="w-3.5 h-3.5 text-[#5C6370] group-hover:text-[#E5A93C] flex-shrink-0 transition-colors" />
-                    <span className="text-xs font-medium truncate flex-1">{preset.title}</span>
-                    <span className="text-[10px] font-mono text-[#5C6370] group-hover:text-[#9299A6]">
-                      {idx + 1}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div>
-            <div className="px-2 mb-1.5 flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[#5C6370] flex items-center gap-1.5">
-                <History className="w-3 h-3" />
-                History
-              </span>
-              <span className="text-[9px] font-mono-num text-[#5C6370]">{recentHistory.length}</span>
+          {/* Recent Conversations */}
+          <div className="space-y-2">
+            <div className="px-3.5 flex items-center justify-between">
+              <span className="text-[12px] font-medium text-[#C4C7C5]">Recent</span>
+              {recentHistory.length > 0 && (
+                <span className="text-[11px] font-mono-num text-[#8E918F]">{recentHistory.length}</span>
+              )}
             </div>
 
-            {recentHistory.length > 0 && (
-              <div className="relative mb-1.5">
-                <Search className="w-3 h-3 text-[#5C6370] absolute left-2.5 top-1/2 -translate-y-1/2" />
+            {recentHistory.length > 3 && (
+              <div className="relative px-1">
+                <Search className="w-3.5 h-3.5 text-[#8E918F] absolute left-4 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={historyFilter}
                   onChange={(e) => setHistoryFilter(e.target.value)}
-                  placeholder="Filter sessions…"
-                  className="w-full h-7 pl-7 pr-2 rounded-md bg-[#12151B] border border-[#212630] focus:border-[#323947] text-[11px] text-[#ECEEF2] placeholder-[#5C6370] focus:outline-none"
+                  placeholder="Search chats"
+                  className="w-full h-8 pl-9 pr-3 rounded-full bg-[#131314] text-[12px] text-[#E3E3E3] placeholder-[#8E918F] focus:outline-none focus:ring-1 focus:ring-[#A8C7FA]/40"
                 />
               </div>
             )}
 
             <div className="space-y-0.5">
-              {filteredHistory.slice(0, 7).map((item) => {
+              {filteredHistory.slice(0, 8).map((item) => {
                 const firstUser = item.messages?.find((m) => m.role === 'user')?.content || `Session #${item.id}`;
-                const emoColor = item.detected_emotion ? getTheme(item.detected_emotion).color : '#5C6370';
+                const emoColor = item.detected_emotion ? getTheme(item.detected_emotion).color : '#8E918F';
                 return (
                   <button
                     key={item.id}
-                    onClick={() => handleLoadHistoryItem(item)}
-                    className="w-full px-2 py-1.5 rounded-lg text-left hover:bg-[#161A22] text-[#9299A6] hover:text-[#ECEEF2] transition-colors flex items-center gap-2 group"
+                    onClick={() => {
+                      setActiveView('workspace');
+                      handleLoadHistoryItem(item);
+                    }}
+                    className="w-full h-9 px-3.5 rounded-full text-left hover:bg-[#282A2C] text-[#C4C7C5] hover:text-[#E3E3E3] transition-colors flex items-center gap-2.5 group"
                   >
+                    <MessageSquare className="w-3.5 h-3.5 flex-shrink-0 text-[#8E918F] group-hover:text-[#A8C7FA]" />
+                    <span className="text-[13px] truncate flex-1">{firstUser}</span>
                     <span
-                      className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                      className="w-1.5 h-1.5 rounded-full flex-shrink-0 opacity-75"
                       style={{ backgroundColor: emoColor }}
                     />
-                    <span className="text-[11px] truncate flex-1">{firstUser}</span>
                   </button>
                 );
               })}
+              {filteredHistory.length === 0 && (
+                <p className="px-3.5 text-[12px] text-[#8E918F]">Your conversations appear here</p>
+              )}
             </div>
           </div>
         </div>
 
-        {/* Precision Engine Diagnostics Footer */}
-        <div className="p-3 border-t border-[#212630] bg-[#0D0F13] flex-shrink-0">
-          <div className="rounded-lg bg-[#12151B] border border-[#212630] p-2.5 space-y-1.5 font-mono text-[10px]">
-            <div className="flex items-center justify-between">
-              <span className="text-[#5C6370] uppercase tracking-wider">Engine</span>
-              <span className={`inline-flex items-center gap-1.5 font-semibold ${statusMeta.text}`}>
-                <span className={`w-1.5 h-1.5 rounded-full ${statusMeta.dot}`} />
-                {statusMeta.label}
-              </span>
-            </div>
-            <div className="h-px bg-[#1E222B]" />
-            <div className="flex items-center justify-between text-[#9299A6]">
-              <span className="text-[#5C6370]">Audio</span>
-              <span>WS · edge-tts</span>
-            </div>
-            <div className="flex items-center justify-between text-[#9299A6]">
-              <span className="text-[#5C6370]">Classifier</span>
-              <span>15-class NLP</span>
-            </div>
-            {lastLatencyMs !== null && (
-              <div className="flex items-center justify-between text-[#9299A6]">
-                <span className="text-[#5C6370]">Last RTT</span>
-                <span className="font-mono-num text-[#2DD4BF]">{lastLatencyMs} ms</span>
-              </div>
-            )}
+        {/* Minimal Gemini Engine Footer */}
+        <div className="py-3.5 flex-shrink-0">
+          <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-full bg-[#131314]/60 text-[12px] text-[#C4C7C5]">
+            <span
+              className="w-2 h-2 rounded-full flex-shrink-0"
+              style={{ backgroundColor: engineStatus.llm_enabled ? '#6DD58C' : '#FDD663' }}
+            />
+            <span className="truncate flex-1">{activeModelShort}</span>
+            <span className="text-[10px] font-mono text-[#8E918F]">
+              {API_BASE_URL ? 'Cloud' : 'Local'}
+            </span>
           </div>
         </div>
       </aside>
 
-      {/* ==================== MAIN WORKSPACE ==================== */}
-      <div className="flex-1 flex flex-col min-w-0 h-full">
-        {/* Precision 52px Top Frosted Glass Telemetry Bar */}
-        <header className="relative h-[52px] px-4 sm:px-5 border-b border-white/[0.08] morph-glass-chrome flex items-center justify-between gap-3 flex-shrink-0 z-20">
-          {/* Scroll-Linked Luminous Progress Bar */}
+      {/* ==================== MAIN GEMINI CANVAS (#131314) ==================== */}
+      <div className="flex-1 flex flex-col min-w-0 h-full bg-[#131314]">
+        {/* Minimal Borderless Top Header (60px) */}
+        <header className="relative h-[60px] px-4 sm:px-5 flex items-center justify-between gap-3 flex-shrink-0 z-20">
           {activeView === 'workspace' && scrollProgress > 0 && (
             <div
               className="scroll-progress-line absolute bottom-0 left-0 h-[2px] pointer-events-none"
               style={{ width: `${scrollProgress}%` }}
             />
           )}
-          <div className="flex items-center gap-2.5 min-w-0">
+
+          <div className="flex items-center gap-2 min-w-0">
             {!sidebarOpen && (
               <button
                 onClick={() => setSidebarOpen(true)}
-                className="hidden md:flex p-1.5 rounded-md text-[#9299A6] hover:text-[#ECEEF2] hover:bg-[#171B22] transition-colors"
-                title="Expand sidebar (Ctrl+B)"
+                className="hidden md:flex w-10 h-10 rounded-full items-center justify-center text-[#C4C7C5] hover:bg-[#282A2C] hover:text-[#E3E3E3] transition-colors"
+                title="Expand menu (Ctrl+B)"
               >
-                <PanelLeftOpen className="w-4 h-4" />
+                <PanelLeftOpen className="w-[18px] h-[18px]" />
               </button>
             )}
 
-            <div className="flex items-center gap-1.5 text-xs min-w-0 font-mono">
-              <span className="text-[#5C6370] hidden sm:inline">neurodecide</span>
-              <span className="text-[#3A4150] hidden sm:inline">/</span>
-              <span className="text-[#ECEEF2] font-medium truncate max-w-[240px]">
-                {activeView === 'workspace'
-                  ? analysisResult
-                    ? understood.decision || 'decision-dossier'
-                    : 'workspace'
-                  : navItems.find((n) => n.id === activeView)?.label.toLowerCase()}
+            {/* Clean Gemini Wordmark + Compact Model Pill */}
+            <button
+              onClick={() => {
+                setActiveView('workspace');
+                if (messages.length > 0 && activeView === 'workspace') handleNewSession();
+              }}
+              className="flex items-center gap-2 px-2 py-1.5 rounded-xl hover:bg-[#1E1F20] transition-colors"
+            >
+              <GeminiSpark className="w-5 h-5" idSuffix="hdr" />
+              <span className="text-[18px] font-medium tracking-[-0.015em] text-[#E3E3E3]">
+                NeuroDecide
               </span>
-            </div>
+            </button>
+
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E1F20] text-[12px] text-[#C4C7C5]">
+              <span>{activeModelShort}</span>
+            </span>
 
             {latestEmotionMsg && (
               <span
-                className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono-num font-medium border flex-shrink-0"
+                className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium flex-shrink-0"
                 style={{
-                  backgroundColor: `${currentTheme.color}14`,
-                  borderColor: `${currentTheme.color}38`,
+                  backgroundColor: `${currentTheme.color}1C`,
                   color: currentTheme.color
                 }}
               >
@@ -899,56 +847,45 @@ export default function AIAssistant() {
           </div>
 
           <div className="flex items-center gap-2 flex-shrink-0">
-            {lastLatencyMs !== null && (
-              <span className="hidden lg:inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#12151B] border border-[#212630] text-[10px] font-mono-num text-[#9299A6]">
-                <Activity className="w-3 h-3 text-[#2DD4BF]" />
-                {lastLatencyMs}ms
-              </span>
-            )}
-
-            <button
-              onClick={() => setIsPaletteOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#12151B] hover:bg-[#191D25] border border-[#212630] text-[11px] text-[#9299A6] hover:text-[#ECEEF2] transition-colors"
-              title="Command Palette"
-            >
-              <Search className="w-3 h-3" />
-              <kbd className="text-[9px] font-mono text-[#5C6370]">⌘K</kbd>
-            </button>
-
             {analysisResult && (
               <button
                 onClick={() => (window.innerWidth >= 1280 ? setInspectorOpen((v) => !v) : setIsDecisionModalOpen(true))}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#171B22] hover:bg-[#1F242E] border border-[#2A303C] text-[#ECEEF2] text-[11px] font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-[#004A77] hover:bg-[#005B94] text-[#C2E7FF] text-[12.5px] font-medium transition-colors"
               >
-                <Zap className="w-3 h-3 text-[#E5A93C]" />
+                <Zap className="w-3.5 h-3.5" />
                 <span>Dossier</span>
               </button>
             )}
 
             <button
               onClick={openVoiceLive}
-              className="specular-btn group relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-gradient-to-b from-[#EEB84E] to-[#DDA02F] hover:from-[#F4C462] hover:to-[#E5A93C] text-[#0B0C0E] text-[11px] font-semibold shadow-[0_0_24px_rgba(229,169,60,0.28),inset_0_1px_0_rgba(255,255,255,0.48)]"
+              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-[#1E1F20] hover:bg-[#282A2C] text-[#E3E3E3] text-[12.5px] font-medium transition-colors"
+              title="Open Live Voice (Ctrl+Shift+V)"
             >
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0B0C0E] opacity-50" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#0B0C0E]" />
-              </span>
-              <AudioLines className="w-3.5 h-3.5" />
-              <span>Live Voice</span>
+              <AudioLines className="w-4 h-4 text-[#A8C7FA]" />
+              <span>Live</span>
             </button>
 
             <button
               onClick={handleNewSession}
-              className="md:hidden p-1.5 rounded-md text-[#9299A6] hover:text-[#ECEEF2] hover:bg-[#171B22]"
-              title="New session"
+              className="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-[#C4C7C5] hover:bg-[#282A2C]"
+              title="New chat"
             >
-              <RefreshCw className="w-4 h-4" />
+              <Plus className="w-5 h-5" />
+            </button>
+
+            <button
+              onClick={() => setIsPaletteOpen(true)}
+              className="w-9 h-9 rounded-full bg-gradient-to-br from-[#4285F4] via-[#9B72CB] to-[#D96570] flex items-center justify-center text-[12px] font-semibold text-white shadow-sm hover:opacity-90 transition-opacity"
+              title="Quick Commands (Ctrl+K)"
+            >
+              N
             </button>
           </div>
         </header>
 
-        {/* Compact Mobile View Switcher (visible < md) */}
-        <nav className="md:hidden flex items-center gap-1.5 px-3 py-2 border-b border-[#212630] bg-[#0D0F13]/95 overflow-x-auto flex-shrink-0">
+        {/* Compact Mobile Pill Navigation */}
+        <nav className="md:hidden flex items-center gap-1.5 px-4 pb-2 overflow-x-auto flex-shrink-0">
           {navItems.map((nav) => {
             const Icon = nav.icon;
             const active = activeView === nav.id;
@@ -956,20 +893,18 @@ export default function AIAssistant() {
               <button
                 key={nav.id}
                 onClick={() => setActiveView(nav.id)}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium flex items-center gap-1.5 whitespace-nowrap border transition-colors ${
-                  active
-                    ? 'bg-[#191D25] border-[#E5A93C]/40 text-[#ECEEF2]'
-                    : 'bg-[#12151B] border-[#212630] text-[#9299A6]'
+                className={`h-8 px-3 rounded-full text-[12px] font-medium flex items-center gap-1.5 whitespace-nowrap transition-colors ${
+                  active ? 'bg-[#004A77] text-[#C2E7FF]' : 'bg-[#1E1F20] text-[#C4C7C5]'
                 }`}
               >
-                <Icon className={`w-3 h-3 ${active ? 'text-[#E5A93C]' : 'text-[#5C6370]'}`} />
+                <Icon className="w-3.5 h-3.5" />
                 <span>{nav.label}</span>
               </button>
             );
           })}
         </nav>
 
-        {/* Body Split: Active View (Workspace | Models & XAI | Dataset EDA | Telemetry) */}
+        {/* Main Body Split */}
         {activeView === 'models' ? (
           <div className="flex-1 min-h-0 overflow-hidden"><ModelLabPanel /></div>
         ) : activeView === 'dataset' ? (
@@ -977,722 +912,583 @@ export default function AIAssistant() {
         ) : activeView === 'telemetry' ? (
           <div className="flex-1 min-h-0 overflow-hidden"><SystemTelemetryPanel /></div>
         ) : (
-        <div className="flex-1 flex min-h-0 overflow-hidden">
-          <div className="flex-1 flex flex-col min-w-0 relative">
-            <div ref={chatScrollRef} className="flex-1 overflow-y-auto px-4 sm:px-6 relative z-10 scroll-smooth">
-              {messages.length === 0 ? (
-                /* ---- HAND-CRAFTED WELCOME HERO ---- */
-                <div className="max-w-3xl mx-auto min-h-full flex flex-col items-center justify-center py-8 gap-6">
-                  <div className="scale-[0.88] -my-5">
-                    <RobotCharacter3D
-                      currentTheme={currentTheme}
-                      emotionName={currentEmotion}
-                      confidence={confidencePercent}
-                      isAnalyzing={loading}
-                      isListening={isListening}
-                      hasDecisionReady={!!analysisResult}
-                      onOpenDecisionModal={() => setIsDecisionModalOpen(true)}
-                    />
-                  </div>
-
-                  <div className="text-center space-y-2.5 max-w-xl">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#13161C]/90 border border-[#262C38] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] text-[10px] font-mono uppercase tracking-[0.11em] text-[#E5A93C]">
-                      <span className="relative flex h-1.5 w-1.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2DD4BF] opacity-70" />
-                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#2DD4BF]" />
-                      </span>
-                      <span>
-                        Affective Intelligence · {engineStatus.llm_enabled ? `${String(engineStatus.model || engineStatus.provider).replace('models/', '')}` : 'Explainable DSS'}
-                      </span>
-                    </div>
-                    <h1 className="text-[28px] sm:text-[38px] font-semibold tracking-[-0.032em] hero-headline-gradient leading-[1.12]">
-                      Think clearly under pressure.
-                    </h1>
-                    <p className="text-[13.5px] sm:text-[14px] text-[#9299A6] leading-relaxed max-w-lg mx-auto">
-                      Type or speak live in <span className="text-[#ECEEF2] font-medium">English or Hinglish</span>. Real-time emotion recognition runs on every turn; structured decision dossiers trigger only on genuine trade-offs.
-                    </p>
-                  </div>
-
-                  {/* Mouse-Spotlight Starter Scenario Cards */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-2xl">
-                    {PRESET_DILEMMAS.map((preset, idx) => {
-                      const Icon = preset.icon;
-                      return (
-                        <button
-                          key={idx}
-                          onMouseMove={(e) => handleMorphTilt(e, 5.5)}
-                          onMouseLeave={resetMorphTilt}
-                          onClick={() => handleSendMessage(preset.text)}
-                          className="morph-card rounded-2xl p-4 text-left flex flex-col gap-1.5 group cursor-pointer"
-                        >
-                          <div className="flex items-center justify-between relative z-10">
-                            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.08em] text-[#E5A93C]">
-                              <span className="text-[#5C6370]">0{idx + 1}</span>
-                              <Icon className="w-3.5 h-3.5" />
-                              {preset.tag}
-                            </span>
-                            <span className="flex items-center gap-1 text-[10px] font-mono text-[#5C6370] group-hover:text-[#ECEEF2]">
-                              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                            </span>
-                          </div>
-                          <span className="text-[13px] font-semibold text-[#ECEEF2] relative z-10">
-                            {preset.title}
-                          </span>
-                          <span className="text-xs text-[#9299A6] line-clamp-2 leading-relaxed relative z-10">
-                            {preset.text}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Flagship Benchmark Proof Strip */}
-                  <div className="w-full max-w-2xl grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                    {[
-                      { val: '98.67%', label: 'RF-Tuned Acc', action: () => setActiveView('models') },
-                      { val: '15', label: 'Affect Classes', action: () => setActiveView('dataset') },
-                      { val: 'WS Live', label: 'Neural Voice', action: openVoiceLive },
-                      { val: '0–100', label: 'Risk Scoring', action: () => setActiveView('telemetry') }
-                    ].map((stat) => (
-                      <button
-                        key={stat.label}
-                        onMouseMove={(e) => handleMorphTilt(e, 8)}
-                        onMouseLeave={resetMorphTilt}
-                        onClick={stat.action}
-                        className="morph-card rounded-xl px-3.5 py-2.5 text-left group cursor-pointer"
-                      >
-                        <div className="text-[14px] font-mono-num font-semibold text-[#F3F4F6] group-hover:text-[#E5A93C] transition-colors relative z-10">
-                          {stat.val}
-                        </div>
-                        <div className="text-[9.5px] font-mono uppercase tracking-[0.07em] text-[#788192] relative z-10">
-                          {stat.label}
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                /* ---- ENGINEERED CONVERSATION THREAD ---- */
-                <div className="max-w-3xl mx-auto py-6 space-y-5">
-                  {messages.map((msg) => {
-                    const isUser = msg.role === 'user';
-                    const msgTheme = msg.emotion?.detected_emotion
-                      ? getTheme(msg.emotion.detected_emotion)
-                      : currentTheme;
-                    const topProbs = msg.emotion?.sorted_probabilities?.slice(0, 3) || [];
-                    const sigOpen = !!expandedSignals[msg.id];
-
-                    return (
-                      <div
-                        key={msg.id}
-                        className={`flex gap-3 animate-message group ${isUser ? 'justify-end' : 'justify-start'}`}
-                      >
-                        {!isUser && (
-                          <div className="w-7 h-7 rounded-md bg-[#161A22] border border-[#2A303C] flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <Sparkles className="w-3.5 h-3.5 text-[#E5A93C]" />
-                          </div>
-                        )}
-
-                        <div className={`max-w-[82%] space-y-1.5 ${isUser ? 'items-end flex flex-col' : ''}`}>
-                          {/* Claude-Style Collapsible Reasoning Trace Accordion */}
-                          {!isUser && (
-                            <div className="flex flex-wrap items-center gap-2 text-[10.5px]">
-                              <span className="font-semibold text-[#ECEEF2]">NeuroBot</span>
-                              <button
-                                onClick={() => setExpandedSignals((p) => ({ ...p, [msg.id]: !p[msg.id] }))}
-                                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#12151B] hover:bg-[#191D25] border border-[#232730] text-[#9299A6] hover:text-[#ECEEF2] font-mono text-[10px] transition-colors"
-                                title="Expand reasoning trace & grounding signals"
-                              >
-                                {msg.emotion?.available && (
-                                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: msgTheme.color }} />
-                                )}
-                                <span>
-                                  {msg.emotion?.available
-                                    ? `${msgTheme.label} · ${msg.emotion.confidence_percentage}%`
-                                    : 'Trace'}
-                                </span>
-                                {msg.intent && (
-                                  <span className="text-[#5C6370] hidden sm:inline">
-                                    · {msg.intent.toLowerCase().replace('_', ' ')}
-                                  </span>
-                                )}
-                                {msg.latencyMs ? <span className="font-mono-num text-[#2DD4BF]">· {msg.latencyMs}ms</span> : null}
-                                {sigOpen ? <ChevronUp className="w-2.5 h-2.5" /> : <ChevronDown className="w-2.5 h-2.5" />}
-                              </button>
-                            </div>
-                          )}
-
-                          {/* Expanded Reasoning Trace (Intent + Top-3 ML Probs + Grounded Facts + Cues) */}
-                          {!isUser && sigOpen && (
-                            <div className="rounded-xl bg-[#101318] border border-[#242934] p-3 space-y-2.5 w-full max-w-md animate-message">
-                              <div className="flex items-center justify-between text-[9.5px] font-mono uppercase tracking-wider text-[#5C6370]">
-                                <span>Reasoning Trace</span>
-                                <span className="text-[#9299A6]">
-                                  {msg.source?.startsWith('hybrid_llm') ? `hybrid:${msg.model || 'llm'}` : 'local-engine'}
-                                </span>
-                              </div>
-
-                              {topProbs.length > 0 && (
-                                <div className="space-y-1.5">
-                                  {topProbs.map((p) => {
-                                    const pt = getTheme(p.emotion);
-                                    return (
-                                      <div key={p.emotion} className="space-y-0.5">
-                                        <div className="flex justify-between text-[10.5px] font-mono-num">
-                                          <span className="text-[#9299A6]">{pt.label}</span>
-                                          <span className="text-[#ECEEF2]">{p.percentage}%</span>
-                                        </div>
-                                        <div className="h-1 rounded-full bg-[#1E222B] overflow-hidden">
-                                          <div
-                                            className="h-full rounded-full transition-all duration-500"
-                                            style={{ width: `${Math.max(4, p.percentage)}%`, backgroundColor: pt.color }}
-                                          />
-                                        </div>
-                                      </div>
-                                    );
-                                  })}
-                                </div>
-                              )}
-
-                              {Array.isArray(msg.emotion?.key_cues) && msg.emotion.key_cues.length > 0 && (
-                                <div className="pt-2 border-t border-[#1E222B] flex flex-wrap items-center gap-1">
-                                  <span className="text-[9.5px] font-mono text-[#5C6370] mr-1">Lexical Cues:</span>
-                                  {msg.emotion.key_cues.map((cue, ci) => (
-                                    <span key={ci} className="px-1.5 py-0.5 rounded bg-[#171B22] border border-[#262B36] text-[9.5px] font-mono text-[#E5A93C]">
-                                      “{cue}”
-                                    </span>
-                                  ))}
-                                </div>
-                              )}
-
-                              {Array.isArray(msg.understood?.stated_facts) && msg.understood.stated_facts.length > 0 && (
-                                <div className="pt-2 border-t border-[#1E222B] space-y-1">
-                                  <span className="text-[9.5px] font-mono uppercase text-[#5C6370] block">Grounded Facts (No Sensor Fabrication)</span>
-                                  {msg.understood.stated_facts.map((fact, fi) => (
-                                    <div key={fi} className="text-[11px] text-[#9299A6] flex items-start gap-1.5">
-                                      <span className="text-[#2DD4BF]">•</span>
-                                      <span>{fact}</span>
-                                    </div>
-                                  ))}
-                                </div>
-                              )}
-                            </div>
-                          )}
-
-                          <div
-                            className={`rounded-xl px-4 py-3 text-[13.5px] leading-[1.64] whitespace-pre-wrap shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] ${
-                              isUser
-                                ? 'bg-[#1C212A] border border-[#323947] text-[#F2F3F5]'
-                                : 'bg-[#12151B] border border-[#222732] text-[#D8DCE3]'
-                            }`}
-                          >
-                            {isUser
-                              ? msg.content
-                              : renderRichText(msg.displayContent !== undefined && msg.displayContent !== '' ? msg.displayContent : msg.content)}
-                            {!isUser && msg.streaming && (
-                              <span className="inline-block w-1.5 h-3.5 bg-[#E5A93C] ml-1 align-middle animate-pulse" />
-                            )}
-
-                            {!isUser && msg.hasDecision && (
-                              <div className="mt-3 pt-3 border-t border-[#212630] flex items-center justify-between gap-3">
-                                <span className="text-[11px] font-mono text-[#9299A6] flex items-center gap-1.5">
-                                  <ShieldCheck className="w-3.5 h-3.5 text-[#2DD4BF]" />
-                                  Dossier synthesized
-                                </span>
-                                <button
-                                  onClick={() => setIsDecisionModalOpen(true)}
-                                  className="px-3 py-1 rounded-md bg-[#E5A93C] hover:bg-[#EEB74F] text-[#0B0C0E] text-[11px] font-semibold transition-colors flex items-center gap-1"
-                                >
-                                  <span>Inspect Dossier</span>
-                                  <ArrowRight className="w-3 h-3" />
-                                </button>
-                              </div>
-                            )}
-                          </div>
-
-                          {/* Action micro-bar (Copy / Retry / Feedback) like Claude & ChatGPT */}
-                          <div className="flex items-center gap-2 px-1 text-[10px] font-mono text-[#5C6370] opacity-65 group-hover:opacity-100 transition-opacity">
-                            {msg.time && <span>{msg.time}</span>}
-                            {!isUser && (
-                              <>
-                                <button
-                                  onClick={() => handleCopyMessage(msg.id, msg.content)}
-                                  className="inline-flex items-center gap-1 hover:text-[#ECEEF2] transition-colors"
-                                  title="Copy reply"
-                                >
-                                  {copiedId === msg.id ? <Check className="w-3 h-3 text-[#2DD4BF]" /> : <Copy className="w-3 h-3" />}
-                                </button>
-                                <button
-                                  onClick={() => handleRegenerate(msg.id)}
-                                  className="inline-flex items-center gap-1 hover:text-[#ECEEF2] transition-colors"
-                                  title="Regenerate response"
-                                >
-                                  <RotateCcw className="w-3 h-3" />
-                                </button>
-                                <button
-                                  onClick={() => handleFeedback(msg.id, 'up')}
-                                  className={`hover:text-[#2DD4BF] transition-colors ${feedbackMap[msg.id] === 'up' ? 'text-[#2DD4BF]' : ''}`}
-                                  title="Helpful"
-                                >
-                                  <ThumbsUp className="w-3 h-3" />
-                                </button>
-                                <button
-                                  onClick={() => handleFeedback(msg.id, 'down')}
-                                  className={`hover:text-[#F05D5E] transition-colors ${feedbackMap[msg.id] === 'down' ? 'text-[#F05D5E]' : ''}`}
-                                  title="Needs improvement"
-                                >
-                                  <ThumbsDown className="w-3 h-3" />
-                                </button>
-                              </>
-                            )}
-                          </div>
-                        </div>
-
-                        {isUser && (
-                          <div className="w-7 h-7 rounded-md bg-[#1D222B] border border-[#323947] flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <User className="w-3.5 h-3.5 text-[#E5A93C]" />
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-
-                  {/* Perplexity-Style Step-by-Step Live Pipeline Trace */}
-                  {loading && (
-                    <div className="flex items-start gap-3 animate-message">
-                      <div className="w-7 h-7 rounded-md bg-[#161A22] border border-[#2A303C] flex items-center justify-center flex-shrink-0">
-                        <Sparkles className="w-3.5 h-3.5 text-[#E5A93C] animate-pulse" />
-                      </div>
-                      <div className="rounded-xl bg-[#11141A] border border-[#232730] px-4 py-3 space-y-1.5 min-w-[260px]">
-                        {[
-                          'Classifying affect (15-class NLP)',
-                          'Routing intent & extracting facts',
-                          'Scoring cognitive risk (DSS)',
-                          'Synthesizing contextual reply'
-                        ].map((stepLabel, sIdx) => {
-                          const done = sIdx < loadingStage;
-                          const active = sIdx === loadingStage;
-                          return (
-                            <div key={stepLabel} className="flex items-center gap-2 text-[11px] font-mono">
-                              <span
-                                className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                                  done
-                                    ? 'bg-[#2DD4BF]'
-                                    : active
-                                    ? 'bg-[#E5A93C] animate-pulse'
-                                    : 'bg-[#2A303C]'
-                                }`}
-                              />
-                              <span className={done ? 'text-[#2DD4BF]' : active ? 'shimmer-text font-medium' : 'text-[#5C6370]'}>
-                                {stepLabel}
-                              </span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  {messages.length > 0 && !loading && messages[messages.length - 1]?.role === 'assistant' && (
-                    <div className="flex flex-wrap gap-1.5 pl-10 pt-1">
-                      {[
-                        'Break this into 3 clear steps',
-                        'Compare pros & cons for me',
-                        'What should I prioritize first?'
-                      ].map((chip) => (
-                        <button
-                          key={chip}
-                          onClick={() => handleSendMessage(chip)}
-                          className="px-2.5 py-1 rounded-full bg-[#12151B] hover:bg-[#191D25] border border-[#232730] hover:border-[#E5A93C]/40 text-[11px] text-[#9299A6] hover:text-[#ECEEF2] transition-colors"
-                        >
-                          {chip}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  <div ref={messagesEndRef} />
-                </div>
-              )}
-            </div>
-
-            {/* Tactile Bottom Command Composer */}
-            <div className="px-4 sm:px-6 pb-4 pt-2 flex-shrink-0 relative z-10 bg-gradient-to-t from-[#0B0C0E] via-[#0B0C0E]/95 to-transparent">
-              <div className="max-w-3xl mx-auto">
-                {isListening && (
-                  <div className="flex items-center justify-center gap-2 mb-2 py-1 px-3 rounded-md bg-[#F05D5E]/10 border border-[#F05D5E]/30 text-[#F05D5E] text-[11px] font-mono">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#F05D5E] animate-pulse" />
-                    Dictating…
-                  </div>
-                )}
-
-                {/* AI-Native Multi-Mode Composer (Auto-Expanding + Mode Switcher) */}
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    handleSendMessage();
-                  }}
-                  className={`morph-glass hairline-top rounded-2xl p-2 transition-all space-y-2 ${
-                    composerMode === 'analyze'
-                      ? '!border-[#E5A93C]/55 ring-2 ring-[#E5A93C]/15'
-                      : 'focus-within:!border-[#E5A93C]/55 focus-within:ring-2 focus-within:ring-[#E5A93C]/12'
-                  }`}
-                >
-                  <textarea
-                    ref={inputRef}
-                    rows={1}
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && !e.shiftKey) {
-                        e.preventDefault();
-                        handleSendMessage();
-                      }
-                    }}
-                    placeholder={
-                      composerMode === 'analyze'
-                        ? 'Describe any situation to force a full Decision Dossier analysis…'
-                        : 'Ask anything or describe a dilemma in English / Hinglish…'
-                    }
-                    className="w-full resize-none bg-transparent text-[13.5px] text-[#ECEEF2] placeholder-[#5C6370] focus:outline-none px-2 pt-1 max-h-[132px] leading-relaxed"
-                    disabled={loading}
-                  />
-
-                  <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#1D212A]">
-                    {/* Mode Pills (Perplexity / Claude Pattern) */}
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setComposerMode('auto');
-                          showToast('Auto mode: smart 4-tier routing');
-                        }}
-                        className={`px-2 py-1 rounded-md text-[10.5px] font-mono flex items-center gap-1 transition-colors border ${
-                          composerMode === 'auto'
-                            ? 'bg-[#1D222B] border-[#323947] text-[#ECEEF2]'
-                            : 'border-transparent text-[#5C6370] hover:text-[#9299A6]'
-                        }`}
-                      >
-                        <SlidersHorizontal className="w-3 h-3" />
-                        Auto
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setComposerMode('analyze');
-                          showToast('Force Analyze: always synthesize Decision Dossier');
-                        }}
-                        className={`px-2 py-1 rounded-md text-[10.5px] font-mono flex items-center gap-1 transition-colors border ${
-                          composerMode === 'analyze'
-                            ? 'bg-[#E5A93C]/12 border-[#E5A93C]/40 text-[#E5A93C]'
-                            : 'border-transparent text-[#5C6370] hover:text-[#9299A6]'
-                        }`}
-                      >
-                        <Zap className="w-3 h-3" />
-                        Force Dossier
-                      </button>
-                    </div>
-
-                    {/* Right Action Controls */}
-                    <div className="flex items-center gap-1.5">
-                      {input.trim() && (
-                        <span className="hidden sm:inline text-[9.5px] font-mono-num text-[#5C6370] px-1">
-                          {input.trim().split(/\s+/).length}w
-                        </span>
-                      )}
-                      <button
-                        type="button"
-                        onClick={toggleListening}
-                        className={`p-1.5 rounded-lg transition-colors ${
-                          isListening
-                            ? 'bg-[#F05D5E] text-white'
-                            : 'text-[#9299A6] hover:text-[#ECEEF2] hover:bg-[#1A1E26]'
-                        }`}
-                        title="Voice dictation"
-                      >
-                        {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={openVoiceLive}
-                        className="relative p-1.5 rounded-lg bg-[#1A1E26] hover:bg-[#232833] border border-[#2D3442] text-[#E5A93C] transition-colors"
-                        title="Live Voice-to-Voice (Ctrl+Shift+V)"
-                      >
-                        <AudioLines className="w-4 h-4" />
-                        <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-[#2DD4BF]" />
-                      </button>
-                      <button
-                        type="submit"
-                        disabled={!input.trim() || loading}
-                        className="specular-btn px-3.5 py-1.5 rounded-lg bg-gradient-to-b from-[#EEB84E] to-[#DDA02F] disabled:bg-none disabled:bg-[#1B1F27] disabled:text-[#5C6370] text-[#0B0C0E] text-xs font-semibold flex items-center gap-1.5 shadow-[0_4px_16px_rgba(229,169,60,0.25)] disabled:shadow-none"
-                      >
-                        <span>Send</span>
-                        <Send className="w-3 h-3" />
-                      </button>
-                    </div>
-                  </div>
-                </form>
-
-                <div className="flex items-center justify-center gap-4 text-[10px] font-mono text-[#5C6370] mt-2">
-                  <span><kbd className="kbd-key">↵</kbd> send</span>
-                  <span><kbd className="kbd-key">⌘K</kbd> commands</span>
-                  <span><kbd className="kbd-key">⌃⇧V</kbd> live voice</span>
-                  <span className="hidden sm:inline">academic prototype · non-clinical</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* ==================== RIGHT PRECISION DECISION INSPECTOR ==================== */}
-          {analysisResult && inspectorOpen && (
-            <aside className="hidden xl:flex flex-col w-[356px] flex-shrink-0 h-full morph-glass-chrome border-l border-white/[0.08] overflow-hidden">
-              <div className="h-[52px] px-3 border-b border-[#212630] flex items-center justify-between flex-shrink-0 gap-2">
-                {/* Claude Artifacts Style Preview / JSON Toggle */}
-                <div className="flex items-center rounded-md bg-[#14171D] border border-[#232730] p-0.5 text-[10px] font-mono">
-                  <button
-                    onClick={() => setInspectorTab('preview')}
-                    className={`px-2 py-1 rounded flex items-center gap-1 transition-colors ${
-                      inspectorTab === 'preview' ? 'bg-[#212630] text-[#ECEEF2]' : 'text-[#5C6370] hover:text-[#9299A6]'
-                    }`}
-                  >
-                    <Eye className="w-3 h-3" />
-                    Preview
-                  </button>
-                  <button
-                    onClick={() => setInspectorTab('json')}
-                    className={`px-2 py-1 rounded flex items-center gap-1 transition-colors ${
-                      inspectorTab === 'json' ? 'bg-[#212630] text-[#ECEEF2]' : 'text-[#5C6370] hover:text-[#9299A6]'
-                    }`}
-                  >
-                    <Code className="w-3 h-3" />
-                    JSON
-                  </button>
-                </div>
-
-                {/* Version Carousel */}
-                <div className="flex items-center gap-1">
-                  {dossierVersions.length > 1 && (
-                    <div className="flex items-center gap-0.5 mr-1 text-[10px] font-mono-num text-[#9299A6]">
-                      <button
-                        disabled={activeVersionIdx <= 0}
-                        onClick={() => {
-                          const nextIdx = Math.max(0, activeVersionIdx - 1);
-                          setActiveVersionIdx(nextIdx);
-                          setAnalysisResult(dossierVersions[nextIdx]);
-                        }}
-                        className="p-0.5 rounded hover:bg-[#1A1E26] disabled:opacity-30"
-                      >
-                        <ChevronLeft className="w-3 h-3" />
-                      </button>
-                      <span>v{activeVersionIdx + 1}/{dossierVersions.length}</span>
-                      <button
-                        disabled={activeVersionIdx >= dossierVersions.length - 1}
-                        onClick={() => {
-                          const nextIdx = Math.min(dossierVersions.length - 1, activeVersionIdx + 1);
-                          setActiveVersionIdx(nextIdx);
-                          setAnalysisResult(dossierVersions[nextIdx]);
-                        }}
-                        className="p-0.5 rounded hover:bg-[#1A1E26] disabled:opacity-30"
-                      >
-                        <ChevronRight className="w-3 h-3" />
-                      </button>
-                    </div>
-                  )}
-                  <button
-                    onClick={handleCopyBriefing}
-                    className="p-1.5 rounded-md text-[#9299A6] hover:text-[#ECEEF2] hover:bg-[#1A1E26] transition-colors"
-                    title="Copy executive briefing"
-                  >
-                    {briefingCopied ? <Check className="w-3.5 h-3.5 text-[#2DD4BF]" /> : <Copy className="w-3.5 h-3.5" />}
-                  </button>
-                  <button
-                    onClick={() => setIsDecisionModalOpen(true)}
-                    className="p-1.5 rounded-md text-[#9299A6] hover:text-[#ECEEF2] hover:bg-[#1A1E26] transition-colors"
-                    title="Expand full modal"
-                  >
-                    <Maximize2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {inspectorTab === 'json' ? (
-                <div className="flex-1 overflow-y-auto p-3">
-                  <pre className="text-[10.5px] font-mono leading-relaxed text-[#2DD4BF] bg-[#0B0D11] border border-[#212630] rounded-xl p-3 overflow-x-auto">
-                    {JSON.stringify(analysisResult, null, 2)}
-                  </pre>
-                </div>
-              ) : (
-              <div className="flex-1 overflow-y-auto p-4 space-y-4">
-                <div>
-                  <span className="text-[9.5px] font-mono uppercase tracking-[0.1em] text-[#5C6370]">
-                    Core Dilemma
-                  </span>
-                  <h3 className="text-[13.5px] font-semibold text-[#ECEEF2] mt-1 leading-snug">
-                    {understood.decision || 'Strategic Decision'}
-                  </h3>
-                  <div className="flex flex-wrap gap-1.5 mt-2">
-                    {understood.task_type && (
-                      <span className="px-1.5 py-0.5 rounded text-[9.5px] font-mono bg-[#171B22] border border-[#262B36] text-[#9299A6]">
-                        {understood.task_type}
-                      </span>
-                    )}
-                    {understood.decision_importance && (
-                      <span className="px-1.5 py-0.5 rounded text-[9.5px] font-mono bg-[#171B22] border border-[#262B36] text-[#E5A93C]">
-                        Stakes: {understood.decision_importance}
-                      </span>
-                    )}
-                    {understood.time_pressure_level && (
-                      <span className="px-1.5 py-0.5 rounded text-[9.5px] font-mono bg-[#171B22] border border-[#262B36] text-[#2DD4BF]">
-                        Urgency: {understood.time_pressure_level}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Precision Ticked Risk Dial */}
-                <div className="rounded-xl bg-[#14171D] border border-[#212630] p-3 flex items-center gap-3">
-                  <TickedRiskGauge score={riskScore} color={riskColor} />
-                  <div className="min-w-0">
-                    <span className="text-[9.5px] font-mono uppercase tracking-wider text-[#5C6370]">
-                      Cognitive Risk Index
-                    </span>
-                    <div className="text-sm font-semibold mt-0.5" style={{ color: riskColor }}>
-                      {ds.cognitive_risk_level || 'Medium'} Risk
-                    </div>
-                    <div className="flex items-center gap-1.5 text-[11px] text-[#9299A6] mt-1">
-                      <Clock className="w-3 h-3 text-[#E5A93C] flex-shrink-0" />
-                      <span className="leading-tight">{ds.decision_timing_action}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Strategy */}
-                <div className="rounded-xl bg-[#14171D] border border-[#E5A93C]/25 p-3.5 space-y-1.5">
-                  <span className="text-[9.5px] font-mono uppercase tracking-[0.1em] text-[#E5A93C] font-semibold">
-                    Recommended Action
-                  </span>
-                  <p className="text-xs text-[#ECEEF2] leading-relaxed">
-                    {ds.primary_recommendation}
-                  </p>
-                </div>
-
-                {/* Checklist */}
-                {checklist.length > 0 && (
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[9.5px] font-mono uppercase tracking-[0.1em] text-[#9299A6] flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#2DD4BF]" />
-                        Execution Protocol
-                      </span>
-                      <span className="text-[10px] font-mono-num text-[#ECEEF2]">
-                        {completedCount}/{checklist.length}
-                      </span>
-                    </div>
-                    <div className="h-1 rounded-full bg-[#1F242E] overflow-hidden">
-                      <div
-                        className="h-full bg-[#2DD4BF] transition-all duration-300"
-                        style={{ width: `${checklist.length ? (completedCount / checklist.length) * 100 : 0}%` }}
+          <div className="flex-1 flex min-h-0 overflow-hidden">
+            {/* Chat Column */}
+            <div className="flex-1 flex flex-col min-w-0 relative">
+              <div ref={chatScrollRef} className="flex-1 overflow-y-auto px-4 sm:px-6 scroll-smooth">
+                {messages.length === 0 ? (
+                  /* ---- CLEAN GOOGLE GEMINI WELCOME HERO ---- */
+                  <div className="max-w-[760px] mx-auto min-h-full flex flex-col items-center justify-center py-8 gap-7">
+                    {/* Interactive NEUROBOT MK-IV Companion */}
+                    <div className="scale-[0.82] -my-7">
+                      <RobotCharacter3D
+                        currentTheme={currentTheme}
+                        emotionName={currentEmotion}
+                        confidence={confidencePercent}
+                        isAnalyzing={loading}
+                        isListening={isListening}
+                        hasDecisionReady={!!analysisResult}
+                        onOpenDecisionModal={() => setIsDecisionModalOpen(true)}
                       />
                     </div>
-                    <div className="space-y-1.5">
-                      {checklist.map((step, idx) => {
-                        const done = !!checkedSteps[idx];
+
+                    {/* Iconic Gemini Gradient Greeting */}
+                    <div className="text-center space-y-2 max-w-xl">
+                      <h1 className="text-[36px] sm:text-[48px] font-medium tracking-[-0.03em] leading-[1.12] gemini-gradient-text">
+                        Hello there
+                      </h1>
+                      <p className="text-[18px] sm:text-[22px] font-normal tracking-[-0.015em] text-[#8E918F]">
+                        How can I help you think clearly today?
+                      </p>
+                    </div>
+
+                    {/* Signature 4 Rounded Material Suggestion Cards */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
+                      {PRESET_DILEMMAS.map((preset, idx) => {
+                        const Icon = preset.icon;
                         return (
                           <button
                             key={idx}
-                            onClick={() => setCheckedSteps((p) => ({ ...p, [idx]: !p[idx] }))}
-                            className={`w-full text-left p-2.5 rounded-lg border text-[11px] leading-snug flex items-start gap-2.5 transition-colors ${
-                              done
-                                ? 'bg-[#121619] border-[#2DD4BF]/25 text-[#5C6370] line-through'
-                                : 'bg-[#14171D] border-[#212630] hover:border-[#323947] text-[#D8DCE3]'
-                            }`}
+                            onClick={() => handleSendMessage(preset.text)}
+                            className="gem-card rounded-[20px] p-4 min-h-[152px] text-left flex flex-col justify-between group"
                           >
-                            <span
-                              className={`mt-0.5 w-3.5 h-3.5 rounded-[4px] flex items-center justify-center border flex-shrink-0 ${
-                                done ? 'bg-[#2DD4BF] border-[#2DD4BF] text-[#0B0C0E]' : 'border-[#384050]'
-                              }`}
-                            >
-                              {done && <Check className="w-2.5 h-2.5 stroke-[3]" />}
-                            </span>
-                            <span>{step}</span>
+                            <div className="space-y-1.5">
+                              <span className="text-[13.5px] font-medium text-[#E3E3E3] leading-snug block">
+                                {preset.title}
+                              </span>
+                              <span className="text-[12px] text-[#8E918F] line-clamp-3 leading-relaxed block">
+                                {preset.text}
+                              </span>
+                            </div>
+                            <div className="flex justify-end pt-3">
+                              <span className="w-9 h-9 rounded-full bg-[#131314] group-hover:bg-[#1E1F20] flex items-center justify-center text-[#A8C7FA] transition-colors">
+                                <Icon className="w-[17px] h-[17px]" />
+                              </span>
+                            </div>
                           </button>
                         );
                       })}
                     </div>
                   </div>
-                )}
+                ) : (
+                  /* ---- AIRY GEMINI CONVERSATION THREAD ---- */
+                  <div className="max-w-[760px] mx-auto py-8 space-y-8">
+                    {messages.map((msg) => {
+                      const isUser = msg.role === 'user';
+                      const msgTheme = msg.emotion?.detected_emotion
+                        ? getTheme(msg.emotion.detected_emotion)
+                        : currentTheme;
+                      const topProbs = msg.emotion?.sorted_probabilities?.slice(0, 3) || [];
+                      const sigOpen = !!expandedSignals[msg.id];
 
-                {/* Inline Factor Attribution */}
-                {reasons.length > 0 && (
-                  <div className="space-y-1.5 pt-2 border-t border-[#212630]">
-                    <span className="text-[9.5px] font-mono uppercase tracking-[0.1em] text-[#5C6370]">
-                      XAI Factor Attribution
-                    </span>
-                    <div className="space-y-1.5">
-                      {reasons.slice(0, 4).map((r, i) => (
-                        <div key={i} className="p-2 rounded-lg bg-[#12151B] border border-[#1E222B]">
-                          <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
-                            <span className="text-[#9299A6] truncate">{r?.factor}</span>
-                            <span className="text-[#ECEEF2] flex-shrink-0">{r?.value}</span>
+                      if (isUser) {
+                        return (
+                          <div key={msg.id} className="flex justify-end animate-message">
+                            <div className="max-w-[78%] rounded-[24px] rounded-tr-[6px] bg-[#282A2C] px-5 py-3 text-[15px] leading-[1.6] text-[#E3E3E3] whitespace-pre-wrap">
+                              {msg.content}
+                            </div>
+                          </div>
+                        );
+                      }
+
+                      return (
+                        <div key={msg.id} className="flex items-start gap-4 animate-message group">
+                          <div className="mt-1">
+                            <GeminiSpark
+                              className="w-6 h-6"
+                              spinning={!!msg.streaming}
+                              idSuffix={msg.id}
+                            />
+                          </div>
+
+                          <div className="flex-1 min-w-0 space-y-2.5">
+                            {/* Gemini "Show thinking" Pill */}
+                            <div className="flex flex-wrap items-center gap-2">
+                              <button
+                                onClick={() => setExpandedSignals((p) => ({ ...p, [msg.id]: !p[msg.id] }))}
+                                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E1F20] hover:bg-[#282A2C] text-[12px] text-[#C4C7C5] transition-colors"
+                              >
+                                {msg.emotion?.available && (
+                                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: msgTheme.color }} />
+                                )}
+                                <span>
+                                  {msg.emotion?.available
+                                    ? `${msgTheme.label} · ${msg.emotion.confidence_percentage}%`
+                                    : 'Show thinking'}
+                                </span>
+                                {sigOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                              </button>
+                              {msg.latencyMs ? (
+                                <span className="text-[11px] font-mono-num text-[#8E918F]">
+                                  {(msg.latencyMs / 1000).toFixed(1)}s
+                                </span>
+                              ) : null}
+                            </div>
+
+                            {/* Expanded Reasoning Trace */}
+                            {sigOpen && (
+                              <div className="rounded-[20px] bg-[#1E1F20] p-4 space-y-3 max-w-lg animate-message">
+                                <div className="flex items-center justify-between text-[11px] text-[#8E918F]">
+                                  <span className="font-medium text-[#C4C7C5]">Affect &amp; Intent Analysis</span>
+                                  <span className="font-mono">
+                                    {msg.source?.startsWith('hybrid_llm') ? (msg.model || 'gemini') : 'local ML'}
+                                  </span>
+                                </div>
+
+                                {topProbs.length > 0 && (
+                                  <div className="space-y-2">
+                                    {topProbs.map((p) => {
+                                      const pt = getTheme(p.emotion);
+                                      return (
+                                        <div key={p.emotion} className="space-y-1">
+                                          <div className="flex justify-between text-[11.5px]">
+                                            <span className="text-[#C4C7C5]">{pt.label}</span>
+                                            <span className="font-mono-num text-[#E3E3E3]">{p.percentage}%</span>
+                                          </div>
+                                          <div className="h-1.5 rounded-full bg-[#282A2C] overflow-hidden">
+                                            <div
+                                              className="h-full rounded-full transition-all duration-500"
+                                              style={{ width: `${Math.max(4, p.percentage)}%`, backgroundColor: pt.color }}
+                                            />
+                                          </div>
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                )}
+
+                                {Array.isArray(msg.emotion?.key_cues) && msg.emotion.key_cues.length > 0 && (
+                                  <div className="flex flex-wrap gap-1.5 pt-1">
+                                    {msg.emotion.key_cues.map((cue, ci) => (
+                                      <span key={ci} className="px-2.5 py-0.5 rounded-full bg-[#282A2C] text-[11px] text-[#A8C7FA]">
+                                        “{cue}”
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
+
+                                {Array.isArray(msg.understood?.stated_facts) && msg.understood.stated_facts.length > 0 && (
+                                  <div className="pt-2 border-t border-white/[0.08] space-y-1">
+                                    {msg.understood.stated_facts.map((fact, fi) => (
+                                      <div key={fi} className="text-[12px] text-[#C4C7C5] flex items-start gap-2">
+                                        <span className="text-[#A8C7FA]">•</span>
+                                        <span>{fact}</span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            )}
+
+                            {/* Borderless Editorial Assistant Reply */}
+                            <div className="text-[15.5px] leading-[1.72] text-[#E3E3E3] whitespace-pre-wrap">
+                              {renderRichText(
+                                msg.displayContent !== undefined && msg.displayContent !== ''
+                                  ? msg.displayContent
+                                  : msg.content
+                              )}
+                              {msg.streaming && (
+                                <span className="inline-block w-2 h-4 rounded-sm bg-[#A8C7FA] ml-1 align-middle animate-pulse" />
+                              )}
+                            </div>
+
+                            {/* Decision Dossier CTA Pill */}
+                            {msg.hasDecision && (
+                              <button
+                                onClick={() => setIsDecisionModalOpen(true)}
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#004A77]/80 hover:bg-[#004A77] text-[#C2E7FF] text-[13px] font-medium transition-colors"
+                              >
+                                <ShieldCheck className="w-4 h-4" />
+                                <span>Open Decision Dossier</span>
+                                <ArrowRight className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+
+                            {/* Clean Gemini Action Row */}
+                            <div className="flex items-center gap-1 pt-0.5 text-[#8E918F]">
+                              <button
+                                onClick={() => handleFeedback(msg.id, 'up')}
+                                className={`w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#282A2C] transition-colors ${
+                                  feedbackMap[msg.id] === 'up' ? 'text-[#A8C7FA]' : 'hover:text-[#E3E3E3]'
+                                }`}
+                                title="Good response"
+                              >
+                                <ThumbsUp className="w-4 h-4" />
+                              </button>
+                              <button
+                                onClick={() => handleFeedback(msg.id, 'down')}
+                                className={`w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#282A2C] transition-colors ${
+                                  feedbackMap[msg.id] === 'down' ? 'text-[#F28B82]' : 'hover:text-[#E3E3E3]'
+                                }`}
+                                title="Bad response"
+                              >
+                                <ThumbsDown className="w-4 h-4" />
+                              </button>
+                              <button
+                                onClick={() => handleRegenerate(msg.id)}
+                                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#282A2C] hover:text-[#E3E3E3] transition-colors"
+                                title="Redo"
+                              >
+                                <RotateCcw className="w-4 h-4" />
+                              </button>
+                              <button
+                                onClick={() => handleCopyMessage(msg.id, msg.content)}
+                                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#282A2C] hover:text-[#E3E3E3] transition-colors"
+                                title="Copy"
+                              >
+                                {copiedId === msg.id ? <Check className="w-4 h-4 text-[#6DD58C]" /> : <Copy className="w-4 h-4" />}
+                              </button>
+                            </div>
                           </div>
                         </div>
-                      ))}
-                    </div>
+                      );
+                    })}
+
+                    {/* Signature Gemini Shimmer Loading Bars */}
+                    {loading && (
+                      <div className="flex items-start gap-4 animate-message">
+                        <div className="mt-1">
+                          <GeminiSpark className="w-6 h-6" spinning idSuffix="loading" />
+                        </div>
+                        <div className="flex-1 space-y-3 pt-1 max-w-xl">
+                          <div className="h-3.5 w-[92%] rounded-full gem-thinking-bar" />
+                          <div className="h-3.5 w-[74%] rounded-full gem-thinking-bar" style={{ animationDelay: '0.15s' }} />
+                          <div className="h-3.5 w-[48%] rounded-full gem-thinking-bar" style={{ animationDelay: '0.3s' }} />
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Clean Follow-Up Pills */}
+                    {messages.length > 0 && !loading && messages[messages.length - 1]?.role === 'assistant' && (
+                      <div className="flex flex-wrap gap-2 pl-10">
+                        {[
+                          'Break this into 3 clear steps',
+                          'Compare pros & cons',
+                          'What should I do first?'
+                        ].map((chip) => (
+                          <button
+                            key={chip}
+                            onClick={() => handleSendMessage(chip)}
+                            className="px-3.5 py-1.5 rounded-full bg-[#1E1F20] hover:bg-[#282A2C] border border-white/[0.06] text-[12.5px] text-[#C4C7C5] hover:text-[#E3E3E3] transition-colors"
+                          >
+                            {chip}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    <div ref={messagesEndRef} />
                   </div>
                 )}
-
-                <button
-                  onClick={() => setIsDecisionModalOpen(true)}
-                  className="w-full py-2 rounded-lg bg-[#1A1E26] hover:bg-[#232833] border border-[#2D3442] text-[#ECEEF2] text-xs font-medium transition-colors flex items-center justify-center gap-1.5"
-                >
-                  <Maximize2 className="w-3.5 h-3.5 text-[#E5A93C]" />
-                  <span>Open Full Report Modal</span>
-                </button>
               </div>
-              )}
-            </aside>
-          )}
-        </div>
+
+              {/* ==================== ICONIC FLOATING GEMINI PILL COMPOSER ==================== */}
+              <div className="px-4 sm:px-6 pb-4 pt-2 flex-shrink-0">
+                <div className="max-w-[760px] mx-auto">
+                  {isListening && (
+                    <div className="flex items-center justify-center gap-2 mb-2 py-1 px-3 rounded-full bg-[#F28B82]/15 text-[#F28B82] text-[12px] w-fit mx-auto">
+                      <span className="w-2 h-2 rounded-full bg-[#F28B82] animate-pulse" />
+                      Listening…
+                    </div>
+                  )}
+
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      handleSendMessage();
+                    }}
+                    className="gem-composer rounded-[28px] px-4 pt-3 pb-2.5 space-y-2"
+                  >
+                    <textarea
+                      ref={inputRef}
+                      rows={1}
+                      value={input}
+                      onChange={(e) => setInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                          e.preventDefault();
+                          handleSendMessage();
+                        }
+                      }}
+                      placeholder={
+                        composerMode === 'analyze'
+                          ? 'Describe any dilemma for a full Decision Dossier…'
+                          : 'Ask NeuroDecide'
+                      }
+                      className="w-full resize-none bg-transparent text-[15px] text-[#E3E3E3] placeholder-[#8E918F] focus:outline-none px-1 max-h-[140px] leading-relaxed"
+                      disabled={loading}
+                    />
+
+                    <div className="flex items-center justify-between gap-2">
+                      {/* Left Tool Chips (like Gemini's Deep Research / Canvas) */}
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setComposerMode('auto');
+                            showToast('Auto routing active');
+                          }}
+                          className={`h-8 px-3 rounded-full text-[12px] font-medium flex items-center gap-1.5 transition-colors ${
+                            composerMode === 'auto'
+                              ? 'bg-[#282A2C] text-[#E3E3E3]'
+                              : 'text-[#8E918F] hover:bg-[#282A2C] hover:text-[#E3E3E3]'
+                          }`}
+                        >
+                          <SlidersHorizontal className="w-3.5 h-3.5" />
+                          <span>Auto</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setComposerMode('analyze');
+                            showToast('Dossier mode: structured trade-off analysis');
+                          }}
+                          className={`h-8 px-3 rounded-full text-[12px] font-medium flex items-center gap-1.5 transition-colors ${
+                            composerMode === 'analyze'
+                              ? 'bg-[#004A77] text-[#C2E7FF]'
+                              : 'text-[#8E918F] hover:bg-[#282A2C] hover:text-[#E3E3E3]'
+                          }`}
+                        >
+                          <Zap className="w-3.5 h-3.5" />
+                          <span>Dossier</span>
+                        </button>
+                      </div>
+
+                      {/* Right Mic / Live Voice / Send */}
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={toggleListening}
+                          className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors ${
+                            isListening
+                              ? 'bg-[#F28B82] text-[#131314]'
+                              : 'text-[#C4C7C5] hover:bg-[#282A2C] hover:text-[#E3E3E3]'
+                          }`}
+                          title="Dictate"
+                        >
+                          {isListening ? <MicOff className="w-[18px] h-[18px]" /> : <Mic className="w-[18px] h-[18px]" />}
+                        </button>
+
+                        {input.trim() ? (
+                          <button
+                            type="submit"
+                            disabled={loading}
+                            className="w-9 h-9 rounded-full bg-[#A8C7FA] hover:bg-[#C2E7FF] disabled:opacity-50 text-[#062E6F] flex items-center justify-center transition-colors"
+                            title="Send"
+                          >
+                            <Send className="w-4 h-4" />
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={openVoiceLive}
+                            className="w-9 h-9 rounded-full bg-[#D3E3FD] hover:bg-[#C2E7FF] text-[#041E49] flex items-center justify-center transition-colors shadow-sm"
+                            title="Start Gemini Live Voice"
+                          >
+                            <AudioLines className="w-[18px] h-[18px]" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </form>
+
+                  <p className="text-center text-[11px] text-[#8E918F] mt-2.5">
+                    NeuroDecide can make mistakes, so double-check important decisions. Non-clinical academic prototype.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* ==================== RIGHT GEMINI CANVAS / DOSSIER PANEL ==================== */}
+            {analysisResult && inspectorOpen && (
+              <aside className="hidden xl:flex flex-col w-[380px] flex-shrink-0 h-full bg-[#1E1F20] border-l border-white/[0.06] overflow-hidden">
+                <div className="h-[60px] px-4 flex items-center justify-between flex-shrink-0 gap-2 border-b border-white/[0.06]">
+                  <div className="flex items-center rounded-full bg-[#131314] p-0.5 text-[11.5px] font-medium">
+                    <button
+                      onClick={() => setInspectorTab('preview')}
+                      className={`px-3 py-1 rounded-full flex items-center gap-1.5 transition-colors ${
+                        inspectorTab === 'preview' ? 'bg-[#282A2C] text-[#E3E3E3]' : 'text-[#8E918F] hover:text-[#E3E3E3]'
+                      }`}
+                    >
+                      <Eye className="w-3.5 h-3.5" />
+                      Canvas
+                    </button>
+                    <button
+                      onClick={() => setInspectorTab('json')}
+                      className={`px-3 py-1 rounded-full flex items-center gap-1.5 transition-colors ${
+                        inspectorTab === 'json' ? 'bg-[#282A2C] text-[#E3E3E3]' : 'text-[#8E918F] hover:text-[#E3E3E3]'
+                      }`}
+                    >
+                      <Code className="w-3.5 h-3.5" />
+                      JSON
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-1">
+                    {dossierVersions.length > 1 && (
+                      <div className="flex items-center gap-0.5 mr-1 text-[11px] font-mono-num text-[#C4C7C5]">
+                        <button
+                          disabled={activeVersionIdx <= 0}
+                          onClick={() => {
+                            const nextIdx = Math.max(0, activeVersionIdx - 1);
+                            setActiveVersionIdx(nextIdx);
+                            setAnalysisResult(dossierVersions[nextIdx]);
+                          }}
+                          className="w-6 h-6 rounded-full hover:bg-[#282A2C] flex items-center justify-center disabled:opacity-30"
+                        >
+                          <ChevronLeft className="w-3.5 h-3.5" />
+                        </button>
+                        <span>v{activeVersionIdx + 1}</span>
+                        <button
+                          disabled={activeVersionIdx >= dossierVersions.length - 1}
+                          onClick={() => {
+                            const nextIdx = Math.min(dossierVersions.length - 1, activeVersionIdx + 1);
+                            setActiveVersionIdx(nextIdx);
+                            setAnalysisResult(dossierVersions[nextIdx]);
+                          }}
+                          className="w-6 h-6 rounded-full hover:bg-[#282A2C] flex items-center justify-center disabled:opacity-30"
+                        >
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    )}
+                    <button
+                      onClick={handleCopyBriefing}
+                      className="w-8 h-8 rounded-full text-[#C4C7C5] hover:text-[#E3E3E3] hover:bg-[#282A2C] flex items-center justify-center transition-colors"
+                      title="Copy briefing"
+                    >
+                      {briefingCopied ? <Check className="w-4 h-4 text-[#6DD58C]" /> : <Copy className="w-4 h-4" />}
+                    </button>
+                    <button
+                      onClick={() => setIsDecisionModalOpen(true)}
+                      className="w-8 h-8 rounded-full text-[#C4C7C5] hover:text-[#E3E3E3] hover:bg-[#282A2C] flex items-center justify-center transition-colors"
+                      title="Expand full view"
+                    >
+                      <Maximize2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                {inspectorTab === 'json' ? (
+                  <div className="flex-1 overflow-y-auto p-4">
+                    <pre className="text-[11px] font-mono leading-relaxed text-[#A8C7FA] bg-[#131314] rounded-[20px] p-4 overflow-x-auto">
+                      {JSON.stringify(analysisResult, null, 2)}
+                    </pre>
+                  </div>
+                ) : (
+                  <div className="flex-1 overflow-y-auto p-5 space-y-5">
+                    <div>
+                      <span className="text-[11px] font-medium text-[#8E918F]">Decision</span>
+                      <h3 className="text-[15px] font-medium text-[#E3E3E3] mt-1 leading-snug">
+                        {understood.decision || 'Strategic Decision'}
+                      </h3>
+                      <div className="flex flex-wrap gap-1.5 mt-2.5">
+                        {understood.task_type && (
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] bg-[#282A2C] text-[#C4C7C5]">
+                            {understood.task_type}
+                          </span>
+                        )}
+                        {understood.decision_importance && (
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] bg-[#282A2C] text-[#FDD663]">
+                            {understood.decision_importance} stakes
+                          </span>
+                        )}
+                        {understood.time_pressure_level && (
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] bg-[#282A2C] text-[#A8C7FA]">
+                            {understood.time_pressure_level} urgency
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Risk Card */}
+                    <div className="rounded-[20px] bg-[#282A2C] p-4 flex items-center gap-3.5">
+                      <TickedRiskGauge score={riskScore} color={riskColor} />
+                      <div className="min-w-0">
+                        <span className="text-[11px] text-[#8E918F]">Cognitive Risk</span>
+                        <div className="text-[15px] font-medium mt-0.5" style={{ color: riskColor }}>
+                          {ds.cognitive_risk_level || 'Medium'} Risk
+                        </div>
+                        <div className="flex items-center gap-1.5 text-[12px] text-[#C4C7C5] mt-1">
+                          <Clock className="w-3.5 h-3.5 text-[#A8C7FA] flex-shrink-0" />
+                          <span className="leading-tight">{ds.decision_timing_action}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Recommended Strategy */}
+                    <div className="rounded-[20px] bg-[#131314] p-4 space-y-1.5">
+                      <span className="text-[11px] font-medium text-[#A8C7FA]">Recommended Action</span>
+                      <p className="text-[13px] text-[#E3E3E3] leading-relaxed">
+                        {ds.primary_recommendation}
+                      </p>
+                    </div>
+
+                    {/* Interactive Checklist */}
+                    {checklist.length > 0 && (
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between text-[12px]">
+                          <span className="font-medium text-[#C4C7C5] flex items-center gap-1.5">
+                            <CheckCircle2 className="w-4 h-4 text-[#6DD58C]" />
+                            Action plan
+                          </span>
+                          <span className="font-mono-num text-[#8E918F]">
+                            {completedCount}/{checklist.length}
+                          </span>
+                        </div>
+                        <div className="space-y-2">
+                          {checklist.map((step, idx) => {
+                            const done = !!checkedSteps[idx];
+                            return (
+                              <button
+                                key={idx}
+                                onClick={() => setCheckedSteps((p) => ({ ...p, [idx]: !p[idx] }))}
+                                className={`w-full text-left p-3 rounded-[16px] text-[12.5px] leading-snug flex items-start gap-2.5 transition-colors ${
+                                  done
+                                    ? 'bg-[#131314]/60 text-[#8E918F] line-through'
+                                    : 'bg-[#282A2C] hover:bg-[#333537] text-[#E3E3E3]'
+                                }`}
+                              >
+                                <span
+                                  className={`mt-0.5 w-4 h-4 rounded-full flex items-center justify-center border flex-shrink-0 ${
+                                    done ? 'bg-[#6DD58C] border-[#6DD58C] text-[#131314]' : 'border-[#8E918F]'
+                                  }`}
+                                >
+                                  {done && <Check className="w-2.5 h-2.5 stroke-[3]" />}
+                                </span>
+                                <span>{step}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Factor Attribution */}
+                    {reasons.length > 0 && (
+                      <div className="space-y-2 pt-2 border-t border-white/[0.06]">
+                        <span className="text-[11px] font-medium text-[#8E918F]">Key factors</span>
+                        <div className="space-y-1.5">
+                          {reasons.slice(0, 4).map((r, i) => (
+                            <div key={i} className="flex items-center justify-between gap-2 text-[12px] px-3 py-2 rounded-[14px] bg-[#282A2C]/70">
+                              <span className="text-[#C4C7C5] truncate">{r?.factor}</span>
+                              <span className="font-mono text-[#E3E3E3] flex-shrink-0">{r?.value}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </aside>
+            )}
+          </div>
         )}
       </div>
-      </div>
 
-      {/* Precision VS-Code / Linear Style Frosted Bottom Status Bar */}
-      <footer className="h-[26px] px-3 sm:px-4 morph-glass-chrome border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-[#788192] flex-shrink-0 z-30">
-        <div className="flex items-center gap-3 overflow-hidden">
-          <span className="inline-flex items-center gap-1.5 text-[#9299A6]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF]" />
-            {API_BASE_URL ? 'Render API' : 'Local :8000'}
-          </span>
-          <span className="hidden sm:inline-flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
-            WS /ws/voice
-          </span>
-          <span className={`inline-flex items-center gap-1.5 ${statusMeta.text}`}>
-            <span className={`w-1.5 h-1.5 rounded-full ${statusMeta.dot}`} />
-            {engineStatus.llm_enabled && engineStatus.model
-              ? String(engineStatus.model).replace('models/', '')
-              : statusMeta.label}
-          </span>
-        </div>
-        <div className="flex items-center gap-3 flex-shrink-0">
-          <button onClick={() => setActiveView('models')} className="hidden md:inline hover:text-[#ECEEF2] transition-colors">
-            RF-Tuned 98.67%
-          </button>
-          <span className="hidden lg:inline">15 Affect Classes</span>
-          {lastLatencyMs !== null && (
-            <span className="font-mono-num text-[#2DD4BF]">{lastLatencyMs}ms</span>
-          )}
-          <button onClick={() => setIsPaletteOpen(true)} className="text-[#9299A6] hover:text-[#E5A93C] transition-colors">
-            ⌘K
-          </button>
-        </div>
-      </footer>
-
-      {/* Non-blocking micro-toast notification */}
+      {/* Subtle Gemini Snackbar Toast */}
       {toastMsg && (
-        <div className="fixed bottom-10 right-5 z-[150] px-3.5 py-2 rounded-lg bg-[#171B22] border border-[#2E3543] shadow-2xl text-xs font-mono text-[#ECEEF2] flex items-center gap-2 animate-message">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF]" />
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[150] px-4 py-2 rounded-full bg-[#333537] text-[#E3E3E3] text-[12.5px] shadow-xl animate-message">
           {toastMsg}
         </div>
       )}

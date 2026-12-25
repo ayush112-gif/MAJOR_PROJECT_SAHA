@@ -151,25 +151,25 @@ export default function CommandPalette({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl rounded-xl bg-[#11141A] border border-[#2A303C] shadow-[0_32px_90px_rgba(0,0,0,0.85)] overflow-hidden animate-spatial-pop"
+        className="w-full max-w-xl rounded-[28px] bg-[#1E1F20] border border-white/[0.08] shadow-[0_32px_90px_rgba(0,0,0,0.75)] overflow-hidden animate-spatial-pop"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input */}
-        <div className="flex items-center gap-3 px-4 h-12 border-b border-[#212630]">
-          <Search className="w-4 h-4 text-[#9299A6] flex-shrink-0" />
+        <div className="flex items-center gap-3 px-5 h-14 border-b border-white/[0.06]">
+          <Search className="w-4 h-4 text-[#C4C7C5] flex-shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Type a command, scenario, or session…"
-            className="flex-1 bg-transparent text-sm text-[#ECEEF2] placeholder-[#5C6370] focus:outline-none"
+            placeholder="Search commands, scenarios, or chats…"
+            className="flex-1 bg-transparent text-[14.5px] text-[#E3E3E3] placeholder-[#8E918F] focus:outline-none"
           />
           <button
             onClick={onClose}
-            className="p-1 rounded-md text-[#5C6370] hover:text-[#ECEEF2] hover:bg-[#1A1E26]"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#8E918F] hover:text-[#E3E3E3] hover:bg-[#282A2C]"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
@@ -199,17 +199,17 @@ export default function CommandPalette({
                           item.run();
                           onClose();
                         }}
-                        className={`w-full px-2.5 py-2 rounded-lg flex items-center gap-3 text-left transition-colors ${
+                        className={`w-full px-3 py-2.5 rounded-[16px] flex items-center gap-3 text-left transition-colors ${
                           active
-                            ? 'bg-[#1D222B] text-[#ECEEF2] border border-[#323947]'
-                            : 'text-[#9299A6] border border-transparent hover:bg-[#161A22]'
+                            ? 'bg-[#282A2C] text-[#E3E3E3]'
+                            : 'text-[#C4C7C5] hover:bg-[#282A2C]/60'
                         }`}
                       >
                         <div
-                          className={`w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0 border ${
+                          className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
                             active
-                              ? 'bg-[#E5A93C]/12 border-[#E5A93C]/35 text-[#E5A93C]'
-                              : 'bg-[#161A22] border-[#252B36] text-[#9299A6]'
+                              ? 'bg-[#004A77] text-[#C2E7FF]'
+                              : 'bg-[#131314] text-[#C4C7C5]'
                           }`}
                         >
                           <Icon className="w-3.5 h-3.5" />
@@ -233,13 +233,13 @@ export default function CommandPalette({
         </div>
 
         {/* Footer Hints */}
-        <div className="px-4 py-2 border-t border-[#212630] bg-[#0D0F14] flex items-center justify-between text-[10px] font-mono text-[#5C6370]">
+        <div className="px-5 py-2.5 border-t border-white/[0.06] bg-[#18191A] flex items-center justify-between text-[11px] text-[#8E918F]">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1"><kbd className="kbd-key">↑</kbd><kbd className="kbd-key">↓</kbd> navigate</span>
             <span className="flex items-center gap-1"><kbd className="kbd-key">↵</kbd> select</span>
             <span className="flex items-center gap-1"><kbd className="kbd-key">esc</kbd> close</span>
           </div>
-          <span className="text-[#E5A93C]/80">NEURODECIDE CLI</span>
+          <span className="text-[#A8C7FA]">NeuroDecide</span>
         </div>
       </div>
     </div>

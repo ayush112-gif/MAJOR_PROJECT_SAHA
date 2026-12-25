@@ -39,11 +39,11 @@ export default function ModelLabPanel() {
   if (loading) {
     return (
       <div className="p-8 max-w-6xl mx-auto space-y-4">
-        <div className="h-8 w-64 rounded bg-[#14171D] animate-pulse" />
+        <div className="h-8 w-64 rounded bg-[#1E1F20] animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-          {[1, 2, 3, 4].map((i) => <div key={i} className="h-24 rounded-xl bg-[#14171D] border border-[#212630] animate-pulse" />)}
+          {[1, 2, 3, 4].map((i) => <div key={i} className="h-24 rounded-xl bg-[#1E1F20] border border-[#2C2E30] animate-pulse" />)}
         </div>
-        <div className="h-72 rounded-xl bg-[#14171D] border border-[#212630] animate-pulse" />
+        <div className="h-72 rounded-xl bg-[#1E1F20] border border-[#2C2E30] animate-pulse" />
       </div>
     );
   }
@@ -62,24 +62,24 @@ export default function ModelLabPanel() {
       </div>
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Header */}
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#212630] pb-4">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#2C2E30] pb-4">
           <div>
-            <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#E5A93C] flex items-center gap-1.5">
+            <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#A8C7FA] flex items-center gap-1.5">
               <Layers className="w-3 h-3" />
               Model Evaluation Lab · Live Artifact Readout
             </div>
-            <h2 className="text-xl sm:text-2xl font-semibold text-[#ECEEF2] tracking-tight mt-1">
+            <h2 className="text-xl sm:text-2xl font-semibold text-[#E3E3E3] tracking-tight mt-1">
               Multimodal Emotion Benchmarks & Explainability
             </h2>
-            <p className="text-xs text-[#9299A6] mt-1">
+            <p className="text-xs text-[#C4C7C5] mt-1">
               5-Fold Stratified Cross-Validation across {results.length} trained configurations on held-out test split (n=300).
             </p>
           </div>
           {champion && (
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#14171D] border border-[#E5A93C]/35 text-xs font-mono">
-              <Award className="w-3.5 h-3.5 text-[#E5A93C]" />
-              <span className="text-[#9299A6]">Champion:</span>
-              <span className="text-[#ECEEF2] font-semibold">{champion.model_name}</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#1E1F20] border border-[#A8C7FA]/35 text-xs font-mono">
+              <Award className="w-3.5 h-3.5 text-[#A8C7FA]" />
+              <span className="text-[#C4C7C5]">Champion:</span>
+              <span className="text-[#E3E3E3] font-semibold">{champion.model_name}</span>
             </div>
           )}
         </div>
@@ -88,8 +88,8 @@ export default function ModelLabPanel() {
         {champion && (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {[
-              { label: 'Test Accuracy', value: `${(champion.accuracy * 100).toFixed(2)}%`, sub: '296 / 300 correct', accent: '#2DD4BF' },
-              { label: 'Macro F1-Score', value: champion.f1_macro.toFixed(4), sub: `Weighted ${champion.f1_weighted.toFixed(4)}`, accent: '#E5A93C' },
+              { label: 'Test Accuracy', value: `${(champion.accuracy * 100).toFixed(2)}%`, sub: '296 / 300 correct', accent: '#9B72CB' },
+              { label: 'Macro F1-Score', value: champion.f1_macro.toFixed(4), sub: `Weighted ${champion.f1_weighted.toFixed(4)}`, accent: '#A8C7FA' },
               { label: '5-Fold CV Mean', value: champion.cv_f1_macro_mean ? champion.cv_f1_macro_mean.toFixed(4) : 'N/A', sub: 'Stratified CV (f1_macro)', accent: '#10B981' },
               { label: 'ROC-AUC (OvR)', value: champion.roc_auc_macro ? champion.roc_auc_macro.toFixed(4) : 'N/A', sub: `${results.length} models compared`, accent: '#6E9ECF' }
             ].map((kpi, i) => (
@@ -101,11 +101,11 @@ export default function ModelLabPanel() {
                 style={{ transitionDelay: `${i * 75}ms` }}
               >
                 <div className="flex items-center justify-between relative z-10">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#788192]">{kpi.label}</span>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#8E918F]">{kpi.label}</span>
                   <span className="w-2 h-2 rounded-full shadow-lg" style={{ backgroundColor: kpi.accent, boxShadow: `0 0 12px ${kpi.accent}` }} />
                 </div>
-                <div className="text-2xl font-semibold font-mono-num text-[#F3F4F6] relative z-10">{kpi.value}</div>
-                <div className="text-[11px] font-mono text-[#6B7384] relative z-10">{kpi.sub}</div>
+                <div className="text-2xl font-semibold font-mono-num text-[#E3E3E3] relative z-10">{kpi.value}</div>
+                <div className="text-[11px] font-mono text-[#8E918F] relative z-10">{kpi.sub}</div>
               </div>
             ))}
           </div>
@@ -113,17 +113,17 @@ export default function ModelLabPanel() {
 
         {/* Leaderboard Table */}
         <div className="morph-panel scroll-reveal rounded-2xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#212630] flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2] flex items-center gap-2">
-              <Cpu className="w-3.5 h-3.5 text-[#E5A93C]" />
+          <div className="px-4 py-3 border-b border-[#2C2E30] flex items-center justify-between">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#E3E3E3] flex items-center gap-2">
+              <Cpu className="w-3.5 h-3.5 text-[#A8C7FA]" />
               Comparative Leaderboard (click any row to inspect matrix)
             </span>
-            <span className="text-[10px] font-mono text-[#5C6370]">data/processed/model_comparison.json</span>
+            <span className="text-[10px] font-mono text-[#8E918F]">data/processed/model_comparison.json</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#212630] text-[10px] font-mono uppercase tracking-wider text-[#5C6370] bg-[#0F1115]">
+                <tr className="border-b border-[#2C2E30] text-[10px] font-mono uppercase tracking-wider text-[#8E918F] bg-[#18191A]">
                   <th className="py-2.5 px-4">Rank</th>
                   <th className="py-2.5 px-4">Model Architecture</th>
                   <th className="py-2.5 px-4 text-right">Accuracy</th>
@@ -134,7 +134,7 @@ export default function ModelLabPanel() {
                   <th className="py-2.5 px-4 text-right">CV Mean</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1C2029] text-xs font-mono-num">
+              <tbody className="divide-y divide-[#282A2C] text-xs font-mono-num">
                 {results.map((m, idx) => {
                   const isSel = selectedModel?.model_name === m.model_name;
                   return (
@@ -142,20 +142,20 @@ export default function ModelLabPanel() {
                       key={m.model_name}
                       onClick={() => setSelectedModel(m)}
                       className={`glass-row cursor-pointer ${
-                        isSel ? 'bg-[#E5A93C]/10 text-[#ECEEF2] shadow-[inset_2px_0_0_0_#E5A93C]' : 'text-[#9299A6]'
+                        isSel ? 'bg-[#A8C7FA]/10 text-[#E3E3E3] shadow-[inset_2px_0_0_0_#A8C7FA]' : 'text-[#C4C7C5]'
                       }`}
                     >
-                      <td className="py-2.5 px-4 text-[#5C6370]">#{idx + 1}</td>
-                      <td className="py-2.5 px-4 font-sans font-medium text-[#ECEEF2] flex items-center gap-2">
+                      <td className="py-2.5 px-4 text-[#8E918F]">#{idx + 1}</td>
+                      <td className="py-2.5 px-4 font-sans font-medium text-[#E3E3E3] flex items-center gap-2">
                         {m.model_name}
                         {idx === 0 && (
-                          <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-[#E5A93C]/15 border border-[#E5A93C]/35 text-[#E5A93C]">
+                          <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-[#A8C7FA]/15 border border-[#A8C7FA]/35 text-[#A8C7FA]">
                             Champion
                           </span>
                         )}
                       </td>
-                      <td className="py-2.5 px-4 text-right text-[#ECEEF2]">{(m.accuracy * 100).toFixed(2)}%</td>
-                      <td className="py-2.5 px-4 text-right text-[#2DD4BF] font-semibold">{m.f1_macro.toFixed(4)}</td>
+                      <td className="py-2.5 px-4 text-right text-[#E3E3E3]">{(m.accuracy * 100).toFixed(2)}%</td>
+                      <td className="py-2.5 px-4 text-right text-[#9B72CB] font-semibold">{m.f1_macro.toFixed(4)}</td>
                       <td className="py-2.5 px-4 text-right">{m.precision_macro.toFixed(4)}</td>
                       <td className="py-2.5 px-4 text-right">{m.recall_macro.toFixed(4)}</td>
                       <td className="py-2.5 px-4 text-right">{m.roc_auc_macro ? m.roc_auc_macro.toFixed(4) : '—'}</td>
@@ -174,21 +174,21 @@ export default function ModelLabPanel() {
           <div className="morph-panel scroll-reveal rounded-2xl p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h3 className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2]">
+                <h3 className="text-xs font-mono uppercase tracking-wider text-[#E3E3E3]">
                   Confusion Matrix · {selectedModel?.model_name}
                 </h3>
-                <p className="text-[11px] text-[#5C6370]">Rows = True · Columns = Predicted</p>
+                <p className="text-[11px] text-[#8E918F]">Rows = True · Columns = Predicted</p>
               </div>
-              <div className="flex rounded-md border border-[#262B36] bg-[#0F1115] p-0.5 text-[10px] font-mono">
+              <div className="flex rounded-md border border-[#333537] bg-[#18191A] p-0.5 text-[10px] font-mono">
                 <button
                   onClick={() => setNormView(false)}
-                  className={`px-2 py-0.5 rounded ${!normView ? 'bg-[#1D222B] text-[#ECEEF2]' : 'text-[#5C6370]'}`}
+                  className={`px-2 py-0.5 rounded ${!normView ? 'bg-[#282A2C] text-[#E3E3E3]' : 'text-[#8E918F]'}`}
                 >
                   Counts
                 </button>
                 <button
                   onClick={() => setNormView(true)}
-                  className={`px-2 py-0.5 rounded ${normView ? 'bg-[#1D222B] text-[#ECEEF2]' : 'text-[#5C6370]'}`}
+                  className={`px-2 py-0.5 rounded ${normView ? 'bg-[#282A2C] text-[#E3E3E3]' : 'text-[#8E918F]'}`}
                 >
                   Norm %
                 </button>
@@ -202,14 +202,14 @@ export default function ModelLabPanel() {
                     <tr>
                       <th />
                       {labels.map((l) => (
-                        <th key={l} className="text-[#5C6370] font-normal pb-1 text-center">{shortLabel(l)}</th>
+                        <th key={l} className="text-[#8E918F] font-normal pb-1 text-center">{shortLabel(l)}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
                     {matrix.map((row, rIdx) => (
                       <tr key={labels[rIdx]}>
-                        <td className="text-[#9299A6] pr-2 text-right whitespace-nowrap">{shortLabel(labels[rIdx])}</td>
+                        <td className="text-[#C4C7C5] pr-2 text-right whitespace-nowrap">{shortLabel(labels[rIdx])}</td>
                         {row.map((val, cIdx) => {
                           const isDiag = rIdx === cIdx;
                           const intensity = normView ? val : Math.min(1, val / 76);
@@ -222,7 +222,7 @@ export default function ModelLabPanel() {
                             <td
                               key={cIdx}
                               className="matrix-cell h-9 rounded-md text-center font-semibold border border-white/[0.06] cursor-default"
-                              style={{ backgroundColor: bg, color: val > 0 ? '#ECEEF2' : '#404652' }}
+                              style={{ backgroundColor: bg, color: val > 0 ? '#E3E3E3' : '#404652' }}
                             >
                               {normView ? `${Math.round(val * 100)}%` : val}
                             </td>
@@ -236,11 +236,11 @@ export default function ModelLabPanel() {
             )}
 
             {selectedModel?.best_params && (
-              <div className="pt-2 border-t border-[#212630] flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
-                <CheckCircle2 className="w-3 h-3 text-[#2DD4BF]" />
-                <span className="text-[#5C6370]">Best Params:</span>
+              <div className="pt-2 border-t border-[#2C2E30] flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+                <CheckCircle2 className="w-3 h-3 text-[#9B72CB]" />
+                <span className="text-[#8E918F]">Best Params:</span>
                 {Object.entries(selectedModel.best_params).map(([k, v]) => (
-                  <span key={k} className="px-1.5 py-0.5 rounded bg-[#171B22] border border-[#262B36] text-[#ECEEF2]">
+                  <span key={k} className="px-1.5 py-0.5 rounded bg-[#282A2C] border border-[#333537] text-[#E3E3E3]">
                     {k}={String(v)}
                   </span>
                 ))}
@@ -251,11 +251,11 @@ export default function ModelLabPanel() {
           {/* Global Feature Importance */}
           <div className="morph-panel scroll-reveal rounded-2xl p-4 space-y-3" style={{ transitionDelay: '100ms' }}>
             <div>
-              <h3 className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2] flex items-center gap-2">
-                <BarChart3 className="w-3.5 h-3.5 text-[#2DD4BF]" />
+              <h3 className="text-xs font-mono uppercase tracking-wider text-[#E3E3E3] flex items-center gap-2">
+                <BarChart3 className="w-3.5 h-3.5 text-[#9B72CB]" />
                 Global Feature Importance (Top 12)
               </h3>
-              <p className="text-[11px] text-[#5C6370]">Normalized Gini split importance from Random Forest (Tuned)</p>
+              <p className="text-[11px] text-[#8E918F]">Normalized Gini split importance from Random Forest (Tuned)</p>
             </div>
             <div className="space-y-2">
               {importance.slice(0, 12).map((item, idx) => {
@@ -264,23 +264,23 @@ export default function ModelLabPanel() {
                 return (
                   <div key={item.feature} className="space-y-1">
                     <div className="flex items-center justify-between text-[11px] font-mono">
-                      <span className="text-[#D8DCE3] truncate">
-                        <span className="text-[#5C6370] mr-2">{String(idx + 1).padStart(2, '0')}</span>
+                      <span className="text-[#C4C7C5] truncate">
+                        <span className="text-[#8E918F] mr-2">{String(idx + 1).padStart(2, '0')}</span>
                         {item.feature}
                       </span>
-                      <span className="font-mono-num text-[#E5A93C] flex-shrink-0 ml-2">
+                      <span className="font-mono-num text-[#A8C7FA] flex-shrink-0 ml-2">
                         {item.importance_percentage.toFixed(2)}%
                       </span>
                     </div>
-                    <div className="h-1.5 rounded-full bg-[#1C2029] overflow-hidden">
+                    <div className="h-1.5 rounded-full bg-[#282A2C] overflow-hidden">
                       <div
                         className="bar-grow h-full rounded-full"
                         style={{
                           width: `${widthPct}%`,
                           background: idx < 3
-                            ? 'linear-gradient(90deg, #DDA02F, #F4C462)'
-                            : 'linear-gradient(90deg, #0D9488, #2DD4BF)',
-                          boxShadow: idx < 3 ? '0 0 10px rgba(229,169,60,0.4)' : '0 0 8px rgba(45,212,191,0.3)'
+                            ? 'linear-gradient(90deg, #4285F4, #C2E7FF)'
+                            : 'linear-gradient(90deg, #7E57C2, #9B72CB)',
+                          boxShadow: idx < 3 ? '0 0 10px rgba(168,199,250,0.4)' : '0 0 8px rgba(155,114,203,0.3)'
                         }}
                       />
                     </div>

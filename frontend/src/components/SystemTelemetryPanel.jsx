@@ -32,18 +32,18 @@ export default function SystemTelemetryPanel() {
   if (loading) {
     return (
       <div className="p-8 max-w-6xl mx-auto space-y-4">
-        <div className="h-8 w-64 rounded bg-[#14171D] animate-pulse" />
-        <div className="h-64 rounded-xl bg-[#14171D] border border-[#212630] animate-pulse" />
+        <div className="h-8 w-64 rounded bg-[#1E1F20] animate-pulse" />
+        <div className="h-64 rounded-xl bg-[#1E1F20] border border-[#2C2E30] animate-pulse" />
       </div>
     );
   }
 
   const pipelineStages = [
-    { label: 'Client Mic', sub: '16kHz PCM WAV + VAD', icon: Radio, color: '#2DD4BF' },
-    { label: 'WebSocket', sub: 'WS /ws/voice', icon: Activity, color: '#E5A93C' },
+    { label: 'Client Mic', sub: '16kHz PCM WAV + VAD', icon: Radio, color: '#9B72CB' },
+    { label: 'WebSocket', sub: 'WS /ws/voice', icon: Activity, color: '#A8C7FA' },
     { label: 'Backend STT', sub: 'speech_recognition', icon: Volume2, color: '#6E9ECF' },
-    { label: 'Affect ML', sub: '15-Class TF-IDF+LogReg', icon: Brain, color: '#E5A93C' },
-    { label: 'DSS + LLM', sub: llm?.llm_enabled ? (llm.model || `Hybrid ${llm.provider}`).replace('models/', '') : 'Local Engine', icon: Cpu, color: '#2DD4BF' },
+    { label: 'Affect ML', sub: '15-Class TF-IDF+LogReg', icon: Brain, color: '#A8C7FA' },
+    { label: 'DSS + LLM', sub: llm?.llm_enabled ? (llm.model || `Hybrid ${llm.provider}`).replace('models/', '') : 'Local Engine', icon: Cpu, color: '#9B72CB' },
     { label: 'Neural TTS', sub: voice?.default_voice || 'edge-tts', icon: Volume2, color: '#10B981' }
   ];
 
@@ -56,15 +56,15 @@ export default function SystemTelemetryPanel() {
         <div className="scroll-progress-line h-full" style={{ width: `${scrollPct}%` }} />
       </div>
       <div className="max-w-6xl mx-auto space-y-6">
-        <div className="border-b border-[#212630] pb-4">
-          <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#2DD4BF] flex items-center gap-1.5">
+        <div className="border-b border-[#2C2E30] pb-4">
+          <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#9B72CB] flex items-center gap-1.5">
             <Activity className="w-3 h-3" />
             Live Runtime Telemetry · SQLite & Voice Pipeline
           </div>
-          <h2 className="text-xl sm:text-2xl font-semibold text-[#ECEEF2] tracking-tight mt-1">
+          <h2 className="text-xl sm:text-2xl font-semibold text-[#E3E3E3] tracking-tight mt-1">
             System Architecture & Audit Metrics
           </h2>
-          <p className="text-xs text-[#9299A6] mt-1">
+          <p className="text-xs text-[#C4C7C5] mt-1">
             Real-time readout of voice pipeline stages, LLM status, and persisted decision audit database.
           </p>
         </div>
@@ -84,9 +84,9 @@ export default function SystemTelemetryPanel() {
               className="morph-card scroll-reveal rounded-2xl p-4 space-y-1"
               style={{ transitionDelay: `${i * 75}ms` }}
             >
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#788192] relative z-10">{k.label}</span>
-              <div className="text-2xl font-semibold font-mono-num text-[#F3F4F6] relative z-10">{k.value}</div>
-              <div className="text-[11px] font-mono text-[#6B7384] relative z-10">{k.sub}</div>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#8E918F] relative z-10">{k.label}</span>
+              <div className="text-2xl font-semibold font-mono-num text-[#E3E3E3] relative z-10">{k.value}</div>
+              <div className="text-[11px] font-mono text-[#8E918F] relative z-10">{k.sub}</div>
             </div>
           ))}
         </div>
@@ -94,10 +94,10 @@ export default function SystemTelemetryPanel() {
         {/* Live Voice Frame Pipeline Architecture */}
         <div className="morph-panel scroll-reveal rounded-2xl p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2]">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#E3E3E3]">
               Pipecat-Inspired Bidirectional Voice Frame Pipeline
             </span>
-            <span className="px-2 py-0.5 rounded bg-[#2DD4BF]/10 border border-[#2DD4BF]/30 text-[10px] font-mono text-[#2DD4BF]">
+            <span className="px-2 py-0.5 rounded bg-[#9B72CB]/10 border border-[#9B72CB]/30 text-[10px] font-mono text-[#9B72CB]">
               ACTIVE · /ws/voice
             </span>
           </div>
@@ -113,14 +113,14 @@ export default function SystemTelemetryPanel() {
                   >
                     <div className="flex items-center gap-2 relative z-10">
                       <Icon className="w-3.5 h-3.5" style={{ color: s.color }} />
-                      <span className="text-xs font-semibold text-[#F3F4F6]">{s.label}</span>
+                      <span className="text-xs font-semibold text-[#E3E3E3]">{s.label}</span>
                     </div>
-                    <div className="text-[10px] font-mono text-[#788192] truncate relative z-10">{s.sub}</div>
+                    <div className="text-[10px] font-mono text-[#8E918F] truncate relative z-10">{s.sub}</div>
                   </div>
                   {idx < pipelineStages.length - 1 && (
                     <div className="hidden lg:flex items-center flex-shrink-0 gap-0.5">
                       <span className="w-4 h-[2px] rounded-full pipeline-flow-dot" />
-                      <ArrowRight className="w-3 h-3 text-[#2DD4BF]/80" />
+                      <ArrowRight className="w-3 h-3 text-[#9B72CB]/80" />
                     </div>
                   )}
                 </React.Fragment>
@@ -132,18 +132,18 @@ export default function SystemTelemetryPanel() {
         {/* Bottom Distributions */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="morph-panel scroll-reveal rounded-2xl p-4 space-y-3">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2] flex items-center gap-2">
-              <Database className="w-3.5 h-3.5 text-[#E5A93C]" />
+            <span className="text-xs font-mono uppercase tracking-wider text-[#E3E3E3] flex items-center gap-2">
+              <Database className="w-3.5 h-3.5 text-[#A8C7FA]" />
               Logged Risk Level Distribution
             </span>
             <div className="space-y-2">
               {Object.keys(riskDist).length === 0 ? (
-                <p className="text-xs text-[#5C6370]">No decision logs recorded yet.</p>
+                <p className="text-xs text-[#8E918F]">No decision logs recorded yet.</p>
               ) : (
                 Object.entries(riskDist).map(([level, cnt]) => (
-                  <div key={level} className="flex items-center justify-between text-xs font-mono-num p-2 rounded-lg bg-[#0F1115] border border-[#1E222B]">
-                    <span className="text-[#D8DCE3]">{level}</span>
-                    <span className="text-[#E5A93C] font-semibold">{cnt}</span>
+                  <div key={level} className="flex items-center justify-between text-xs font-mono-num p-2 rounded-lg bg-[#18191A] border border-[#282A2C]">
+                    <span className="text-[#C4C7C5]">{level}</span>
+                    <span className="text-[#A8C7FA] font-semibold">{cnt}</span>
                   </div>
                 ))
               )}
@@ -151,25 +151,25 @@ export default function SystemTelemetryPanel() {
           </div>
 
           <div className="morph-panel scroll-reveal rounded-2xl p-4 space-y-3">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#ECEEF2]">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#E3E3E3]">
               Active Neural Voices & Engine Config
             </span>
             <div className="space-y-1.5 text-xs font-mono">
-              <div className="flex justify-between p-2 rounded-lg bg-[#0F1115] border border-[#1E222B]">
-                <span className="text-[#5C6370]">LLM Provider</span>
-                <span className="text-[#ECEEF2]">{llm?.provider || 'local_fallback'}</span>
+              <div className="flex justify-between p-2 rounded-lg bg-[#18191A] border border-[#282A2C]">
+                <span className="text-[#8E918F]">LLM Provider</span>
+                <span className="text-[#E3E3E3]">{llm?.provider || 'local_fallback'}</span>
               </div>
-              <div className="flex justify-between p-2 rounded-lg bg-[#0F1115] border border-[#1E222B]">
-                <span className="text-[#5C6370]">LLM Mode</span>
-                <span className={llm?.llm_enabled ? 'text-[#2DD4BF]' : 'text-[#E5A93C]'}>{llm?.mode || 'local_only'}</span>
+              <div className="flex justify-between p-2 rounded-lg bg-[#18191A] border border-[#282A2C]">
+                <span className="text-[#8E918F]">LLM Mode</span>
+                <span className={llm?.llm_enabled ? 'text-[#9B72CB]' : 'text-[#A8C7FA]'}>{llm?.mode || 'local_only'}</span>
               </div>
-              <div className="flex justify-between p-2 rounded-lg bg-[#0F1115] border border-[#1E222B]">
-                <span className="text-[#5C6370]">TTS Engine</span>
-                <span className="text-[#ECEEF2]">{voice?.tts_engine || 'browser'}</span>
+              <div className="flex justify-between p-2 rounded-lg bg-[#18191A] border border-[#282A2C]">
+                <span className="text-[#8E918F]">TTS Engine</span>
+                <span className="text-[#E3E3E3]">{voice?.tts_engine || 'browser'}</span>
               </div>
-              <div className="flex justify-between p-2 rounded-lg bg-[#0F1115] border border-[#1E222B]">
-                <span className="text-[#5C6370]">Logged Multimodal Classes</span>
-                <span className="text-[#ECEEF2]">{Object.keys(emoDist).length}</span>
+              <div className="flex justify-between p-2 rounded-lg bg-[#18191A] border border-[#282A2C]">
+                <span className="text-[#8E918F]">Logged Multimodal Classes</span>
+                <span className="text-[#E3E3E3]">{Object.keys(emoDist).length}</span>
               </div>
             </div>
           </div>

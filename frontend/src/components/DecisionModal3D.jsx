@@ -102,7 +102,7 @@ ${Array.isArray(ds.why_this_recommendation)
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-black/75 backdrop-blur-md animate-message">
       
       {/* Classic Architectural Decision Dossier Modal */}
-      <div className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#0F1115] border border-[#262B36] shadow-[0_32px_90px_rgba(0,0,0,0.88)] text-[#ECEEF2] p-5 sm:p-7 animate-spatial-pop flex flex-col gap-5">
+      <div className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#18191A] border border-[#333537] shadow-[0_32px_90px_rgba(0,0,0,0.88)] text-[#E3E3E3] p-5 sm:p-7 animate-spatial-pop flex flex-col gap-5">
         
         {/* Subtle top accent gradient */}
         <div
@@ -351,7 +351,7 @@ ${Array.isArray(ds.why_this_recommendation)
 
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-lg bg-[#E5A93C] hover:bg-[#EEB74F] text-[#0B0C0E] font-semibold text-xs tracking-wide transition-colors"
+            className="px-5 py-2 rounded-lg bg-[#A8C7FA] hover:bg-[#EEB74F] text-[#131314] font-semibold text-xs tracking-wide transition-colors"
           >
             Close & Continue
           </button>
