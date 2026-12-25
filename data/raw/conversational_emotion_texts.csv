@@ -1,0 +1,383 @@
+text,emotion,domain
+"I am feeling clear-headed and ready to analyze our options carefully.",Calm_Focused,general
+"Everything is in order, I have enough time to review the details methodically.",Calm_Focused,academic
+"I feel steady and focused on solving this problem step by step.",Calm_Focused,workplace
+"Taking my time to evaluate the pros and cons objectively.",Calm_Focused,strategic
+"I've finished the preparation and feel well-balanced and calm.",Calm_Focused,academic
+"Let's look at the data calmly and make a structured choice.",Calm_Focused,general
+"I have adequate time, no rush, just working through the plan.",Calm_Focused,workplace
+"I am relaxed and concentrating well on this assignment.",Calm_Focused,academic
+"Mind is clear, pacing myself, ready to execute without distraction.",Calm_Focused,strategic
+"Everything is going according to schedule, feeling grounded and ready.",Calm_Focused,workplace
+"I've completed most of my work and I'm feeling focused.",Calm_Focused,workplace
+"No panic here, I have plenty of time and my thoughts are well organized.",Calm_Focused,academic
+"Feeling composed and ready to make a rational decision.",Calm_Focused,strategic
+"I am in a good mental flow, working steadily through each task.",Calm_Focused,workplace
+"I feel peaceful, collected, and ready to evaluate our choices systematically.",Calm_Focused,general
+"We have all necessary data and no immediate rush, feeling tranquil and centered.",Calm_Focused,strategic
+"Taking deep breaths and approaching this problem with a calm perspective.",Calm_Focused,general
+"Well-rested, focused mind, and ready to tackle the agenda today.",Calm_Focused,workplace
+"I have reviewed the criteria carefully and feel confident in our steady pace.",Calm_Focused,strategic
+"Everything is under control, feeling grounded and emotionally stable.",Calm_Focused,general
+"Working with quiet clarity and zero distractions right now.",Calm_Focused,workplace
+"I have finished studying early and feel peaceful and prepared.",Calm_Focused,academic
+"Taking an objective stance and feeling completely level-headed.",Calm_Focused,strategic
+"Calm and collected, ready to proceed with standard procedures.",Calm_Focused,workplace
+"I have time on my side, feeling very relaxed and clear in my mind.",Calm_Focused,general
+"Focused on the goal with calm deliberate execution.",Calm_Focused,workplace
+"Clear thoughts, steady heartbeat, no anxiety at all today.",Calm_Focused,general
+"I feel balanced and ready to listen carefully to all arguments.",Calm_Focused,strategic
+"Approaching this project methodically and feeling very relaxed.",Calm_Focused,academic
+"No stress, plenty of buffer time, feeling focused and prepared.",Calm_Focused,academic
+"Sab kuch control me hai, bilkul calm aur focused hu.",Calm_Focused,general
+"Maine sara kaam time se complete kar liya hai, mind ekdum clear hai.",Calm_Focused,workplace
+"Bilkul relax feel kar raha hu aur focus ke sath kaam kar raha hu.",Calm_Focused,general
+"I am calm and ready to decide.",Calm_Focused,strategic
+"All clear, steady mind, no rush.",Calm_Focused,general
+"Shaant hu aur concentration acha hai.",Calm_Focused,general
+"Dimag bilkul clear hai koi tension nahi.",Calm_Focused,general
+"I feel tranquil, poised, and composed.",Calm_Focused,general
+"Calm and relaxed.",Calm_Focused,general
+"Focused state of mind.",Calm_Focused,general
+"Calm",Calm_Focused,general
+"Focused",Calm_Focused,general
+"Relaxed",Calm_Focused,general
+"Peaceful",Calm_Focused,general
+"Shaant",Calm_Focused,general
+"Chill",Calm_Focused,general
+"Sab chill hai",Calm_Focused,general
+"Main focused hu",Calm_Focused,general
+"No rush at all",Calm_Focused,general
+"Concentrated",Calm_Focused,general
+"Composed and ready",Calm_Focused,general
+"I have an important exam tomorrow and I'm really stressed because I haven't prepared.",High_Stress,academic
+"The deadline is in two hours and everything is falling apart!",High_Stress,workplace
+"I am totally overwhelmed with work and my heart is racing.",High_Stress,general
+"There is so much pressure on this decision, if I mess up it's over.",High_Stress,strategic
+"I can't breathe, too many tasks piling up and zero time left.",High_Stress,workplace
+"Extreme panic, I have 40% syllabus left and only a few hours.",High_Stress,academic
+"Under severe pressure, boss wants this immediately and I'm stuck.",High_Stress,workplace
+"I'm freaking out, high stakes and immediate deadline.",High_Stress,strategic
+"The system is down in production and clients are furious, massive stress.",High_Stress,workplace
+"I feel suffocated by how much work is due today, total emergency.",High_Stress,workplace
+"I have an exam tomorrow and I haven't completed my syllabus. I'm extremely worried.",High_Stress,academic
+"Panic mode! Only 30 minutes left before submission and I have errors everywhere.",High_Stress,academic
+"Heart is pounding, too much riding on this single choice.",High_Stress,strategic
+"Overloaded with urgent requests and I don't have enough time to finish.",High_Stress,workplace
+"I'm under intense time pressure and terrified of making a catastrophic mistake.",High_Stress,strategic
+"Too many emergencies happening simultaneously, feeling severe stress.",High_Stress,workplace
+"I can't cope with this workload, deadline is right around the corner.",High_Stress,academic
+"Extremely stressed about whether I will pass this evaluation tomorrow.",High_Stress,academic
+"Emergency in the team, high stakes crisis and no time to think.",High_Stress,workplace
+"I'm super stressed out, deadline is tonight and nothing is ready.",High_Stress,workplace
+"Bahut zyada stress ho raha hai, exam kal hai aur syllabus bacha hai.",High_Stress,academic
+"Mujhe bahut tension ho rahi hai deadline ki.",High_Stress,workplace
+"Total panic situation, kuch samajh nahi aa raha itna pressure hai.",High_Stress,general
+"Bahut tension me hu, failing ka darr lag raha hai.",High_Stress,academic
+"Emergency hai boss ne turant mangwaya hai bahut stress me hu.",High_Stress,workplace
+"Exam crunch, feeling severe pressure and stress.",High_Stress,academic
+"I am panicking right now, urgent help needed.",High_Stress,general
+"Bohot zyada tension hai dimag fat raha hai.",High_Stress,general
+"I am stressed out.",High_Stress,general
+"Panic attack jaisa lag raha hai itni tension me hu.",High_Stress,general
+"Severe stress and pressure.",High_Stress,general
+"Tension ho rahi hai bohot.",High_Stress,general
+"Stressed",High_Stress,general
+"Stress",High_Stress,general
+"Panicking",High_Stress,general
+"Panic",High_Stress,general
+"Tension",High_Stress,general
+"Bohot tension",High_Stress,general
+"High pressure",High_Stress,general
+"Freaking out",High_Stress,general
+"Emergency",High_Stress,general
+"Crisis situation",High_Stress,general
+"I've been debugging for 10 hours straight and my brain is completely fried.",Fatigued_Burnout,workplace
+"Completely exhausted, zero energy left, but I have a deadline tonight.",Fatigued_Burnout,academic
+"Burnout is hitting hard, I can barely keep my eyes open.",Fatigued_Burnout,workplace
+"I've been working non-stop since morning and I feel totally drained.",Fatigued_Burnout,workplace
+"Mental exhaustion is overwhelming, I can't process any more information.",Fatigued_Burnout,academic
+"Running on empty, worked 12 hours without a break.",Fatigued_Burnout,workplace
+"My brain is in complete fog from overwork, I need to sleep but have tasks.",Fatigued_Burnout,general
+"I have zero cognitive bandwidth left, purely fatigued.",Fatigued_Burnout,strategic
+"Exhausted from back-to-back meetings and continuous coding.",Fatigued_Burnout,workplace
+"I'm so sleepy and worn out that I'm making silly mistakes.",Fatigued_Burnout,academic
+"Working through the night has left me feeling like a zombie.",Fatigued_Burnout,academic
+"I've hit a wall of exhaustion, energy is at absolute zero.",Fatigued_Burnout,general
+"My brain feels depleted, I have worked 8 hours straight with no rest.",Fatigued_Burnout,workplace
+"Severe mental fatigue, incapable of complex problem solving right now.",Fatigued_Burnout,workplace
+"I am burned out and just want to collapse in bed.",Fatigued_Burnout,general
+"Bahut thak gaya hu, 8 ghante se lagatar kaam kar raha hu.",Fatigued_Burnout,workplace
+"Dimag bilkul kaam nahi kar raha, bohot zyada exhaustion feel ho rahi hai.",Fatigued_Burnout,workplace
+"Burnout ho gaya hai, bilkul energy nahi bachi ab.",Fatigued_Burnout,general
+"Subah se coding kar raha hu, pura dimag fried ho chuka hai.",Fatigued_Burnout,workplace
+"Bohot neend aa rahi hai aur thakan ho gayi hai.",Fatigued_Burnout,academic
+"I am feeling very tired and exhausted.",Fatigued_Burnout,general
+"I feel drained and burnt out.",Fatigued_Burnout,workplace
+"Bohot zyada thaka hua hu aakhein band ho rahi hain.",Fatigued_Burnout,general
+"Neend aa rahi hai thakan se pagal ho gaya hu.",Fatigued_Burnout,general
+"Totally tired and drained.",Fatigued_Burnout,general
+"Zero stamina, sleepy and burned out.",Fatigued_Burnout,general
+"Exhausted",Fatigued_Burnout,general
+"Tired",Fatigued_Burnout,general
+"Burnout",Fatigued_Burnout,general
+"Thak gaya",Fatigued_Burnout,general
+"Bohot thak gaya",Fatigued_Burnout,general
+"Neend aa rahi hai",Fatigued_Burnout,general
+"Brain fried",Fatigued_Burnout,general
+"Drained",Fatigued_Burnout,general
+"Worn out",Fatigued_Burnout,general
+"Fatigued",Fatigued_Burnout,general
+"I am furious that my teammate completely ignored my contributions!",Frustrated_Angry,workplace
+"This is so unfair and ridiculous, I want to confront them right now.",Frustrated_Angry,workplace
+"I'm extremely frustrated that all my hard work was discarded without explanation.",Frustrated_Angry,workplace
+"I am boiling with anger, everything is broken and nobody cares.",Frustrated_Angry,workplace
+"Irritated beyond belief, wasted four hours because of incompetence.",Frustrated_Angry,workplace
+"I'm pissed off that the requirements changed at the very last second.",Frustrated_Angry,workplace
+"Full of rage, this grading criteria is completely biased and unfair.",Frustrated_Angry,academic
+"I hate when people don't do their part and leave me with the mess, so mad.",Frustrated_Angry,workplace
+"I'm so frustrated I could scream, nothing is compiling and error messages make no sense.",Frustrated_Angry,workplace
+"Deeply resentful about how this decision was handled behind my back.",Frustrated_Angry,strategic
+"Furious at the client for rejecting the agreement after months of negotiation.",Frustrated_Angry,strategic
+"I am extremely annoyed by this constant micromanagement.",Frustrated_Angry,workplace
+"I want to send an angry email right now to let them know how unfair this is.",Frustrated_Angry,workplace
+"Feeling explosive anger, I'm done dealing with this disrespect.",Frustrated_Angry,general
+"Infuriating situation, completely fed up with this project.",Frustrated_Angry,workplace
+"Mujhe bahut gussa aa raha hai is behavior par.",Frustrated_Angry,workplace
+"Bahut irritating aur unfair situation hai, mera kaam ignore kar diya.",Frustrated_Angry,workplace
+"Gusse me hu, dil kar raha hai abhi sab band karke confrontation karu.",Frustrated_Angry,workplace
+"Ekdum frustrated hu, 4 ghante se code execute nahi ho raha.",Frustrated_Angry,workplace
+"Bohot gussa aa raha hai teammate par, kuch kaam nahi kiya usne.",Frustrated_Angry,workplace
+"I am angry and irritated right now.",Frustrated_Angry,general
+"Dimag kharab ho gaya hai itna gussa aa raha hai.",Frustrated_Angry,general
+"Very angry with this situation.",Frustrated_Angry,general
+"Furious and frustrated.",Frustrated_Angry,general
+"Bekar system hai bohot gussa aa raha hai.",Frustrated_Angry,general
+"Angry",Frustrated_Angry,general
+"Gussa",Frustrated_Angry,general
+"Bohot gussa",Frustrated_Angry,general
+"Frustrated",Frustrated_Angry,general
+"Furious",Frustrated_Angry,general
+"Mad",Frustrated_Angry,general
+"Irritated",Frustrated_Angry,general
+"Annoyed",Frustrated_Angry,general
+"Unfair",Frustrated_Angry,general
+"So mad right now",Frustrated_Angry,general
+"I'm terrified of making the wrong choice between these two job offers.",Anxious_Uncertain,strategic
+"Paralyzed by indecision, I keep second-guessing every possible option.",Anxious_Uncertain,strategic
+"I feel so anxious and uncertain about my future direction.",Anxious_Uncertain,general
+"What if I choose the risky startup and it fails? The doubt is eating me up.",Anxious_Uncertain,strategic
+"I'm nervous, apprehensive, and constantly changing my mind.",Anxious_Uncertain,general
+"Analysis paralysis is kicking in, I have two competing offers and don't know which to pick.",Anxious_Uncertain,strategic
+"I'm scared of regretting this decision for the rest of my career.",Anxious_Uncertain,strategic
+"Uncertainty is giving me severe anxiety, no clear path forward.",Anxious_Uncertain,general
+"I feel hesitant, full of self-doubt, and afraid to commit to either option.",Anxious_Uncertain,strategic
+"Doubtful about my abilities, worried that I'll let everyone down.",Anxious_Uncertain,academic
+"Can't stop overthinking every worst-case scenario.",Anxious_Uncertain,general
+"Nervous about tomorrow's presentation, feeling very uneasy.",Anxious_Uncertain,academic
+"I don't know what to do, torn between two paths and full of fear.",Anxious_Uncertain,strategic
+"Apprehensive about signing this contract, what if there are hidden clauses?",Anxious_Uncertain,strategic
+"Deep uncertainty and anxiety regarding whether to pivot or stay.",Anxious_Uncertain,strategic
+"Mujhe bohot darr lag raha hai aur confusion ho rahi hai.",Anxious_Uncertain,strategic
+"Samajh nahi aa raha do job offer me se konsa choose karu, anxious feel ho raha hai.",Anxious_Uncertain,strategic
+"Bohot zyada overthinking aur doubt ho raha hai future ko lekar.",Anxious_Uncertain,general
+"Mujhe anxiety ho rahi hai ki galat decision na le lu.",Anxious_Uncertain,strategic
+"I am confused and anxious, don't know what to do.",Anxious_Uncertain,general
+"Darr lag raha hai kya karu confuse hu.",Anxious_Uncertain,general
+"Anxious and worried about the outcome.",Anxious_Uncertain,general
+"Second guessing myself, full of doubt.",Anxious_Uncertain,general
+"Anxious",Anxious_Uncertain,general
+"Anxiety",Anxious_Uncertain,general
+"Confused",Anxious_Uncertain,general
+"Doubtful",Anxious_Uncertain,general
+"Nervous",Anxious_Uncertain,general
+"Worried",Anxious_Uncertain,general
+"Darr lag raha hai",Anxious_Uncertain,general
+"Samajh nahi aa raha",Anxious_Uncertain,general
+"Overthinking",Anxious_Uncertain,general
+"Uncertain",Anxious_Uncertain,general
+"I'm so thrilled and excited! We finally shipped the major project ahead of time!",Enthusiastic_Joyful,workplace
+"Ecstatic! I passed the final examination with top honors!",Enthusiastic_Joyful,academic
+"Feeling super energized, optimistic, and proud of what the team accomplished.",Enthusiastic_Joyful,workplace
+"This is an incredible milestone, feeling overjoyed and celebratory!",Enthusiastic_Joyful,general
+"High momentum and enthusiasm! We just closed our biggest partnership deal!",Enthusiastic_Joyful,strategic
+"Delighted with the results, smiling all day, ready to take on the next big goal!",Enthusiastic_Joyful,general
+"I feel fantastic and full of passion for this new venture.",Enthusiastic_Joyful,strategic
+"Everything clicked perfectly! Best presentation of my life, so happy!",Enthusiastic_Joyful,academic
+"We won the competition! Thrilled and proud beyond words!",Enthusiastic_Joyful,academic
+"Bursting with joy and creative energy, want to execute immediately!",Enthusiastic_Joyful,strategic
+"Great news today, feeling cheerful, motivated, and confident.",Enthusiastic_Joyful,general
+"Super excited about this new opportunity, let's make it happen!",Enthusiastic_Joyful,strategic
+"Proud of our achievement, celebrating with the whole team today!",Enthusiastic_Joyful,workplace
+"High spirits, happy mood, and complete confidence in our trajectory.",Enthusiastic_Joyful,workplace
+"Ecstatic about the progress we've made this week!",Enthusiastic_Joyful,general
+"Bohot khush hu aaj, humne project successfully submit kar diya!",Enthusiastic_Joyful,academic
+"Mera selection ho gaya! Pura happy aur excited feel kar raha hu.",Enthusiastic_Joyful,strategic
+"Aaj bohot energetic aur motivated hu, sab badhiya hua.",Enthusiastic_Joyful,general
+"Party time! Sab exams ache se ho gaye, bohot khush hu.",Enthusiastic_Joyful,academic
+"I am so excited and happy with this result!",Enthusiastic_Joyful,general
+"Maza aa gaya victory celebration chal rahi hai!",Enthusiastic_Joyful,general
+"Super happy and thrilled today!",Enthusiastic_Joyful,general
+"Happy",Enthusiastic_Joyful,general
+"Excited",Enthusiastic_Joyful,general
+"Khush",Enthusiastic_Joyful,general
+"Bohot khush",Enthusiastic_Joyful,general
+"Thrilled",Enthusiastic_Joyful,general
+"Joyful",Enthusiastic_Joyful,general
+"Proud",Enthusiastic_Joyful,general
+"Celebrating",Enthusiastic_Joyful,general
+"Ecstatic",Enthusiastic_Joyful,general
+"Maza aa gaya",Enthusiastic_Joyful,general
+"I feel completely hopeless and sad, failed my evaluation and lost motivation.",Sad_Demotivated,academic
+"Feeling deeply depressed and disappointed, nothing seems to go right.",Sad_Demotivated,general
+"I am heartbroken and demotivated after the rejection email.",Sad_Demotivated,strategic
+"Zero motivation, feeling down and wanting to give up completely.",Sad_Demotivated,general
+"I feel miserable and sad about how everything turned out.",Sad_Demotivated,general
+"Bohot udaas hu aur demotivated feel ho raha hai.",Sad_Demotivated,general
+"Mera rejection ho gaya, bilkul sad aur hopeless feel ho raha hai.",Sad_Demotivated,strategic
+"Dil toot gaya, itni mehnat ke baad bhi fail ho gaya, bohot udaasi hai.",Sad_Demotivated,academic
+"I am so sad and disappointed with my performance.",Sad_Demotivated,academic
+"Feeling helpless and depressed, don't feel like doing anything.",Sad_Demotivated,general
+"Kuch acha nahi lag raha bohot sad hu.",Sad_Demotivated,general
+"Depressed and hopeless.",Sad_Demotivated,general
+"I feel down and demoralized.",Sad_Demotivated,general
+"Today is a bad day, feeling sad and down.",Sad_Demotivated,general
+"Today was not so good, feeling disappointed.",Sad_Demotivated,general
+"Not feeling good today, lost all hope.",Sad_Demotivated,general
+"Sad",Sad_Demotivated,general
+"Udaas",Sad_Demotivated,general
+"Depressed",Sad_Demotivated,general
+"Hopeless",Sad_Demotivated,general
+"Disappointed",Sad_Demotivated,general
+"Demotivated",Sad_Demotivated,general
+"Dil toot gaya",Sad_Demotivated,general
+"Crying",Sad_Demotivated,general
+"Feeling down",Sad_Demotivated,general
+"Heartbroken",Sad_Demotivated,general
+"Too many things happening at the exact same time, complete chaos and overwhelmed.",Overwhelmed_Chaos,workplace
+"I am drowning in 15 different tasks and have no idea where to even start.",Overwhelmed_Chaos,academic
+"Total sensory and workload overload, everything is disorganized and chaotic.",Overwhelmed_Chaos,workplace
+"Too much mess! Boss, clients, and exams all hitting at once, overwhelmed!",Overwhelmed_Chaos,general
+"Subah se 10 kaam ek sath aa gaye hain, bohot overwhelmed aur chaos ho gaya hai.",Overwhelmed_Chaos,workplace
+"Pura mess fail gaya hai, samajh nahi aa raha kahan se shuru karu itna overload hai.",Overwhelmed_Chaos,academic
+"I am completely overwhelmed by all these conflicting deadlines.",Overwhelmed_Chaos,workplace
+"Chaos everywhere, tasks are piling up relentlessly.",Overwhelmed_Chaos,general
+"Overloaded with 10 things at once, total chaos.",Overwhelmed_Chaos,general
+"Drowning in work, cannot manage this mess.",Overwhelmed_Chaos,general
+"Overwhelmed",Overwhelmed_Chaos,general
+"Chaos",Overwhelmed_Chaos,general
+"Drowning in work",Overwhelmed_Chaos,general
+"Too many tasks",Overwhelmed_Chaos,general
+"Overloaded",Overwhelmed_Chaos,general
+"Mess",Overwhelmed_Chaos,general
+"Bohot sara kaam",Overwhelmed_Chaos,general
+"Pura mess",Overwhelmed_Chaos,general
+"Everything at once",Overwhelmed_Chaos,general
+"I feel hopeful, confident, and determined to succeed in this venture.",Hopeful_Confident,strategic
+"I am feeling confident and ready to conquer tomorrow's challenge.",Hopeful_Confident,academic
+"Optimistic about the future, I know we have what it takes to win.",Hopeful_Confident,strategic
+"Confidence is high, feeling motivated and ready to execute.",Hopeful_Confident,workplace
+"Mujhe pura confidence hai aur bohot hopeful feel kar raha hu.",Hopeful_Confident,strategic
+"Poora bharosa hai apne aap par, kal ka exam phod dunga.",Hopeful_Confident,academic
+"Feeling strong, confident, and optimistic about this choice.",Hopeful_Confident,strategic
+"I am confident that we will resolve this successfully.",Hopeful_Confident,workplace
+"Full confidence hai bilkul taiyaar hu.",Hopeful_Confident,general
+"Ready to conquer this challenge.",Hopeful_Confident,general
+"Confident",Hopeful_Confident,general
+"Confidence",Hopeful_Confident,general
+"Hopeful",Hopeful_Confident,general
+"Bharosa hai",Hopeful_Confident,general
+"Phod dunga",Hopeful_Confident,general
+"Determined",Hopeful_Confident,general
+"Strong",Hopeful_Confident,general
+"Ready to win",Hopeful_Confident,general
+"I feel so guilty and regretful for making that stupid mistake.",Guilty_Regretful,general
+"I deeply regret how I spoke to my manager yesterday, feeling ashamed.",Guilty_Regretful,workplace
+"Kaash maine wo galti na ki hoti, bohot pachtawa ho raha hai.",Guilty_Regretful,general
+"I feel remorseful and guilty about letting my teammates down.",Guilty_Regretful,workplace
+"Bohot guilty feel kar raha hu, meri wajah se project delay hua.",Guilty_Regretful,workplace
+"Pachtawa ho raha hai bohot bada blunder kar diya.",Guilty_Regretful,general
+"I am plagued by regret and guilt over my past choice.",Guilty_Regretful,strategic
+"I feel terrible and regretful about my mistake.",Guilty_Regretful,general
+"Guilty",Guilty_Regretful,general
+"Guilt",Guilty_Regretful,general
+"Regret",Guilty_Regretful,general
+"Pachtawa",Guilty_Regretful,general
+"Ashamed",Guilty_Regretful,general
+"Remorse",Guilty_Regretful,general
+"My mistake",Guilty_Regretful,general
+"Kaash aisa na hota",Guilty_Regretful,general
+"I am so bored and unmotivated, I've been procrastinating for hours.",Bored_Unmotivated,general
+"TODAY FEELS LIKE A BORING",Bored_Unmotivated,general
+"TODAY DAY IS NOT SO GOOD AND BORING",Bored_Unmotivated,general
+"Today feels like a boring day, no motivation to work.",Bored_Unmotivated,general
+"Today is not so good and boring, feeling completely disengaged.",Bored_Unmotivated,general
+"Zero interest in this task, completely bored and distracted.",Bored_Unmotivated,academic
+"Bohot bore ho raha hu kuch karne ka man nahi kar raha aalas aa raha hai.",Bored_Unmotivated,general
+"Procrastinating and feeling unmotivated to start this assignment.",Bored_Unmotivated,academic
+"Man nahi lag raha padhai me, bohot boredom feel ho raha hai.",Bored_Unmotivated,academic
+"Completely disengaged, bored out of my mind.",Bored_Unmotivated,workplace
+"I'm bored and have zero willpower right now.",Bored_Unmotivated,general
+"Today is boring",Bored_Unmotivated,general
+"Boring day",Bored_Unmotivated,general
+"Bored",Bored_Unmotivated,general
+"Boring",Bored_Unmotivated,general
+"Boredom",Bored_Unmotivated,general
+"Aalas aa raha hai",Bored_Unmotivated,general
+"Man nahi lag raha",Bored_Unmotivated,general
+"Procrastinating",Bored_Unmotivated,general
+"Dull day",Bored_Unmotivated,general
+"Bore ho raha hu",Bored_Unmotivated,general
+"Nothing to do, feeling bored",Bored_Unmotivated,general
+"I feel so lonely and isolated, nobody is here to help me through this.",Lonely_Isolated,general
+"Working in isolation with zero support, feeling completely alone.",Lonely_Isolated,workplace
+"Bohot akela feel ho raha hai, koi sath dene wala nahi hai.",Lonely_Isolated,general
+"I feel abandoned and disconnected from everyone around me.",Lonely_Isolated,general
+"Sab kuch akele handle karna pad raha hai, bohot akelapan lag raha hai.",Lonely_Isolated,general
+"Feeling alienated and isolated in this project.",Lonely_Isolated,workplace
+"Lonely",Lonely_Isolated,general
+"Isolated",Lonely_Isolated,general
+"Akela",Lonely_Isolated,general
+"Akelapan",Lonely_Isolated,general
+"Alone",Lonely_Isolated,general
+"No one to help",Lonely_Isolated,general
+"Abandoned",Lonely_Isolated,general
+"I feel jealous and insecure seeing my peer get promoted ahead of me.",Jealous_Insecure,workplace
+"FOMO and insecurity are hitting hard seeing everyone succeed on social media.",Jealous_Insecure,general
+"Bohot insecurity aur jalan feel ho rahi hai ki wo aage nikal gaya.",Jealous_Insecure,strategic
+"I feel inadequate and envious of their achievements.",Jealous_Insecure,general
+"Comparison trap is killing me, feeling insecure about my abilities.",Jealous_Insecure,academic
+"Competitor launched first, feeling intense insecurity and jealousy.",Jealous_Insecure,strategic
+"Jealous",Jealous_Insecure,general
+"Insecure",Jealous_Insecure,general
+"Insecurity",Jealous_Insecure,general
+"Jalan",Jealous_Insecure,general
+"FOMO",Jealous_Insecure,general
+"Envious",Jealous_Insecure,general
+"Comparing myself to others",Jealous_Insecure,general
+"Such a massive relief! The critical bug was fixed and crisis was averted!",Relieved_Grateful,workplace
+"I am so grateful and relieved that the results were positive!",Relieved_Grateful,academic
+"Chain ki saans aayi, bacha liya bhagwan ne, bohot sukoon mila.",Relieved_Grateful,general
+"Deeply grateful for the support, feeling immense relief today.",Relieved_Grateful,general
+"Thank goodness the disaster was avoided, feeling tranquil and relieved.",Relieved_Grateful,workplace
+"Sukoon mila result dekh kar, disaster avoided!",Relieved_Grateful,academic
+"Relieved",Relieved_Grateful,general
+"Relief",Relieved_Grateful,general
+"Grateful",Relieved_Grateful,general
+"Sukoon",Relieved_Grateful,general
+"Chain ki saans",Relieved_Grateful,general
+"Thank goodness",Relieved_Grateful,general
+"Crisis averted",Relieved_Grateful,general
+"I'm so curious and excited to experiment with this new AI technology!",Curious_Experimental,strategic
+"Feeling creative and exploratory, want to test a completely new approach.",Curious_Experimental,workplace
+"Kuch naya try karne ka man kar raha hai, bohot curious hu.",Curious_Experimental,general
+"Let's experiment with different ideas and see what happens!",Curious_Experimental,academic
+"Inquisitive and exploratory mindset, testing novel hypotheses.",Curious_Experimental,strategic
+"Creative curiosity is peaked, want to build something experimental.",Curious_Experimental,general
+"Curious",Curious_Experimental,general
+"Curiosity",Curious_Experimental,general
+"Experiment",Curious_Experimental,general
+"Creative",Curious_Experimental,general
+"Kuch naya",Curious_Experimental,general
+"Testing new ideas",Curious_Experimental,general
+"Exploratory",Curious_Experimental,general

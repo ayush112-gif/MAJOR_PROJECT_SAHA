@@ -1,0 +1,140 @@
+{
+  "dataset_name": "Custom Emotion Recognition & Contextual Decision Support Dataset",
+  "version": "1.0.0",
+  "description": "Multimodal dataset recording physiological, behavioral, acoustic, and contextual metrics for emotion classification and decision-support modeling.",
+  "target_variable": "target_emotion",
+  "classes": [
+    "Calm_Focused",
+    "High_Stress",
+    "Fatigued_Burnout",
+    "Frustrated_Angry",
+    "Anxious_Uncertain",
+    "Enthusiastic_Joyful"
+  ],
+  "feature_categories": {
+    "biometric_physiological": [
+      {
+        "name": "heart_rate_bpm",
+        "type": "float",
+        "range": [50.0, 135.0],
+        "unit": "BPM",
+        "description": "Photoplethysmography (PPG) or ECG heart rate in beats per minute."
+      },
+      {
+        "name": "hrv_sdnn_ms",
+        "type": "float",
+        "range": [10.0, 100.0],
+        "unit": "milliseconds",
+        "description": "Standard deviation of NN intervals (SDNN), measuring autonomic nervous balance."
+      },
+      {
+        "name": "skin_conductance_microsiemens",
+        "type": "float",
+        "range": [0.8, 20.0],
+        "unit": "µS",
+        "description": "Galvanic skin response (GSR/EDA), reflecting sympathetic nervous arousal."
+      }
+    ],
+    "facial_expression_action_units": [
+      {
+        "name": "facial_valence_score",
+        "type": "float",
+        "range": [-1.0, 1.0],
+        "unit": "score",
+        "description": "Facial valence score from Action Units (AU6, AU12 cheek raiser/smile vs AU4, AU15 brow lowerer/frown)."
+      },
+      {
+        "name": "facial_arousal_score",
+        "type": "float",
+        "range": [0.0, 1.0],
+        "unit": "score",
+        "description": "Facial activation/arousal intensity score."
+      }
+    ],
+    "behavioral_keystroke_acoustic": [
+      {
+        "name": "typing_speed_wpm",
+        "type": "float",
+        "range": [15.0, 110.0],
+        "unit": "WPM",
+        "description": "Real-time typing speed in words per minute."
+      },
+      {
+        "name": "typing_error_rate",
+        "type": "float",
+        "range": [0.0, 0.35],
+        "unit": "ratio",
+        "description": "Backspace and correction keystroke proportion."
+      },
+      {
+        "name": "speech_pitch_hz",
+        "type": "float",
+        "range": [75.0, 350.0],
+        "unit": "Hz",
+        "description": "Fundamental frequency F0 of voice acoustics."
+      },
+      {
+        "name": "speech_energy_db",
+        "type": "float",
+        "range": [30.0, 95.0],
+        "unit": "dB",
+        "description": "RMS vocal sound pressure level."
+      }
+    ],
+    "contextual_decision_variables": [
+      {
+        "name": "work_duration_hours",
+        "type": "float",
+        "range": [0.5, 14.0],
+        "unit": "hours",
+        "description": "Consecutive working duration prior to current decision."
+      },
+      {
+        "name": "sleep_hours_last_night",
+        "type": "float",
+        "range": [2.5, 10.0],
+        "unit": "hours",
+        "description": "Sleep duration recorded for the preceding night."
+      },
+      {
+        "name": "caffeine_intake_mg",
+        "type": "integer",
+        "range": [0, 450],
+        "unit": "mg",
+        "description": "Estimated cumulative caffeine intake over past 8 hours."
+      },
+      {
+        "name": "cognitive_load_index",
+        "type": "float",
+        "range": [1.0, 10.0],
+        "unit": "scale (1-10)",
+        "description": "Task complexity and mental demand rating."
+      },
+      {
+        "name": "task_type",
+        "type": "categorical",
+        "categories": [
+          "Strategic_Planning",
+          "Exam_Assessment",
+          "Coding_Debugging",
+          "Client_Negotiation",
+          "Financial_Analysis",
+          "Routine_Administration"
+        ],
+        "description": "The category of cognitive or operational task being performed."
+      },
+      {
+        "name": "decision_importance",
+        "type": "categorical",
+        "categories": ["Low", "Medium", "High", "Critical"],
+        "description": "The long-term impact and stakes of the decision."
+      },
+      {
+        "name": "time_pressure_level",
+        "type": "categorical",
+        "categories": ["Low", "Medium", "High", "Immediate"],
+        "description": "The deadline urgency level associated with the decision."
+      }
+    ]
+  }
+}
