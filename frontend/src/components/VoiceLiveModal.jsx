@@ -25,15 +25,6 @@ const SPEECH_END_RMS = 0.015;
 const SILENCE_SEND_MS = 900;
 const MAX_RECORD_MS = 14000;
 
-const INTERVIEW_STEPS = [
-  { step: 0, label: 'Check-in' },
-  { step: 1, label: 'Story' },
-  { step: 2, label: 'Feelings' },
-  { step: 3, label: 'Stakes' },
-  { step: 4, label: 'Options' },
-  { step: 5, label: 'Analysis' }
-];
-
 /**
  * Downsamples Float32 PCM samples to 16kHz mono 16-bit WAV bytes + base64 string.
  * Zero external libraries or ffmpeg required; works in Chrome, Edge, Brave, Firefox.
@@ -1093,6 +1084,9 @@ export default function VoiceLiveModal({
             >
               <Sparkles className="w-3 h-3" />
               <span>{theme?.label || activeEmotion.detected_emotion}</span>
+              {typeof activeEmotion?.confidence_percentage === 'number' && (
+                <span className="font-mono-num opacity-80">· {Math.round(activeEmotion.confidence_percentage)}%</span>
+              )}
             </span>
           )}
 
@@ -1186,45 +1180,22 @@ export default function VoiceLiveModal({
               <span>Done Speaking</span>
             </button>
           )}
-          {interviewStep >= 1 && interviewStep <= 4 && interviewPhase !== 'decision_delivered' && (
+          {interviewStep >= 1 && interviewPhase !== 'decision_delivered' && (
             <button
               onClick={handleSkipToDecision}
-              className="px-3.5 py-1.5 rounded-full bg-[#1E1F20] hover:bg-[#282A2C] border border-[#A8C7FA]/35 text-[#A8C7FA] text-[11.5px] font-medium transition-colors"
+              className="px-4 py-1.5 rounded-full bg-[#004A77] hover:bg-[#005B94] text-[#C2E7FF] text-[12px] font-medium transition-colors"
             >
-              Skip → Analyze Now
+              Get Decision
             </button>
           )}
-          {(interviewPhase === 'decision_delivered' || interviewPhase === 'done') && (
+          {interviewPhase === 'decision_delivered' && (
             <button
               onClick={handleRestartInterview}
               className="px-3.5 py-1.5 rounded-full bg-[#1E1F20] hover:bg-[#282A2C] border border-[#6DD58C]/40 text-[#6DD58C] text-[11.5px] font-medium transition-colors"
             >
-              New Check-In
+              New Chat
             </button>
           )}
-        </div>
-
-        {/* Clean Gemini Stepper Pills */}
-        <div className="flex items-center gap-1.5 flex-wrap justify-center">
-          {INTERVIEW_STEPS.map((s) => {
-            const done = interviewStep > s.step || interviewPhase === 'decision_delivered';
-            const active = interviewStep === s.step && interviewPhase !== 'decision_delivered';
-            return (
-              <div
-                key={s.step}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${
-                  active
-                    ? 'bg-[#004A77] text-[#C2E7FF]'
-                    : done
-                    ? 'bg-[#6DD58C]/15 text-[#6DD58C]'
-                    : 'bg-[#1E1F20] text-[#8E918F]'
-                  }`}
-              >
-                <span className={`w-1.5 h-1.5 rounded-full ${active ? 'bg-[#A8C7FA] animate-pulse' : done ? 'bg-[#6DD58C]' : 'bg-[#5F6368]'}`} />
-                {s.label}
-              </div>
-            );
-          })}
         </div>
 
         {/* LIVE CAPTION CARD WITH MOVING CLOCKWISE + ANTI-CLOCKWISE NEON BORDER */}
