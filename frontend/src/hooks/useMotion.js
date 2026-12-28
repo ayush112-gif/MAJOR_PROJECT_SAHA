@@ -1,27 +1,37 @@
 import { useState, useEffect } from 'react';
 
 /**
- * Pointer-driven 3D tilt + luminous spotlight tracking for .morph-card elements.
- * Uses CSS variables (--mx, --my, --rx, --ry) for zero React re-renders at 60fps.
+ * Render.com-style 3D magnetic tilt + cursor glare + luminous border tracking.
+ * Uses CSS variables (--mx, --my, --rx, --ry, --tx, --ty, --scale) for silky 60fps
+ * with zero React re-renders.
  */
-export function handleMorphTilt(e, maxTilt = 6) {
+export function handleMorphTilt(e, maxTilt = 11, maxShift = 5) {
   const el = e.currentTarget;
   const rect = el.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
-  const px = x / rect.width;
-  const py = y / rect.height;
-  el.style.setProperty('--mx', `${x}px`);
-  el.style.setProperty('--my', `${y}px`);
-  el.style.setProperty('--ry', `${((px - 0.5) * 2 * maxTilt).toFixed(2)}deg`);
-  el.style.setProperty('--rx', `${(-(py - 0.5) * 2 * maxTilt).toFixed(2)}deg`);
+  const nx = x / rect.width - 0.5;   // -0.5 .. +0.5
+  const ny = y / rect.height - 0.5;  // -0.5 .. +0.5
+
+  el.classList.add('is-tilting');
+  el.style.setProperty('--mx', `${x.toFixed(1)}px`);
+  el.style.setProperty('--my', `${y.toFixed(1)}px`);
+  el.style.setProperty('--ry', `${(nx * 2 * maxTilt).toFixed(2)}deg`);
+  el.style.setProperty('--rx', `${(-ny * 2 * maxTilt).toFixed(2)}deg`);
+  el.style.setProperty('--tx', `${(nx * 2 * maxShift).toFixed(2)}px`);
+  el.style.setProperty('--ty', `${(ny * 2 * maxShift).toFixed(2)}px`);
+  el.style.setProperty('--scale', '1.032');
 }
 
 export function resetMorphTilt(e) {
   const el = e.currentTarget;
+  el.classList.remove('is-tilting');
   el.style.setProperty('--rx', '0deg');
   el.style.setProperty('--ry', '0deg');
+  el.style.setProperty('--tx', '0px');
+  el.style.setProperty('--ty', '0px');
+  el.style.setProperty('--scale', '1');
 }
 
 /**
@@ -73,7 +83,6 @@ export function useScrollReveal(containerRef, active = true) {
     );
 
     items.forEach((el) => io.observe(el));
-    // Guarantee above-the-fold items never stay hidden
     const safetyTimer = setTimeout(() => {
       items.forEach((el) => {
         const rect = el.getBoundingClientRect();
@@ -87,4 +96,3 @@ export function useScrollReveal(containerRef, active = true) {
     };
   }, [containerRef, active]);
 }
-

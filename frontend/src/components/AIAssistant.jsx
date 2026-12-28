@@ -947,11 +947,12 @@ export default function AIAssistant() {
                         return (
                           <button
                             key={idx}
-                            onMouseMove={handleSpotlightMove}
+                            onMouseMove={(e) => handleMorphTilt(e, 12, 6)}
+                            onMouseLeave={resetMorphTilt}
                             onClick={() => handleSendMessage(preset.text)}
-                            className="gem-card rounded-[20px] p-4 min-h-[152px] text-left flex flex-col justify-between group"
+                            className="gem-card rounded-[20px] p-4 min-h-[156px] text-left flex flex-col justify-between group"
                           >
-                            <div className="space-y-1.5 relative z-10">
+                            <div className="space-y-1.5 relative z-10 tilt3d-pop">
                               <span className="text-[13.5px] font-medium text-[#E3E3E3] group-hover:text-white leading-snug block transition-colors">
                                 {preset.title}
                               </span>
@@ -959,8 +960,8 @@ export default function AIAssistant() {
                                 {preset.text}
                               </span>
                             </div>
-                            <div className="flex justify-end pt-3 relative z-10">
-                              <span className="w-9 h-9 rounded-full bg-[#131314] group-hover:bg-[#004A77] flex items-center justify-center text-[#A8C7FA] group-hover:text-[#C2E7FF] transition-all duration-200 group-hover:scale-110 group-hover:-rotate-6 shadow-sm group-hover:shadow-[0_0_14px_rgba(66,133,244,0.45)]">
+                            <div className="flex justify-end pt-3 relative z-10 tilt3d-pop-lg">
+                              <span className="w-9 h-9 rounded-full bg-[#131314] group-hover:bg-[#004A77] flex items-center justify-center text-[#A8C7FA] group-hover:text-[#C2E7FF] transition-all duration-200 group-hover:scale-110 group-hover:-rotate-6 shadow-md group-hover:shadow-[0_0_16px_rgba(66,133,244,0.55)]">
                                 <Icon className="w-[17px] h-[17px]" />
                               </span>
                             </div>
@@ -1412,10 +1413,16 @@ export default function AIAssistant() {
                       </div>
                     </div>
 
-                    {/* Risk Card */}
-                    <div className="rounded-[20px] bg-[#282A2C] p-4 flex items-center gap-3.5">
-                      <TickedRiskGauge score={riskScore} color={riskColor} />
-                      <div className="min-w-0">
+                    {/* Risk Card (3D Tilt) */}
+                    <div
+                      onMouseMove={(e) => handleMorphTilt(e, 9, 4)}
+                      onMouseLeave={resetMorphTilt}
+                      className="morph-card rounded-[20px] bg-[#282A2C] p-4 flex items-center gap-3.5"
+                    >
+                      <div className="tilt3d-pop-lg relative z-10">
+                        <TickedRiskGauge score={riskScore} color={riskColor} />
+                      </div>
+                      <div className="min-w-0 tilt3d-pop relative z-10">
                         <span className="text-[11px] text-[#8E918F]">Cognitive Risk</span>
                         <div className="text-[15px] font-medium mt-0.5" style={{ color: riskColor }}>
                           {ds.cognitive_risk_level || 'Medium'} Risk
@@ -1427,10 +1434,14 @@ export default function AIAssistant() {
                       </div>
                     </div>
 
-                    {/* Recommended Strategy */}
-                    <div className="rounded-[20px] bg-[#131314] p-4 space-y-1.5">
-                      <span className="text-[11px] font-medium text-[#A8C7FA]">Recommended Action</span>
-                      <p className="text-[13px] text-[#E3E3E3] leading-relaxed">
+                    {/* Recommended Strategy (3D Tilt) */}
+                    <div
+                      onMouseMove={(e) => handleMorphTilt(e, 7, 3)}
+                      onMouseLeave={resetMorphTilt}
+                      className="morph-card rounded-[20px] bg-[#131314] p-4 space-y-1.5"
+                    >
+                      <span className="text-[11px] font-medium text-[#A8C7FA] relative z-10 tilt3d-pop block">Recommended Action</span>
+                      <p className="text-[13px] text-[#E3E3E3] leading-relaxed relative z-10 tilt3d-pop">
                         {ds.primary_recommendation}
                       </p>
                     </div>

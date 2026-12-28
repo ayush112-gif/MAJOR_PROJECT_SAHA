@@ -70,45 +70,108 @@ body {
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.22s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.22s ease;
 }
 
-.gem-card {
+/* ---- Render.com-Style True 3D Tilt + Luminous Border Glare Cards ---- */
+.gem-card,
+.morph-card {
   position: relative;
-  overflow: hidden;
   background: #1E1F20;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transform-style: preserve-3d;
+  transform:
+    perspective(860px)
+    translate3d(var(--tx, 0px), var(--ty, 0px), 0)
+    rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg))
+    scale(var(--scale, 1));
   transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
     background-color 0.24s ease,
     border-color 0.24s ease,
-    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.28s ease;
+    box-shadow 0.32s ease;
   will-change: transform;
 }
-.gem-card::before {
+
+.gem-card.is-tilting,
+.morph-card.is-tilting {
+  transition:
+    transform 0.07s linear,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.22s ease;
+}
+
+/* Inner cursor-tracking surface glare spotlight */
+.gem-card::before,
+.morph-card::before {
   content: '';
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   pointer-events: none;
   opacity: 0;
+  z-index: 1;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(168, 199, 250, 0.22),
+    rgba(155, 114, 203, 0.1) 38%,
+    transparent 68%
+  );
+}
+
+/* Crisp edge-only cursor-tracking neon border glow (Render.com signature!) */
+.gem-card::after,
+.morph-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
   transition: opacity 0.28s ease;
   background: radial-gradient(
     220px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(168, 199, 250, 0.2),
-    rgba(155, 114, 203, 0.1) 40%,
-    transparent 70%
+    rgba(194, 231, 255, 0.95),
+    rgba(66, 133, 244, 0.72) 28%,
+    rgba(155, 114, 203, 0.48) 52%,
+    transparent 74%
   );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
 }
-.gem-card:hover {
-  background: #26282B;
-  border-color: rgba(168, 199, 250, 0.42);
-  transform: translateY(-5px) scale(1.015);
+
+.gem-card:hover,
+.morph-card:hover {
+  background: #25272A;
+  border-color: rgba(168, 199, 250, 0.26);
   box-shadow:
-    0 18px 36px -14px rgba(0, 0, 0, 0.72),
-    0 0 24px -8px rgba(66, 133, 244, 0.35);
+    0 24px 48px -18px rgba(0, 0, 0, 0.78),
+    0 0 32px -12px rgba(66, 133, 244, 0.35);
 }
-.gem-card:hover::before {
+
+.gem-card:hover::before,
+.morph-card:hover::before,
+.gem-card:hover::after,
+.morph-card:hover::after {
   opacity: 1;
 }
-.gem-card:active {
-  transform: translateY(-2px) scale(0.99);
+
+.gem-card:active,
+.morph-card:active {
+  --scale: 0.985;
+}
+
+/* 3D Parallax Pop-Out Layers inside tilted cards */
+.tilt3d-pop {
+  transform: translateZ(20px);
+  transform-style: preserve-3d;
+}
+.tilt3d-pop-lg {
+  transform: translateZ(34px);
+  transform-style: preserve-3d;
 }
 
 /* Tactile Hover Pill Sweep (Buttons & CTAs) */
@@ -490,33 +553,6 @@ body {
 .scroll-reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* Clean Compatibility for Lab Panels */
-.morph-card {
-  position: relative;
-  overflow: hidden;
-  background: #1E1F20;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
-}
-.morph-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(168, 199, 250, 0.12), transparent 65%);
-}
-.morph-card:hover {
-  background: #282A2C;
-  border-color: rgba(168, 199, 250, 0.26);
-  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55);
-}
-.morph-card:hover::before {
-  opacity: 1;
 }
 
 .morph-panel {
