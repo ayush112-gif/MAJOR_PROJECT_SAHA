@@ -74,14 +74,143 @@ body {
   position: relative;
   overflow: hidden;
   background: #1E1F20;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  transition: background-color 0.2s ease, border-color 0.22s ease, transform 0.22s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.24s ease;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition:
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.28s ease;
+  will-change: transform;
+}
+.gem-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(168, 199, 250, 0.2),
+    rgba(155, 114, 203, 0.1) 40%,
+    transparent 70%
+  );
 }
 .gem-card:hover {
-  background: #282A2C;
-  border-color: rgba(168, 199, 250, 0.22);
+  background: #26282B;
+  border-color: rgba(168, 199, 250, 0.42);
+  transform: translateY(-5px) scale(1.015);
+  box-shadow:
+    0 18px 36px -14px rgba(0, 0, 0, 0.72),
+    0 0 24px -8px rgba(66, 133, 244, 0.35);
+}
+.gem-card:hover::before {
+  opacity: 1;
+}
+.gem-card:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+/* Tactile Hover Pill Sweep (Buttons & CTAs) */
+.hover-glint {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.24s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.hover-glint::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  transform: skewX(-24deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transition: left 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.hover-glint:hover {
+  transform: translateY(-1.5px) scale(1.02);
+  box-shadow: 0 8px 22px -8px rgba(66, 133, 244, 0.45);
+}
+.hover-glint:hover::after {
+  left: 150%;
+}
+.hover-glint:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Soft Sidebar Nav & History Slide Hover */
+.gem-nav-hover {
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.2s ease;
+}
+.gem-nav-hover:hover {
+  transform: translateX(4px);
+  box-shadow: inset 2px 0 0 0 rgba(168, 199, 250, 0.7);
+}
+
+/* Icon Button Micro Pop */
+.icon-pop {
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.2s ease;
+}
+.icon-pop:hover {
+  transform: scale(1.12);
+}
+.icon-pop:active {
+  transform: scale(0.93);
+}
+
+/* Live Voice Circle Pulsing Hover Halo */
+.voice-btn-halo {
+  transition:
+    transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.26s ease,
+    background-color 0.2s ease;
+}
+.voice-btn-halo:hover {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 0 6px rgba(168, 199, 250, 0.2),
+    0 0 22px rgba(66, 133, 244, 0.55);
+}
+.voice-btn-halo:active {
+  transform: scale(0.95);
+}
+
+/* Suggestion Follow-Up Chip Hover */
+.gem-chip-hover {
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.18s ease,
+    border-color 0.2s ease,
+    box-shadow 0.22s ease,
+    color 0.18s ease;
+}
+.gem-chip-hover:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  border-color: rgba(168, 199, 250, 0.45);
+  box-shadow: 0 8px 20px -10px rgba(66, 133, 244, 0.45);
+}
+
+/* Brand Spark Rotate on Hover */
+.brand-hover:hover .brand-spark-wrap {
+  transform: rotate(90deg) scale(1.1);
+  filter: drop-shadow(0 0 8px rgba(155, 114, 203, 0.7));
+}
+.brand-spark-wrap {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
 }
 
 .gem-composer {

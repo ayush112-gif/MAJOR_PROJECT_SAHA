@@ -1238,10 +1238,10 @@ export default function VoiceLiveModal({
             <button
               key={v.id}
               onClick={() => handleVoiceChange(v.id)}
-              className={`px-3.5 py-1.5 rounded-full text-[11.5px] font-medium transition-colors ${
+              className={`gem-chip-hover px-3.5 py-1.5 rounded-full text-[11.5px] font-medium border ${
                 selectedVoice === v.id
-                  ? 'bg-[#004A77] text-[#C2E7FF]'
-                  : 'bg-[#1E1F20] text-[#C4C7C5] hover:bg-[#282A2C] hover:text-[#E3E3E3]'
+                  ? 'bg-[#004A77] border-[#A8C7FA]/40 text-[#C2E7FF]'
+                  : 'bg-[#1E1F20] border-white/[0.06] text-[#C4C7C5] hover:bg-[#282A2C] hover:text-[#E3E3E3]'
               }`}
             >
               {v.label}
@@ -1252,10 +1252,10 @@ export default function VoiceLiveModal({
         <div className="flex items-center gap-3 px-4 py-2.5 rounded-full bg-[#1E1F20] border border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
           <button
             onClick={handleToggleMute}
-            className={`w-12 h-12 rounded-full flex items-center justify-center transition-all ${
+            className={`icon-pop w-12 h-12 rounded-full flex items-center justify-center ${
               isMuted
                 ? 'bg-[#FDD663]/20 text-[#FDD663] ring-1 ring-[#FDD663]/50'
-                : 'bg-[#282A2C] hover:bg-[#333537] text-[#E3E3E3]'
+                : 'bg-[#282A2C] hover:bg-[#333537] text-[#E3E3E3] hover:shadow-[0_0_16px_rgba(168,199,250,0.3)]'
             }`}
             title={isMuted ? 'Unmute Mic' : 'Mute Mic'}
           >
@@ -1265,7 +1265,7 @@ export default function VoiceLiveModal({
           {voiceState === 'speaking' && (
             <button
               onClick={handleInterrupt}
-              className="w-12 h-12 rounded-full flex items-center justify-center bg-[#004A77] hover:bg-[#005B94] text-[#C2E7FF] transition-all"
+              className="icon-pop w-12 h-12 rounded-full flex items-center justify-center bg-[#004A77] hover:bg-[#005B94] text-[#C2E7FF] hover:shadow-[0_0_16px_rgba(168,199,250,0.4)]"
               title="Stop & Interrupt"
             >
               <Square className="w-4 h-4 fill-current" />
@@ -1274,7 +1274,7 @@ export default function VoiceLiveModal({
 
           <button
             onClick={onClose}
-            className="w-12 h-12 rounded-full flex items-center justify-center bg-[#F28B82] hover:bg-[#F6AEA9] text-[#131314] transition-all shadow-lg shadow-[#F28B82]/25"
+            className="icon-pop w-12 h-12 rounded-full flex items-center justify-center bg-[#F28B82] hover:bg-[#F6AEA9] text-[#131314] shadow-lg shadow-[#F28B82]/25 hover:shadow-[0_0_20px_rgba(242,139,130,0.55)]"
             title="End Voice-to-Voice"
           >
             <X className="w-5 h-5" />

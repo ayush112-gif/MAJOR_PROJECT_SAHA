@@ -695,9 +695,9 @@ export default function AIAssistant() {
         <div className="mt-1 mb-5 flex-shrink-0">
           <button
             onClick={handleNewSession}
-            className="inline-flex items-center gap-3 h-11 px-4 rounded-full bg-[#282A2C] hover:bg-[#333537] text-[#E3E3E3] text-[13.5px] font-medium transition-colors"
+            className="hover-glint group inline-flex items-center gap-3 h-11 px-4 rounded-full bg-[#282A2C] hover:bg-[#333537] text-[#E3E3E3] text-[13.5px] font-medium"
           >
-            <Plus className="w-[18px] h-[18px] text-[#C4C7C5]" />
+            <Plus className="w-[18px] h-[18px] text-[#A8C7FA] transition-transform duration-300 group-hover:rotate-90" />
             <span>New chat</span>
           </button>
         </div>
@@ -713,9 +713,9 @@ export default function AIAssistant() {
                 <button
                   key={nav.id}
                   onClick={() => setActiveView(nav.id)}
-                  className={`w-full h-10 px-3.5 rounded-full text-left flex items-center gap-3 text-[13.5px] font-medium transition-colors ${
+                  className={`gem-nav-hover w-full h-10 px-3.5 rounded-full text-left flex items-center gap-3 text-[13.5px] font-medium ${
                     active
-                      ? 'bg-[#004A77] text-[#C2E7FF]'
+                      ? 'bg-[#004A77] text-[#C2E7FF] shadow-[0_4px_16px_-6px_rgba(66,133,244,0.45)]'
                       : 'text-[#C4C7C5] hover:bg-[#282A2C] hover:text-[#E3E3E3]'
                   }`}
                 >
@@ -759,7 +759,7 @@ export default function AIAssistant() {
                       setActiveView('workspace');
                       handleLoadHistoryItem(item);
                     }}
-                    className="w-full h-9 px-3.5 rounded-full text-left hover:bg-[#282A2C] text-[#C4C7C5] hover:text-[#E3E3E3] transition-colors flex items-center gap-2.5 group"
+                    className="gem-nav-hover w-full h-9 px-3.5 rounded-full text-left hover:bg-[#282A2C] text-[#C4C7C5] hover:text-[#E3E3E3] flex items-center gap-2.5 group"
                   >
                     <MessageSquare className="w-3.5 h-3.5 flex-shrink-0 text-[#8E918F] group-hover:text-[#A8C7FA]" />
                     <span className="text-[13px] truncate flex-1">{firstUser}</span>
@@ -820,9 +820,11 @@ export default function AIAssistant() {
                 setActiveView('workspace');
                 if (messages.length > 0 && activeView === 'workspace') handleNewSession();
               }}
-              className="flex items-center gap-2 px-2 py-1.5 rounded-xl hover:bg-[#1E1F20] transition-colors"
+              className="brand-hover flex items-center gap-2 px-2 py-1.5 rounded-xl hover:bg-[#1E1F20] transition-colors"
             >
-              <GeminiSpark className="w-5 h-5" idSuffix="hdr" />
+              <span className="brand-spark-wrap inline-flex">
+                <GeminiSpark className="w-5 h-5" idSuffix="hdr" />
+              </span>
               <span className="text-[18px] font-medium tracking-[-0.015em] text-[#E3E3E3]">
                 NeuroDecide
               </span>
@@ -855,7 +857,7 @@ export default function AIAssistant() {
 
             <button
               onClick={openVoiceLive}
-              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-[#1E1F20] hover:bg-[#282A2C] text-[#E3E3E3] text-[12.5px] font-medium transition-colors"
+              className="hover-glint hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-[#1E1F20] hover:bg-[#282A2C] border border-white/[0.06] hover:border-[#A8C7FA]/40 text-[#E3E3E3] text-[12.5px] font-medium"
               title="Open Live Voice (Ctrl+Shift+V)"
             >
               <AudioLines className="w-4 h-4 text-[#A8C7FA]" />
@@ -872,7 +874,7 @@ export default function AIAssistant() {
 
             <button
               onClick={() => setIsPaletteOpen(true)}
-              className="w-9 h-9 rounded-full bg-gradient-to-br from-[#4285F4] via-[#9B72CB] to-[#D96570] flex items-center justify-center text-[12px] font-semibold text-white shadow-sm hover:opacity-90 transition-opacity"
+              className="icon-pop w-9 h-9 rounded-full bg-gradient-to-br from-[#4285F4] via-[#9B72CB] to-[#D96570] flex items-center justify-center text-[12px] font-semibold text-white shadow-sm hover:shadow-[0_0_18px_rgba(155,114,203,0.65)]"
               title="Quick Commands (Ctrl+K)"
             >
               N
@@ -945,19 +947,20 @@ export default function AIAssistant() {
                         return (
                           <button
                             key={idx}
+                            onMouseMove={handleSpotlightMove}
                             onClick={() => handleSendMessage(preset.text)}
                             className="gem-card rounded-[20px] p-4 min-h-[152px] text-left flex flex-col justify-between group"
                           >
-                            <div className="space-y-1.5">
-                              <span className="text-[13.5px] font-medium text-[#E3E3E3] leading-snug block">
+                            <div className="space-y-1.5 relative z-10">
+                              <span className="text-[13.5px] font-medium text-[#E3E3E3] group-hover:text-white leading-snug block transition-colors">
                                 {preset.title}
                               </span>
-                              <span className="text-[12px] text-[#8E918F] line-clamp-3 leading-relaxed block">
+                              <span className="text-[12px] text-[#8E918F] group-hover:text-[#C4C7C5] line-clamp-3 leading-relaxed block transition-colors">
                                 {preset.text}
                               </span>
                             </div>
-                            <div className="flex justify-end pt-3">
-                              <span className="w-9 h-9 rounded-full bg-[#131314] group-hover:bg-[#1E1F20] flex items-center justify-center text-[#A8C7FA] transition-colors">
+                            <div className="flex justify-end pt-3 relative z-10">
+                              <span className="w-9 h-9 rounded-full bg-[#131314] group-hover:bg-[#004A77] flex items-center justify-center text-[#A8C7FA] group-hover:text-[#C2E7FF] transition-all duration-200 group-hover:scale-110 group-hover:-rotate-6 shadow-sm group-hover:shadow-[0_0_14px_rgba(66,133,244,0.45)]">
                                 <Icon className="w-[17px] h-[17px]" />
                               </span>
                             </div>
@@ -1002,7 +1005,7 @@ export default function AIAssistant() {
                             <div className="flex flex-wrap items-center gap-2">
                               <button
                                 onClick={() => setExpandedSignals((p) => ({ ...p, [msg.id]: !p[msg.id] }))}
-                                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E1F20] hover:bg-[#282A2C] text-[12px] text-[#C4C7C5] transition-colors"
+                                className="gem-chip-hover inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E1F20] border border-transparent hover:bg-[#282A2C] text-[12px] text-[#C4C7C5]"
                               >
                                 {msg.emotion?.available && (
                                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: msgTheme.color }} />
@@ -1104,8 +1107,8 @@ export default function AIAssistant() {
                             <div className="flex items-center gap-1 pt-0.5 text-[#8E918F]">
                               <button
                                 onClick={() => handleFeedback(msg.id, 'up')}
-                                className={`w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#282A2C] transition-colors ${
-                                  feedbackMap[msg.id] === 'up' ? 'text-[#A8C7FA]' : 'hover:text-[#E3E3E3]'
+                                className={`icon-pop w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#282A2C] ${
+                                  feedbackMap[msg.id] === 'up' ? 'text-[#A8C7FA]' : 'hover:text-[#A8C7FA]'
                                 }`}
                                 title="Good response"
                               >
@@ -1113,8 +1116,8 @@ export default function AIAssistant() {
                               </button>
                               <button
                                 onClick={() => handleFeedback(msg.id, 'down')}
-                                className={`w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#282A2C] transition-colors ${
-                                  feedbackMap[msg.id] === 'down' ? 'text-[#F28B82]' : 'hover:text-[#E3E3E3]'
+                                className={`icon-pop w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#282A2C] ${
+                                  feedbackMap[msg.id] === 'down' ? 'text-[#F28B82]' : 'hover:text-[#F28B82]'
                                 }`}
                                 title="Bad response"
                               >
@@ -1122,14 +1125,14 @@ export default function AIAssistant() {
                               </button>
                               <button
                                 onClick={() => handleRegenerate(msg.id)}
-                                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#282A2C] hover:text-[#E3E3E3] transition-colors"
+                                className="icon-pop w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#282A2C] hover:text-[#E3E3E3] hover:rotate-[-45deg]"
                                 title="Redo"
                               >
                                 <RotateCcw className="w-4 h-4" />
                               </button>
                               <button
                                 onClick={() => handleCopyMessage(msg.id, msg.content)}
-                                className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#282A2C] hover:text-[#E3E3E3] transition-colors"
+                                className="icon-pop w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#282A2C] hover:text-[#6DD58C]"
                                 title="Copy"
                               >
                                 {copiedId === msg.id ? <Check className="w-4 h-4 text-[#6DD58C]" /> : <Copy className="w-4 h-4" />}
@@ -1165,7 +1168,7 @@ export default function AIAssistant() {
                           <button
                             key={chip}
                             onClick={() => handleSendMessage(chip)}
-                            className="px-3.5 py-1.5 rounded-full bg-[#1E1F20] hover:bg-[#282A2C] border border-white/[0.06] text-[12.5px] text-[#C4C7C5] hover:text-[#E3E3E3] transition-colors"
+                            className="gem-chip-hover px-3.5 py-1.5 rounded-full bg-[#1E1F20] hover:bg-[#282A2C] border border-white/[0.06] text-[12.5px] text-[#C4C7C5] hover:text-[#E3E3E3]"
                           >
                             {chip}
                           </button>
@@ -1279,7 +1282,7 @@ export default function AIAssistant() {
                           <button
                             type="submit"
                             disabled={loading}
-                            className="w-9 h-9 rounded-full bg-[#A8C7FA] hover:bg-[#C2E7FF] disabled:opacity-50 text-[#062E6F] flex items-center justify-center transition-colors"
+                            className="hover-glint w-9 h-9 rounded-full bg-[#A8C7FA] hover:bg-[#C2E7FF] disabled:opacity-50 text-[#062E6F] flex items-center justify-center"
                             title="Send"
                           >
                             <Send className="w-4 h-4" />
@@ -1288,7 +1291,7 @@ export default function AIAssistant() {
                           <button
                             type="button"
                             onClick={openVoiceLive}
-                            className="w-9 h-9 rounded-full bg-[#D3E3FD] hover:bg-[#C2E7FF] text-[#041E49] flex items-center justify-center transition-colors shadow-sm"
+                            className="voice-btn-halo w-9 h-9 rounded-full bg-[#D3E3FD] hover:bg-[#C2E7FF] text-[#041E49] flex items-center justify-center shadow-sm"
                             title="Start Live Voice"
                           >
                             <AudioLines className="w-[18px] h-[18px]" />
@@ -1451,7 +1454,7 @@ export default function AIAssistant() {
                               <button
                                 key={idx}
                                 onClick={() => setCheckedSteps((p) => ({ ...p, [idx]: !p[idx] }))}
-                                className={`w-full text-left p-3 rounded-[16px] text-[12.5px] leading-snug flex items-start gap-2.5 transition-colors ${
+                                className={`gem-nav-hover w-full text-left p-3 rounded-[16px] text-[12.5px] leading-snug flex items-start gap-2.5 ${
                                   done
                                     ? 'bg-[#131314]/60 text-[#8E918F] line-through'
                                     : 'bg-[#282A2C] hover:bg-[#333537] text-[#E3E3E3]'
