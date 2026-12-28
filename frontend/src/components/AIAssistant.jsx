@@ -796,7 +796,7 @@ export default function AIAssistant() {
       {/* ==================== MAIN GEMINI CANVAS (#131314) ==================== */}
       <div className="flex-1 flex flex-col min-w-0 h-full bg-[#131314] relative overflow-hidden">
         {/* Full-screen Interactive Empty Box Grid (lights up white on cursor hover!) */}
-        <InteractiveGridBG cellSize={44} gap={4} radius={6} />
+        <InteractiveGridBG cellSize={88} gap={6} radius={10} />
 
         {/* Minimal Borderless Top Header (60px) */}
         <header className="relative h-[60px] px-4 sm:px-5 flex items-center justify-between gap-3 flex-shrink-0 z-20">

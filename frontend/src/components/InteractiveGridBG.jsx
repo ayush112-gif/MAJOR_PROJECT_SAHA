@@ -7,9 +7,9 @@ import React, { useEffect, useRef } from 'react';
  * and a smooth fading trail across adjacent/visited tiles. Clicking sends a square pulse wave.
  */
 export default function InteractiveGridBG({
-  cellSize = 44,
-  gap = 4,
-  radius = 6
+  cellSize = 88,
+  gap = 6,
+  radius = 10
 }) {
   const canvasRef = useRef(null);
 
