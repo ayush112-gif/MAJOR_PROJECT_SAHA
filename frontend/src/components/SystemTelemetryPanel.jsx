@@ -43,7 +43,7 @@ export default function SystemTelemetryPanel() {
     { label: 'WebSocket', sub: 'WS /ws/voice', icon: Activity, color: '#A8C7FA' },
     { label: 'Backend STT', sub: 'speech_recognition', icon: Volume2, color: '#6E9ECF' },
     { label: 'Affect ML', sub: '15-Class TF-IDF+LogReg', icon: Brain, color: '#A8C7FA' },
-    { label: 'DSS + LLM', sub: llm?.llm_enabled ? (llm.model || `Hybrid ${llm.provider}`).replace('models/', '') : 'Local Engine', icon: Cpu, color: '#9B72CB' },
+    { label: 'DSS + AI', sub: llm?.llm_enabled ? 'Hybrid Neural Engine' : 'Local Engine', icon: Cpu, color: '#9B72CB' },
     { label: 'Neural TTS', sub: voice?.default_voice || 'edge-tts', icon: Volume2, color: '#10B981' }
   ];
 
@@ -156,8 +156,8 @@ export default function SystemTelemetryPanel() {
             </span>
             <div className="space-y-1.5 text-xs font-mono">
               <div className="flex justify-between p-2 rounded-lg bg-[#18191A] border border-[#282A2C]">
-                <span className="text-[#8E918F]">LLM Provider</span>
-                <span className="text-[#E3E3E3]">{llm?.provider || 'local_fallback'}</span>
+                <span className="text-[#8E918F]">AI Engine</span>
+                <span className="text-[#E3E3E3]">{llm?.llm_enabled ? 'NeuroDecide AI' : 'Local ML'}</span>
               </div>
               <div className="flex justify-between p-2 rounded-lg bg-[#18191A] border border-[#282A2C]">
                 <span className="text-[#8E918F]">LLM Mode</span>

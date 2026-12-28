@@ -628,7 +628,7 @@ export default function AIAssistant() {
   ];
 
   const activeModelShort = engineStatus.llm_enabled
-    ? String(engineStatus.model || engineStatus.provider).replace('models/', '')
+    ? 'NeuroDecide AI'
     : 'Local ML';
 
   return (
@@ -827,10 +827,6 @@ export default function AIAssistant() {
                 NeuroDecide
               </span>
             </button>
-
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E1F20] text-[12px] text-[#C4C7C5]">
-              <span>{activeModelShort}</span>
-            </span>
 
             {latestEmotionMsg && (
               <span
@@ -1031,7 +1027,7 @@ export default function AIAssistant() {
                                 <div className="flex items-center justify-between text-[11px] text-[#8E918F]">
                                   <span className="font-medium text-[#C4C7C5]">Affect &amp; Intent Analysis</span>
                                   <span className="font-mono">
-                                    {msg.source?.startsWith('hybrid_llm') ? (msg.model || 'gemini') : 'local ML'}
+                                    {msg.source?.startsWith('hybrid_llm') ? 'Neural Engine' : 'Local ML'}
                                   </span>
                                 </div>
 
@@ -1293,7 +1289,7 @@ export default function AIAssistant() {
                             type="button"
                             onClick={openVoiceLive}
                             className="w-9 h-9 rounded-full bg-[#D3E3FD] hover:bg-[#C2E7FF] text-[#041E49] flex items-center justify-center transition-colors shadow-sm"
-                            title="Start Gemini Live Voice"
+                            title="Start Live Voice"
                           >
                             <AudioLines className="w-[18px] h-[18px]" />
                           </button>
