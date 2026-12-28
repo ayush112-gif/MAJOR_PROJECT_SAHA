@@ -72,11 +72,11 @@ export default function InteractiveGridBG({
       // Exact box under cursor illuminates bright white!
       lightUpCell(c, r, 1.0);
 
-      // Gentle soft wake on immediate orthogonal neighbors for silky organic feel
-      lightUpCell(c + 1, r, 0.28);
-      lightUpCell(c - 1, r, 0.28);
-      lightUpCell(c, r + 1, 0.28);
-      lightUpCell(c, r - 1, 0.28);
+      // Subtle soft wake on immediate orthogonal neighbors for silky organic feel
+      lightUpCell(c + 1, r, 0.16);
+      lightUpCell(c - 1, r, 0.16);
+      lightUpCell(c, r + 1, 0.16);
+      lightUpCell(c, r - 1, 0.16);
     };
 
     const onClick = (e) => {
@@ -151,7 +151,7 @@ export default function InteractiveGridBG({
           for (let dc = -radCeil; dc <= radCeil; dc++) {
             const dist = Math.hypot(dc, dr);
             if (Math.abs(dist - rip.radius) < 0.55) {
-              lightUpCell(rip.col + dc, rip.row + dr, rip.alpha * 0.65);
+              lightUpCell(rip.col + dc, rip.row + dr, rip.alpha * 0.35);
             }
           }
         }
@@ -176,34 +176,26 @@ export default function InteractiveGridBG({
         // Smooth easing so peak white feels bright & fade looks velvety
         const e = Math.pow(nextVal, 1.35);
 
-        // Soft outer white halo on brightest active tiles
+        // Subtle soft white glow on hovered tile (calm & readable over dark UI)
         if (e > 0.35) {
           ctx.save();
-          ctx.shadowColor = `rgba(255, 255, 255, ${(e * 0.55).toFixed(3)})`;
-          ctx.shadowBlur = 14 * e;
+          ctx.shadowColor = `rgba(255, 255, 255, ${(e * 0.18).toFixed(3)})`;
+          ctx.shadowBlur = 6 * e;
           drawRoundRect(x, y, inner, inner, radius);
-          ctx.fillStyle = `rgba(255, 255, 255, ${(e * 0.38).toFixed(3)})`;
+          ctx.fillStyle = `rgba(255, 255, 255, ${(e * 0.13).toFixed(3)})`;
           ctx.fill();
           ctx.restore();
         } else {
           drawRoundRect(x, y, inner, inner, radius);
-          ctx.fillStyle = `rgba(255, 255, 255, ${(e * 0.28).toFixed(3)})`;
+          ctx.fillStyle = `rgba(255, 255, 255, ${(e * 0.08).toFixed(3)})`;
           ctx.fill();
         }
 
-        // Crisp bright white border rim on hovered empty box
+        // Refined soft white border rim on hovered box
         drawRoundRect(x, y, inner, inner, radius);
-        ctx.lineWidth = e > 0.5 ? 1.4 : 1;
-        ctx.strokeStyle = `rgba(255, 255, 255, ${(Math.min(0.95, 0.14 + e * 0.85)).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(Math.min(0.42, 0.06 + e * 0.36)).toFixed(3)})`;
         ctx.stroke();
-
-        // Crisp bright inner core highlight on exact cursor box
-        if (e > 0.72) {
-          const inset = 3;
-          drawRoundRect(x + inset, y + inset, inner - inset * 2, inner - inset * 2, Math.max(2, radius - 2));
-          ctx.fillStyle = `rgba(255, 255, 255, ${((e - 0.72) * 1.45).toFixed(3)})`;
-          ctx.fill();
-        }
       }
 
       rafId = requestAnimationFrame(draw);
