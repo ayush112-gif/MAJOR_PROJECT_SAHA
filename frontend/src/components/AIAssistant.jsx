@@ -49,6 +49,7 @@ import CommandPalette from './CommandPalette';
 import ModelLabPanel from './ModelLabPanel';
 import DatasetLabPanel from './DatasetLabPanel';
 import SystemTelemetryPanel from './SystemTelemetryPanel';
+import InteractiveGridBG from './InteractiveGridBG';
 
 // Calm Material You / Gemini dark emotion accents
 const EMOTION_THEMES = {
@@ -793,7 +794,10 @@ export default function AIAssistant() {
       </aside>
 
       {/* ==================== MAIN GEMINI CANVAS (#131314) ==================== */}
-      <div className="flex-1 flex flex-col min-w-0 h-full bg-[#131314]">
+      <div className="flex-1 flex flex-col min-w-0 h-full bg-[#131314] relative overflow-hidden">
+        {/* Full-screen Interactive Empty Box Grid (lights up white on cursor hover!) */}
+        <InteractiveGridBG cellSize={44} gap={4} radius={6} />
+
         {/* Minimal Borderless Top Header (60px) */}
         <header className="relative h-[60px] px-4 sm:px-5 flex items-center justify-between gap-3 flex-shrink-0 z-20">
           {activeView === 'workspace' && scrollProgress > 0 && (
@@ -883,7 +887,7 @@ export default function AIAssistant() {
         </header>
 
         {/* Compact Mobile Pill Navigation */}
-        <nav className="md:hidden flex items-center gap-1.5 px-4 pb-2 overflow-x-auto flex-shrink-0">
+        <nav className="md:hidden relative z-10 flex items-center gap-1.5 px-4 pb-2 overflow-x-auto flex-shrink-0">
           {navItems.map((nav) => {
             const Icon = nav.icon;
             const active = activeView === nav.id;
@@ -904,13 +908,13 @@ export default function AIAssistant() {
 
         {/* Main Body Split */}
         {activeView === 'models' ? (
-          <div className="flex-1 min-h-0 overflow-hidden"><ModelLabPanel /></div>
+          <div className="flex-1 min-h-0 overflow-hidden relative z-10"><ModelLabPanel /></div>
         ) : activeView === 'dataset' ? (
-          <div className="flex-1 min-h-0 overflow-hidden"><DatasetLabPanel /></div>
+          <div className="flex-1 min-h-0 overflow-hidden relative z-10"><DatasetLabPanel /></div>
         ) : activeView === 'telemetry' ? (
-          <div className="flex-1 min-h-0 overflow-hidden"><SystemTelemetryPanel /></div>
+          <div className="flex-1 min-h-0 overflow-hidden relative z-10"><SystemTelemetryPanel /></div>
         ) : (
-          <div className="flex-1 flex min-h-0 overflow-hidden">
+          <div className="flex-1 flex min-h-0 overflow-hidden relative z-10">
             {/* Chat Column */}
             <div className="flex-1 flex flex-col min-w-0 relative">
               <div ref={chatScrollRef} className="flex-1 overflow-y-auto px-4 sm:px-6 scroll-smooth">
