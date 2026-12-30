@@ -661,6 +661,82 @@ body {
 }
 .nb-eq-bar { transform-box: fill-box; transform-origin: center; }
 
+/* ---- NEUROBOT MK-V Extra Craft Animations ---- */
+@keyframes nb-ecg-scroll {
+  from { stroke-dashoffset: 120; }
+  to { stroke-dashoffset: 0; }
+}
+.nb-ecg-line {
+  stroke-dasharray: 42 78;
+  animation: nb-ecg-scroll 2.6s linear infinite;
+}
+.nb-ecg-fast {
+  stroke-dasharray: 42 78;
+  animation: nb-ecg-scroll 1.15s linear infinite;
+}
+
+@keyframes nb-mote-rise {
+  0% { transform: translateY(0px) scale(1); opacity: 0; }
+  20% { opacity: 0.9; }
+  80% { opacity: 0.55; }
+  100% { transform: translateY(-48px) scale(0.35); opacity: 0; }
+}
+.nb-mote {
+  animation: nb-mote-rise 2.8s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes nb-drone-orbit-1 {
+  0%   { transform: translate(0px, 0px) scale(1); opacity: 0.95; }
+  25%  { transform: translate(118px, -28px) scale(1.1); opacity: 1; }
+  50%  { transform: translate(236px, 6px) scale(0.76); opacity: 0.45; }
+  75%  { transform: translate(118px, 34px) scale(0.84); opacity: 0.65; }
+  100% { transform: translate(0px, 0px) scale(1); opacity: 0.95; }
+}
+.nb-drone-1 {
+  animation: nb-drone-orbit-1 8.4s ease-in-out infinite;
+}
+
+@keyframes nb-drone-orbit-2 {
+  0%   { transform: translate(0px, 0px) scale(0.82); opacity: 0.6; }
+  25%  { transform: translate(-112px, 24px) scale(1.08); opacity: 1; }
+  50%  { transform: translate(-224px, -10px) scale(0.78); opacity: 0.45; }
+  75%  { transform: translate(-112px, -30px) scale(0.96); opacity: 0.85; }
+  100% { transform: translate(0px, 0px) scale(0.82); opacity: 0.6; }
+}
+.nb-drone-2 {
+  animation: nb-drone-orbit-2 10.2s ease-in-out infinite;
+}
+
+@keyframes nb-bubble-pop {
+  0% { opacity: 0; transform: translate(-6px, 6px) scale(0.88); }
+  14% { opacity: 1; transform: translate(0, 0) scale(1); }
+  85% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(0, -4px) scale(0.95); }
+}
+.nb-bubble-pop {
+  animation: nb-bubble-pop 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes nb-brow-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.nb-brow-led {
+  animation: nb-brow-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes nb-head-curious {
+  0%, 82%, 100% { transform: rotate(0deg); }
+  88% { transform: rotate(-3.5deg); }
+  94% { transform: rotate(2.5deg); }
+}
+.nb-head-curious {
+  animation: nb-head-curious 9s ease-in-out infinite;
+  transform-origin: 180px 148px;
+}
+
 @keyframes wave-height {
   0%, 100% { height: 4px; }
   50% { height: 20px; }
